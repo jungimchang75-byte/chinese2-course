@@ -2719,7 +2719,7 @@ a { color: var(--green-700); }
 <script src="weeks/readings.js?v=1.12.3"></script>
 <script src="weeks/readings6.js?v=1.12.3"></script>
 <script src="weeks/readings-gloss.js?v=1.12.3"></script>
-<script src="weeks/speaking.js?v=1.12.12"></script>
+<script src="weeks/speaking.js?v=1.13.0"></script>
 <script>
 /* ===== config ===== */
 /* CONFIG-START */
@@ -2738,7 +2738,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.12.12",
+    version: "v1.13.0",
     logoText: "漢",
   },
 
@@ -7217,9 +7217,17 @@ window.SiteStore = (function () {
     { kind: "cultureimages", field: "cultureimages", label: "🖼️ 슬라이드 그림", target: "culture" },
   ];
   var IMG_KIND = { noteimages: "notes", cultureimages: "culture" };
+  /* 🚀 심화학습 버튼의 파일: 과(WEEK_CONTENT 번호) → [[메뉴 id, 메뉴 글자, 파일 경로, 내려받을 때 이름], …]. 새 과의 파일을 files 폴더에 넣고 여기에 한 줄 추가해요. */
+  var ADV = {
+    101: [
+      ["ppt", "📽️ 수업 PPT (내려받기)", "files/lesson101-class-ppt.pptx", "동량보어와 시량보어 (수업 PPT).pptx"],
+      ["pdf", "📄 연습 학습지 (PDF)", "files/lesson101-practice.pdf", "동량보어와 시량보어 (연습 학습지).pdf"],
+    ],
+  };
   var TABS = [
     /* row: 탭 버튼 줄 (1줄 배우기 · 2줄 연습 · 3줄 과제) */
     { id: "notes", label: "📒 강의 노트", row: 1 },
+    { id: "advanced", label: "🚀 심화학습 ▾", row: 1, menu: [] }, // 메뉴 항목은 ADV(과별 파일)에서 만들어요
     { id: "sentences", label: "🗣️ 문장", row: 1 },
     { id: "culture", label: "🎞️ 문화 슬라이드", row: 1 },
     { id: "liveQuiz", label: "⚡ 실시간 퀴즈", row: 2 },
@@ -7961,7 +7969,7 @@ window.SiteStore = (function () {
     var c = content(n);
     el.setAttribute("data-ready", "1");
     el._admin = isAdmin();
-    var tabs = TABS.filter(function (t) { return t.id === "speaking" ? !!(window.SPEAKING && SPEAKING.has(n, c)) : has(c, t.id); });
+    var tabs = TABS.filter(function (t) { return t.id === "advanced" ? !!ADV[n] : t.id === "speaking" ? !!(window.SPEAKING && SPEAKING.has(n, c)) : has(c, t.id); });
     if (!tabs.length && !isAdmin()) {
       el.innerHTML = "";
       return;
@@ -8003,7 +8011,8 @@ window.SiteStore = (function () {
     m.className = "wa-menu";
     m.setAttribute("role", "menu");
     m.setAttribute("data-for", def.id);
-    m.innerHTML = def.menu.map(function (x) { return '<button type="button" role="menuitem" data-mode="' + x[0] + '">' + x[1] + "</button>"; }).join("");
+    var items = def.id === "advanced" ? (ADV[el.getAttribute("data-week")] || []) : def.menu;
+    m.innerHTML = items.map(function (x) { return '<button type="button" role="menuitem" data-mode="' + x[0] + '">' + x[1] + "</button>"; }).join("");
     tabs.appendChild(m);
     var bb = btn.getBoundingClientRect(), tb = tabs.getBoundingClientRect();
     m.style.left = Math.max(0, Math.min(bb.left - tb.left, tb.width - m.offsetWidth)) + "px";
@@ -8511,6 +8520,19 @@ window.SiteStore = (function () {
     if (mi) {
       closeMenus();
       var mtab = mi.closest(".wa-menu").getAttribute("data-for");
+      if (mtab === "advanced") {
+        /* 심화학습: 고른 파일을 열어요 (PDF는 새 탭, PPT는 내려받기) */
+        var adv = (ADV[n] || []).filter(function (x) { return x[0] === mi.getAttribute("data-mode"); })[0];
+        if (adv) {
+          var a = document.createElement("a");
+          a.href = adv[2];
+          if (/\.pdf$/i.test(adv[2])) { a.target = "_blank"; a.rel = "noopener"; } else { a.download = adv[3] || ""; }
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+        return;
+      }
       if (mtab === "speaking" && window.SPEAKING) SPEAKING.setMode(el, mi.getAttribute("data-mode"));
       if (el._tab === mtab) return;
       t = el.querySelector('.wa-tabs [data-tab="' + mtab + '"]');
