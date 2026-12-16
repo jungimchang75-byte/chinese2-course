@@ -905,12 +905,12 @@
       '<span class="sp-nav"><button type="button" class="sp-step sp-prev" aria-label="이전 문장">◀</button>' +
       '<span class="sp-num" aria-live="polite">1/' + ss.length + "</span>" +
       '<button type="button" class="sp-step sp-next" aria-label="다음 문장">▶</button></span></div>' +
-      '<div class="sp-sent"></div>' +
-      '<div class="sp-bar">' +
+      '<div class="sp-sent">' +
+      '<div class="sp-zhrow"><div class="sp-zh" lang="zh-CN"></div>' +
       '<button type="button" class="sp-btn sp-native">🔊 원어민 듣기</button>' +
       '<button type="button" class="sp-btn sp-rec">🎙️ 녹음</button>' +
-      '<button type="button" class="sp-btn sp-mine" disabled>▶ 내 녹음 듣기</button>' +
-      "</div>" +
+      '<button type="button" class="sp-btn sp-mine" disabled>▶ 내 녹음 듣기</button></div>' +
+      '<div class="sp-py"></div><div class="sp-ko"></div></div>' +
       '<div class="sp-cvwrap"><canvas class="sp-cv"></canvas></div>' +
       '<p class="sp-msg" aria-live="polite"></p>' +
       '<div class="sp-score" aria-live="polite" hidden></div>' +
@@ -966,10 +966,9 @@
     box.querySelector(".sp-mine").disabled = true;
     box.querySelector(".sp-rec").textContent = "🎙️ 녹음";
     box.querySelector(".sp-msg").textContent = "";
-    box.querySelector(".sp-sent").innerHTML =
-      '<div class="sp-zh" lang="zh-CN">' + esc(s.zh) + "</div>" +
-      '<div class="sp-py">' + esc(s.pinyin) + "</div>" +
-      '<div class="sp-ko">' + esc(s.ko || "") + "</div>";
+    box.querySelector(".sp-zh").textContent = s.zh;
+    box.querySelector(".sp-py").textContent = s.pinyin;
+    box.querySelector(".sp-ko").textContent = s.ko || "";
     draw(box);
   }
   function mount(el, n, c) {
@@ -1060,6 +1059,7 @@
     "@keyframes spPulse{50%{box-shadow:0 0 0 4px rgba(210,70,58,.15)}}" +
     ".sp-sent{margin:6px 0 4px}" +
     ".sp-zh{font-size:24px;font-weight:600;line-height:1.5}" +
+    ".sp-zhrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}" +
     ".sp-py{font-size:14px;color:#4a6584}" +
     ".sp-ko{font-size:13px;color:var(--text-soft,#7a6a5a)}" +
     ".sp-cvwrap{width:100%;margin-top:6px;border-radius:12px;background:rgba(127,127,127,.04)}" +
