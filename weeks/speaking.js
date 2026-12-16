@@ -260,7 +260,7 @@
   function draw(box) {
     var cv = box.querySelector(".sp-cv");
     var wrap = cv.parentElement;
-    var W = wrap.clientWidth || 600, H = 230, dpr = window.devicePixelRatio || 1;
+    var W = wrap.clientWidth || 600, H = 144, dpr = window.devicePixelRatio || 1;
     cv.width = W * dpr; cv.height = H * dpr;
     cv.style.width = W + "px"; cv.style.height = H + "px";
     var g = cv.getContext("2d");
@@ -901,7 +901,10 @@
       '<p class="sp-desc">문장을 골라 원어민 소리를 듣고, 🎙️ 녹음을 눌러 따라 읽어 보세요. 내 목소리의 높낮이가 빨간 선으로 그려져요.</p>' +
       '<div class="sp-bar"><select class="sp-pick" aria-label="문장 고르기">' +
       ss.map(function (s, i) { return '<option value="' + i + '">' + (i + 1) + ". " + esc(s.zh) + "</option>"; }).join("") +
-      "</select></div>" +
+      "</select>" +
+      '<span class="sp-nav"><button type="button" class="sp-step sp-prev" aria-label="이전 문장">◀</button>' +
+      '<span class="sp-num" aria-live="polite">1/' + ss.length + "</span>" +
+      '<button type="button" class="sp-step sp-next" aria-label="다음 문장">▶</button></span></div>' +
       '<div class="sp-sent"></div>' +
       '<div class="sp-bar">' +
       '<button type="button" class="sp-btn sp-native">🔊 원어민 듣기</button>' +
@@ -950,8 +953,12 @@
     );
   }
   function showSentence(box) {
-    var s = box._list[Number(box.querySelector(".sp-pick").value) || 0];
+    var idx = Number(box.querySelector(".sp-pick").value) || 0;
+    var s = box._list[idx];
     if (!s) return;
+    box.querySelector(".sp-num").textContent = (idx + 1) + "/" + box._list.length;
+    box.querySelector(".sp-prev").disabled = idx <= 0;
+    box.querySelector(".sp-next").disabled = idx >= box._list.length - 1;
     box._s = s;
     box._sy = syllables(s.zh, s.pinyin);
     box._frames = null; box._curve = null; box._seg = null; box._marks = null;
@@ -991,6 +998,15 @@
     box.addEventListener("input", function (e) { if (e.target.closest(".sp-text")) count(box); });
     box.addEventListener("click", function (e) {
       var t = e.target;
+      var stp = t.closest(".sp-step");
+      if (stp) {
+        var pk = box.querySelector(".sp-pick");
+        var ni = (Number(pk.value) || 0) + (stp.classList.contains("sp-next") ? 1 : -1);
+        if (ni < 0 || ni >= box._list.length) return;
+        if (active === box) stopRec(box);
+        pk.value = String(ni);
+        return showSentence(box);
+      }
       if (t.closest(".sp-native")) return say(box._s.zh, 0.8);
       if (t.closest(".sp-rec")) return box._recording ? stopRec(box) : startRec(box);
       if (t.closest(".sp-mine")) { if (box._url) new Audio(box._url).play(); return; }
@@ -1031,6 +1047,10 @@
     ".sp-tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef3f8;color:#4a6584}" +
     ".sp-desc{margin:0 0 10px;font-size:13px;color:var(--text-soft,#7a6a5a)}" +
     ".sp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}" +
+    ".sp-nav{display:inline-flex;align-items:center;gap:6px;margin-left:auto}" +
+    ".sp-step{width:34px;height:34px;padding:0;border:1px solid #bfdfc9;border-radius:10px;background:#e6f4ea;color:#2f6b45;font:inherit;font-size:13px;cursor:pointer}" +
+    ".sp-step:disabled{opacity:.4;cursor:default}" +
+    ".sp-num{min-width:46px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}" +
     ".sp-pick{max-width:100%;height:34px;padding:0 10px;border:1px solid var(--line,#e6dccb);border-radius:10px;background:var(--surface,#fff);color:inherit;font:inherit;font-size:14px}" +
     ".sp-btn{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border:1px solid #bfdfc9;border-radius:10px;background:#e6f4ea;color:#2f6b45;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}" +
     ".sp-btn:hover{background:#d8eedf}" +
