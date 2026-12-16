@@ -2327,6 +2327,13 @@ a { color: var(--green-700); }
 .cs-stage { position: relative; display: grid; min-height: 340px; }
 .cs-slide { grid-area: 1 / 1; position: relative; display: flex; padding-bottom: 64px !important; align-items: center; gap: 4%; padding: 5% 7%; color: #fff; opacity: 0; visibility: hidden; transition: opacity 0.6s, visibility 0.6s; overflow: hidden; }
 .cs-slide.on { opacity: 1; visibility: visible; }
+/* 📽️ 문법ppt: PPT 그림을 16:9 칸에 가득 보여 줌 */
+.cs-ppt .cs-stage { min-height: 0; aspect-ratio: 16 / 9; background: #fbf8f1; }
+.cs-ppt .cs-slide.cs-pptslide { padding: 0 !important; gap: 0; background: #fbf8f1; justify-content: center; }
+.cs-ppt .cs-pptslide img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cs.cs-ppt.is-present .cs-stage { aspect-ratio: auto; }
+.cs.cs-ppt.is-present .cs-slide.cs-pptslide { padding: 0 !important; }
+.gppt-links { margin: 12px 0 0; text-align: right; }
 .cs-emoji { flex: none; font-size: clamp(56px, 11vw, 120px); line-height: 1; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25)); }
 .cs-text { min-width: 0; }
 .cs-no { margin: 0 0 4px; font-size: 13px; opacity: 0.75; letter-spacing: 1px; }
@@ -2719,7 +2726,7 @@ a { color: var(--green-700); }
 <script src="weeks/readings.js?v=1.12.3"></script>
 <script src="weeks/readings6.js?v=1.12.3"></script>
 <script src="weeks/readings-gloss.js?v=1.12.3"></script>
-<script src="weeks/speaking.js?v=1.13.2"></script>
+<script src="weeks/speaking.js?v=1.13.3"></script>
 <script>
 /* ===== config ===== */
 /* CONFIG-START */
@@ -2738,7 +2745,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.13.2",
+    version: "v1.13.3",
     logoText: "漢",
   },
 
@@ -7218,9 +7225,13 @@ window.SiteStore = (function () {
   ];
   var IMG_KIND = { noteimages: "notes", cultureimages: "culture" };
   /* 🚀 심화학습 버튼의 파일: 과(WEEK_CONTENT 번호) → [[메뉴 id, 메뉴 글자, 파일 경로, 내려받을 때 이름], …]. 새 과의 파일을 files 폴더에 넣고 여기에 한 줄 추가해요. */
+  /* 심화학습 > 문법ppt: 과(WEEK_CONTENT 번호) → 슬라이드 그림 폴더(01.png, 02.png …)와 장 수. 새 과는 PPT를 그림으로 내보내 files 폴더에 두고 한 줄 추가해요. */
+  var GPPT = {
+    101: { dir: "files/lesson101-ppt/", n: 17, title: "동량보어와 시량보어" },
+  };
   var ADV = {
     101: [
-      ["pptpdf", "📽️ 문법ppt", "files/lesson101-class-ppt.pdf", "동량보어와 시량보어 (문법 PPT).pdf"],
+      ["ppt", "📽️ 문법설명", "", ""],
       ["pdf", "📝 연습문제", "files/lesson101-practice.pdf", "동량보어와 시량보어 (연습문제).pdf"],
     ],
   };
@@ -7427,6 +7438,22 @@ window.SiteStore = (function () {
         );
       }) +
       "</div>" + slideCtrlHTML(paused) + "</div>"
+    );
+  }
+  function gpptHTML(n) {
+    var g = GPPT[n];
+    if (!g) return "";
+    var imgs = "";
+    for (var i = 1; i <= g.n; i++) {
+      imgs +=
+        '<section class="cs-slide cs-pptslide' + (i === 1 ? " on" : "") + '" aria-hidden="' + (i === 1 ? "false" : "true") + '">' +
+        '<img src="' + g.dir + (i < 10 ? "0" : "") + i + '.png" alt="' + esc(g.title) + " 문법 PPT " + i + "/" + g.n + '쪽" loading="' + (i < 3 ? "eager" : "lazy") + '" decoding="async" />' +
+        '</section>';
+    }
+    return (
+      '<div class="cs cs-notes cs-ppt" tabindex="0" data-paused="1" data-ms="20000" aria-roledescription="슬라이드쇼" aria-label="' + esc(g.title) + ' 문법 PPT">' +
+      '<div class="cs-stage">' + imgs + "</div>" + slideCtrlHTML(true) + "</div>" +
+      (g.pdf ? '<p class="gppt-links"><a class="btn btn-ghost btn-sm" href="' + g.pdf + '" target="_blank" rel="noopener">📄 ' + esc(g.pdfName || "연습 학습지") + "</a></p>" : "")
     );
   }
   function slideCtrlHTML(paused) {
@@ -7988,7 +8015,7 @@ window.SiteStore = (function () {
           '<div class="wa-body">' + (el._editing === cur ? editorHTML(el, cur) : tabBody(cur, c, w, n)) + "</div>"
         : '<p class="wa-empty">아직 만든 자료가 없습니다. 위의 버튼으로 만들어 보세요.</p>') +
       "</div>";
-    if (cur === "culture" || cur === "notes") startSlides(el.querySelector(".cs"));
+    if (cur === "culture" || cur === "notes" || cur === "advanced") startSlides(el.querySelector(".cs"));
     if (cur === "readings") {
       var rdBox = el.querySelector(".rd");
       if (rdBox) { rdBox._bar = rdBox.querySelector(".rd-bar"); dock(el, "readings", rdBox._bar); }
@@ -8059,6 +8086,7 @@ window.SiteStore = (function () {
     if (id === "readings") return readingsHTML(c.readings);
     if (id === "speaking") return window.SPEAKING ? SPEAKING.html(n, c) : "";
     if (id === "culture") return cultureHTML(c.culture);
+    if (id === "advanced") return gpptHTML(n);
     if (id === "videos") return ytGrid(c.videos, "영상");
     if (id === "songs") return ytGrid(c.songs, "노래");
     return "";
@@ -8521,7 +8549,16 @@ window.SiteStore = (function () {
       closeMenus();
       var mtab = mi.closest(".wa-menu").getAttribute("data-for");
       if (mtab === "advanced") {
-        /* 심화학습: 고른 파일을 열어요 (PDF는 새 탭, PPT는 내려받기) */
+        /* 심화학습: 문법ppt는 강의 노트처럼 화면 안에서 슬라이드로 열고, 연습문제(PDF)는 새 탭으로 열어요 */
+        if (mi.getAttribute("data-mode") === "ppt") {
+          if (el._editing && !confirm("편집 중인 내용이 저장되지 않았습니다. 탭을 바꿀까요?")) return;
+          stopSpeak();
+          stopSlides(el.querySelector(".cs"));
+          el._editing = null;
+          el._draft = null;
+          el._tab = "advanced";
+          return renderPanel(el);
+        }
         var adv = (ADV[n] || []).filter(function (x) { return x[0] === mi.getAttribute("data-mode"); })[0];
         if (adv) {
           var a = document.createElement("a");
