@@ -2719,7 +2719,7 @@ a { color: var(--green-700); }
 <script src="weeks/readings.js?v=1.12.3"></script>
 <script src="weeks/readings6.js?v=1.12.3"></script>
 <script src="weeks/readings-gloss.js?v=1.12.3"></script>
-<script src="weeks/speaking.js?v=1.13.1"></script>
+<script src="weeks/speaking.js?v=1.13.2"></script>
 <script>
 /* ===== config ===== */
 /* CONFIG-START */
@@ -2738,7 +2738,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.13.1",
+    version: "v1.13.2",
     logoText: "漢",
   },
 
@@ -7220,9 +7220,8 @@ window.SiteStore = (function () {
   /* 🚀 심화학습 버튼의 파일: 과(WEEK_CONTENT 번호) → [[메뉴 id, 메뉴 글자, 파일 경로, 내려받을 때 이름], …]. 새 과의 파일을 files 폴더에 넣고 여기에 한 줄 추가해요. */
   var ADV = {
     101: [
-      ["pptpdf", "📽️ 수업 PPT 보기 (PDF)", "files/lesson101-class-ppt.pdf", "동량보어와 시량보어 (수업 PPT).pdf"],
-      ["ppt", "⬇️ 수업 PPT 파일 내려받기", "files/lesson101-class-ppt.pptx", "동량보어와 시량보어 (수업 PPT).pptx"],
-      ["pdf", "📄 연습 학습지 (PDF)", "files/lesson101-practice.pdf", "동량보어와 시량보어 (연습 학습지).pdf"],
+      ["pptpdf", "📽️ 문법ppt", "files/lesson101-class-ppt.pdf", "동량보어와 시량보어 (문법 PPT).pdf"],
+      ["pdf", "📝 연습문제", "files/lesson101-practice.pdf", "동량보어와 시량보어 (연습문제).pdf"],
     ],
   };
   var TABS = [
