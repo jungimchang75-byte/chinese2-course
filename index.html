@@ -2726,7 +2726,7 @@ a { color: var(--green-700); }
 <script src="weeks/readings.js?v=1.12.3"></script>
 <script src="weeks/readings6.js?v=1.12.3"></script>
 <script src="weeks/readings-gloss.js?v=1.12.3"></script>
-<script src="weeks/speaking.js?v=1.13.3"></script>
+<script src="weeks/speaking.js?v=1.13.4"></script>
 <script>
 /* ===== config ===== */
 /* CONFIG-START */
@@ -2745,7 +2745,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.13.3",
+    version: "v1.13.4",
     logoText: "漢",
   },
 
@@ -3973,6 +3973,7 @@ window.SiteStore = (function () {
     navLinks.forEach(function (a) {
       a.classList.toggle("active", !!parent && (a.getAttribute("data-target") === parent || a.getAttribute("href") === "#" + id));
     });
+    if (parent === "notice" && window.SiteView && typeof window.SiteView.onNotice === "function") window.SiteView.onNotice();
     if (!keepScroll) window.scrollTo(0, 0);
   }
   function route(keepScroll) {
@@ -4078,7 +4079,7 @@ window.SiteStore = (function () {
           ? '<div class="notice-list" tabindex="-1">' +
             list(items, function (n) {
               return (
-                '<details class="card notice-item' + (n.pinned ? " is-pinned" : "") + (String(n.body || "").trim() ? "" : " no-body") + '" data-id="' + esc(n.id) + '">' +
+                '<details open class="card notice-item' + (n.pinned ? " is-pinned" : "") + (String(n.body || "").trim() ? "" : " no-body") + '" data-id="' + esc(n.id) + '">' +
                 "<summary>" +
                 (n.pinned ? '<span class="tag tag-req">고정</span>' : "") +
                 '<span class="notice-title">' + esc(n.title) + "</span>" +
@@ -4101,20 +4102,30 @@ window.SiteStore = (function () {
     noticePage = Number(btn.getAttribute("data-page"));
     renderNotices(true);
   });
+  /* 공지는 처음부터 펼쳐 보여 주므로, '읽음' 표시는 공지 화면이 실제로 보일 때만 해요 */
+  function markNoticeRead(item) {
+    var id = item.getAttribute("data-id");
+    var read = S.prefGet("noticeRead", []);
+    if (read.indexOf(id) < 0) {
+      read.push(id);
+      S.prefSet("noticeRead", read);
+    }
+    var tag = item.querySelector(".tag-new");
+    if (tag) tag.remove();
+    updateNoticeBadge();
+  }
+  window.SiteView = window.SiteView || {};
+  window.SiteView.onNotice = markNoticesRead;
+  function markNoticesRead() {
+    document.querySelectorAll("#notice .notice-item[open]").forEach(markNoticeRead);
+  }
   document.getElementById("notice").addEventListener(
     "toggle",
     function (e) {
       var item = e.target;
       if (!item.classList || !item.classList.contains("notice-item") || !item.open) return;
-      var id = item.getAttribute("data-id");
-      var read = S.prefGet("noticeRead", []);
-      if (read.indexOf(id) < 0) {
-        read.push(id);
-        S.prefSet("noticeRead", read);
-      }
-      var tag = item.querySelector(".tag-new");
-      if (tag) tag.remove();
-      updateNoticeBadge();
+      if (document.getElementById("notice").classList.contains("view-off")) return;
+      markNoticeRead(item);
     },
     true
   );
