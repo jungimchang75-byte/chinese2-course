@@ -2775,7 +2775,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.15.0",
+    version: "v1.15.1",
     logoText: "漢",
   },
 
@@ -3898,10 +3898,10 @@ window.SiteStore = (function () {
       out.innerHTML =
         '<p class="att-who"><strong>' + esc(d.name) + "</strong> · " + esc(d.dept) + "</p>" +
         '<div class="att-sum">' +
-        '<div class="att-card ok"><b>' + d.present + "</b><span>출석(교시)</span></div>" +
+        '<div class="att-card ok"><b>' + d.present + "</b><span>출석(공결 포함)</span></div>" +
         '<div class="att-card late"><b>' + d.late + "</b><span>지각</span></div>" +
         '<div class="att-card abs"><b>' + d.absent + "</b><span>결석</span></div>" +
-        '<div class="att-card exc"><b>' + d.excused + "</b><span>공결</span></div>" +
+        '<div class="att-card exc"><b>' + d.excused + "</b><span>공결(출석에 포함)</span></div>" +
         '<div class="att-card tot"><b>' + d.converted + "</b><span>환산 결석</span></div></div>" +
         '<p class="att-rule">교시 단위로 셉니다. 교시 시작 후 ' + esc(d.lateMinutes) + "분 이상 늦으면 지각이고, 지각 " + esc(d.lateToAbsent) +
         "교시는 결석 1교시로 환산해요. 칸의 · 는 아직 입력 전이에요.</p>" +
