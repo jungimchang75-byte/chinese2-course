@@ -2678,6 +2678,13 @@ a { color: var(--green-700); }
 .cs-bar { background: rgba(80, 60, 100, 0.08); }
 .cs-bar span { background: #b7a3d4; }
 .cs.is-present { background: #f6f2ea; }
+/* 문법설명 슬라이드: 문장 왼쪽 스피커 */
+.cs-ppt .cs-pptslide { container-type: size; }
+.cs-ppt .gp-fit { position: relative; width: min(100cqw, calc(100cqh * 16 / 9)); aspect-ratio: 16 / 9; margin: auto; flex: none; }
+.cs-ppt .gp-fit img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.gp-say { position: absolute; width: 3%; min-width: 26px; aspect-ratio: 1; transform: translateY(-50%); padding: 3px; display: grid; place-items: center; cursor: pointer; color: #b5432f; background: #fffaf3; border: 1px solid #e3cfc4; border-radius: 50%; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15); z-index: 3; }
+.gp-say:hover { background: #fde8e2; }
+.gp-say.is-on { background: #b5432f; color: #fff; border-color: #b5432f; }
 /* 내 출결 확인 */
 .att-box { max-width: 760px; margin: 0 auto; padding: 22px; }
 .att-form { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -2775,7 +2782,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.15.1",
+    version: "v1.16.0",
     logoText: "漢",
   },
 
@@ -7331,7 +7338,24 @@ window.SiteStore = (function () {
   /* 🚀 심화학습 버튼의 파일: 과(WEEK_CONTENT 번호) → [[메뉴 id, 메뉴 글자, 파일 경로, 내려받을 때 이름], …]. 새 과의 파일을 files 폴더에 넣고 여기에 한 줄 추가해요. */
   /* 심화학습 > 문법ppt: 과(WEEK_CONTENT 번호) → 슬라이드 그림 폴더(01.png, 02.png …)와 장 수. 새 과는 PPT를 그림으로 내보내 files 폴더에 두고 한 줄 추가해요. */
   var GPPT = {
-    101: { dir: "files/lesson101-ppt/", n: 17, title: "동량보어와 시량보어" },
+    101: {
+      dir: "files/lesson101-ppt/", n: 17, title: "동량보어와 시량보어",
+      /* 슬라이드의 중국어 문장 왼쪽에 붙는 스피커: 쪽 번호 → [[문장 시작 가로 x, 세로 가운데 y (슬라이드 1600x900 기준 픽셀), 녹음 파일 이름], …]
+         녹음은 audioDir의 mp3예요. 문장을 읽은 내용은 각 줄 끝의 주석을 보세요. */
+      audioDir: "files/lesson101-audio/",
+      say: {
+        2: [[106, 614, "a01"], [856, 614, "a02"]], // 我去过两次中国。 / 我每天睡八个小时。
+        4: [[220, 630, "a03"], [220, 760, "a04"]], // 你一个星期运动几次？ / 我一个星期运动三次。
+        5: [[114, 232, "a05"], [114, 396, "a06"], [114, 560, "a07"], [114, 722, "a08"]],
+        6: [[752, 294, "a01"], [752, 440, "a09"], [752, 586, "a10"], [752, 730, "a11"]],
+        7: [[786, 296, "a12"], [786, 442, "a13"], [786, 590, "a14"]], // 마지막은 두 문장을 이어서 읽어요
+        8: [[220, 524, "a15"]],
+        11: [[220, 630, "a16"], [220, 760, "a02"]],
+        12: [[112, 232, "a17"], [112, 396, "a18"], [112, 560, "a19"], [112, 722, "a20"]],
+        15: [[854, 296, "a21"], [854, 442, "a22"], [854, 590, "a23"]],
+        17: [[887, 292, "a24"]],
+      },
+    },
   };
   var ADV = {
     101: [
@@ -7544,6 +7568,37 @@ window.SiteStore = (function () {
       "</div>" + slideCtrlHTML(paused) + "</div>"
     );
   }
+  /* 문법 슬라이드의 문장 왼쪽 스피커 버튼 (누르면 그 문장의 중국어 녹음이 나옴) */
+  function gpSayHTML(g, page) {
+    return list((g.say || {})[page], function (s) {
+      return (
+        '<button type="button" class="gp-say" style="left:' + ((s[0] - 56) / 16).toFixed(2) + "%;top:" + (s[1] / 9).toFixed(2) + '%" data-src="' +
+        esc(g.audioDir + s[2] + ".mp3") + '" aria-label="이 문장 듣기" title="이 문장 듣기">' +
+        '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 6a9 9 0 0 1 0 12"></path></svg></button>'
+      );
+    });
+  }
+  var gpAudio = null, gpBtn = null;
+  function gpStop() {
+    if (gpAudio) { gpAudio.pause(); gpAudio = null; }
+    if (gpBtn) { gpBtn.classList.remove("is-on"); gpBtn = null; }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".gp-say");
+    if (!b) return;
+    e.stopPropagation();
+    var same = gpBtn === b;
+    gpStop();
+    if (same) return;
+    gpBtn = b;
+    b.classList.add("is-on");
+    gpAudio = new Audio(b.getAttribute("data-src"));
+    gpAudio.onended = gpStop;
+    gpAudio.onerror = function () { gpStop(); };
+    var pr = gpAudio.play();
+    if (pr && pr.catch) pr.catch(function () { gpStop(); });
+  }, true);
   function gpptHTML(n) {
     var g = GPPT[n];
     if (!g) return "";
@@ -7551,8 +7606,8 @@ window.SiteStore = (function () {
     for (var i = 1; i <= g.n; i++) {
       imgs +=
         '<section class="cs-slide cs-pptslide' + (i === 1 ? " on" : "") + '" aria-hidden="' + (i === 1 ? "false" : "true") + '">' +
-        '<img src="' + g.dir + (i < 10 ? "0" : "") + i + '.png" alt="' + esc(g.title) + " 문법 PPT " + i + "/" + g.n + '쪽" loading="' + (i < 3 ? "eager" : "lazy") + '" decoding="async" />' +
-        '</section>';
+        '<div class="gp-fit"><img src="' + g.dir + (i < 10 ? "0" : "") + i + '.png" alt="' + esc(g.title) + " 문법 PPT " + i + "/" + g.n + '쪽" loading="' + (i < 3 ? "eager" : "lazy") + '" decoding="async" />' +
+        gpSayHTML(g, i) + "</div></section>";
     }
     return (
       '<div class="cs cs-notes cs-ppt" tabindex="0" data-paused="1" data-ms="20000" aria-roledescription="슬라이드쇼" aria-label="' + esc(g.title) + ' 문법 PPT">' +
