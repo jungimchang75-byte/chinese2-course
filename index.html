@@ -2782,7 +2782,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.16.0",
+    version: "v1.16.1",
     logoText: "漢",
   },
 
@@ -3135,10 +3135,9 @@ window.SITE_CONFIG = {
   footer: {
     copyright: "Copyright 2026 ⓒ AI WEB, All Rights Reserved. | 박정원(한국외국어대학교)",
     /* 둘째 줄 링크 — url을 바꾸면 눌렀을 때 그 주소로 이동합니다 */
-    links: [
-      { icon: "✉️", label: "AI 뉴스레터 빌더", text: "www.kletter.kr", url: "https://www.kletter.kr" },
-      { icon: "🎓", label: "AI 강의콘텐츠 빌더", text: "www.kteacher.kr", url: "https://www.kteacher.kr" },
-    ],
+    links: [],
+    /* 저작권 문구 아래 한 줄 더 */
+    copyright2: "Copyright 2026 장정임(고려대학교 중어중문학과)",
   },
 
   /* 관리자 — 비밀번호 자체는 저장하지 않고, salt + 비밀번호의 SHA-256 해시값만 둡니다.
@@ -3964,6 +3963,7 @@ window.SiteStore = (function () {
     "</dl></div>") +
     '<div class="footer-bottom">' +
     "<p>" + esc(C.footer.copyright) + "</p>" +
+    (C.footer.copyright2 ? "<p>" + esc(C.footer.copyright2) + "</p>" : "") +
     (C.footer.links && C.footer.links.length
       ? '<p class="footer-links">' +
         C.footer.links
