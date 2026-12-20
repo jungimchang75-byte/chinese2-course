@@ -2678,6 +2678,32 @@ a { color: var(--green-700); }
 .cs-bar { background: rgba(80, 60, 100, 0.08); }
 .cs-bar span { background: #b7a3d4; }
 .cs.is-present { background: #f6f2ea; }
+/* 내 출결 확인 */
+.att-box { max-width: 760px; margin: 0 auto; padding: 22px; }
+.att-form { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.att-form label { font-weight: 700; }
+.att-form input { flex: 1 1 180px; min-width: 0; padding: 11px 14px; font-size: 17px; border: 1px solid #cfc8bd; border-radius: 10px; background: #fff; }
+.att-btn { padding: 11px 22px; font-size: 16px; font-weight: 700; color: #fff; background: #2f6b4f; border: 0; border-radius: 10px; cursor: pointer; }
+.att-btn:hover { background: #255a42; }
+.att-out { margin-top: 18px; }
+.att-msg { margin: 0; color: #6b645b; }
+.att-who { margin: 0 0 12px; font-size: 18px; }
+.att-sum { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.att-card { text-align: center; padding: 10px 4px; border-radius: 12px; }
+.att-card b { display: block; font-size: 24px; line-height: 1.2; }
+.att-card span { font-size: 13px; color: #555; }
+.att-card.ok, td.att-ok { background: #d9f2d9; }
+.att-card.late, td.att-late { background: #fff2a0; }
+.att-card.abs, td.att-abs { background: #f4c7c7; }
+.att-card.exc, td.att-exc { background: #cce5ff; }
+.att-card.tot { background: #ece6f5; }
+.att-rule, .att-help { font-size: 14px; color: #6b645b; margin: 12px 0 0; }
+.att-scroll { margin-top: 14px; overflow-x: auto; }
+.att-table { width: 100%; border-collapse: collapse; text-align: center; }
+.att-table th, .att-table td { padding: 8px 6px; border: 1px solid #ddd6ca; font-size: 15px; }
+.att-table thead th { background: #f1ece2; }
+.att-table tbody th { background: #faf7f1; white-space: nowrap; }
+@media (max-width: 560px) { .att-sum { grid-template-columns: repeat(3, 1fr); } }
 </style>
 </head>
 <body>
@@ -2718,6 +2744,7 @@ a { color: var(--green-700); }
     <section class="section" id="tools"></section>
     <section class="section section-tint" id="guide"></section>
     <section class="section" id="faq"></section>
+    <section class="section section-tint" id="attendance"></section>
   </main>
 
   <footer class="site-footer" id="instructor"></footer>
@@ -2748,7 +2775,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.14.1",
+    version: "v1.15.0",
     logoText: "漢",
   },
 
@@ -2761,6 +2788,7 @@ window.SITE_CONFIG = {
     { id: "curriculum", label: "학습내용보기" },
     { id: "tools", label: "AI도구" },
     { id: "faq", label: "FAQ" },
+    { id: "attendance", label: "내 출결 확인" },
   ],
 
   /* 첫 화면 */
@@ -3841,6 +3869,60 @@ window.SiteStore = (function () {
       }) +
       "</div>"
   );
+
+  /* 내 출결 확인 — 구글 시트 '교양중국어2 전자 출석부'를 읽는 Apps Script에서 학번 하나의 줄만 받아 와요 */
+  (function () {
+    var ATT_URL = "https://script.google.com/macros/s/AKfycbz-QdIFcsc-TogaSspssors-t4XESiIkv97pMxi4SHYnlido7pELpq-u5appXAX4emITg/exec";
+    if (!document.getElementById("attendance")) return;
+    fill(
+      "attendance",
+      sectionHead("내 출결 확인", "학번을 입력하면 본인의 출결만 보여요. 수업이 끝난 뒤 교수자가 입력하면 반영돼요.") +
+        '<div class="card att-box">' +
+        '<form class="att-form" autocomplete="off"><label for="att-id">학번</label>' +
+        '<input id="att-id" type="text" inputmode="numeric" maxlength="12" placeholder="예: 2024123456" />' +
+        '<button type="submit" class="att-btn">확인</button></form>' +
+        '<div class="att-out" aria-live="polite"></div></div>'
+    );
+    var form = document.querySelector("#attendance .att-form");
+    var input = document.getElementById("att-id");
+    var out = document.querySelector("#attendance .att-out");
+    var CLS = { "출": "ok", "지": "late", "결": "abs", "공": "exc" };
+    function msg(t) { out.innerHTML = '<p class="att-msg">' + esc(t) + "</p>"; }
+    function show(d) {
+      if (!d || !d.ok) { msg((d && d.msg) || "조회하지 못했어요. 잠시 뒤 다시 해 보세요."); return; }
+      var rows = (d.days || []).map(function (day) {
+        return "<tr><th>" + esc(day.d) + "</th>" + (day.p || []).map(function (s) {
+          return '<td class="att-' + (CLS[s] || "none") + '">' + (s ? esc(s) : "·") + "</td>";
+        }).join("") + "</tr>";
+      }).join("");
+      out.innerHTML =
+        '<p class="att-who"><strong>' + esc(d.name) + "</strong> · " + esc(d.dept) + "</p>" +
+        '<div class="att-sum">' +
+        '<div class="att-card ok"><b>' + d.present + "</b><span>출석(교시)</span></div>" +
+        '<div class="att-card late"><b>' + d.late + "</b><span>지각</span></div>" +
+        '<div class="att-card abs"><b>' + d.absent + "</b><span>결석</span></div>" +
+        '<div class="att-card exc"><b>' + d.excused + "</b><span>공결</span></div>" +
+        '<div class="att-card tot"><b>' + d.converted + "</b><span>환산 결석</span></div></div>" +
+        '<p class="att-rule">교시 단위로 셉니다. 교시 시작 후 ' + esc(d.lateMinutes) + "분 이상 늦으면 지각이고, 지각 " + esc(d.lateToAbsent) +
+        "교시는 결석 1교시로 환산해요. 칸의 · 는 아직 입력 전이에요.</p>" +
+        '<div class="att-scroll"><table class="att-table"><thead><tr><th>날짜</th><th>1교시</th><th>2교시</th><th>3교시</th><th>4교시</th></tr></thead><tbody>' +
+        rows + "</tbody></table></div>" +
+        '<p class="att-help">출결이 사실과 다르면 수업 시간이나 이메일로 교수자에게 알려 주세요.</p>';
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var id = input.value.replace(/\s/g, "");
+      if (!/^\d{8,12}$/.test(id)) { msg("학번은 숫자 8~12자리로 입력해 주세요."); return; }
+      msg("확인하는 중이에요…");
+      var cb = "attcb" + Date.now(), s = document.createElement("script"), done = false;
+      function end() { done = true; delete window[cb]; if (s.parentNode) s.parentNode.removeChild(s); }
+      var timer = setTimeout(function () { if (!done) { end(); msg("응답이 늦어요. 잠시 뒤 다시 해 보세요."); } }, 20000);
+      window[cb] = function (d) { clearTimeout(timer); end(); show(d); };
+      s.onerror = function () { clearTimeout(timer); if (!done) { end(); msg("조회하지 못했어요. 인터넷 연결을 확인해 주세요."); } };
+      s.src = ATT_URL + "?id=" + encodeURIComponent(id) + "&callback=" + cb;
+      document.body.appendChild(s);
+    });
+  })();
 
   /* 푸터 — 교수자 사진 · 소개 · 연락처 */
   var p = C.instructor;
