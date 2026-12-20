@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>교양중국어2 | 고려대학교 중어중문학과</title>
   <style>
 /* ===== 색과 기본 값 (색을 바꾸려면 여기만 고치세요) ===== */
@@ -2714,6 +2715,60 @@ a { color: var(--green-700); }
 </style>
 </head>
 <body>
+  <script>
+  /* 수강생 학번 확인 (입장 화면).
+     GATE_ON을 true로 바꾸면 켜져요. 켜기 전에 출석부 시트에 수강생 전원의 학번이 들어 있어야 해요.
+     학번은 '내 출결 확인'과 같은 Apps Script로 출석부 명단에서 확인해요. 눈가림 수준의 입구라서 완전한 보안은 아니에요. */
+  (function () {
+    var GATE_ON = false;
+    var URL = "https://script.google.com/macros/s/AKfycbz-QdIFcsc-TogaSspssors-t4XESiIkv97pMxi4SHYnlido7pELpq-u5appXAX4emITg/exec";
+    var KEY = "cc2_gate_ok";
+    if (!GATE_ON) return;
+    try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+    var box = document.createElement("div");
+    box.id = "gate";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:#f6f1e7;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,'Malgun Gothic',sans-serif;";
+    box.innerHTML =
+      '<form id="gate-form" autocomplete="off" style="background:#fff;border:1px solid #e3d8c6;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.12);max-width:380px;width:100%;padding:28px 24px;text-align:center;">' +
+      '<div style="font-size:34px;color:#b5432f;font-weight:700;line-height:1">漢</div>' +
+      '<h1 style="font-size:20px;margin:10px 0 4px;color:#2b2420">교양중국어2</h1>' +
+      '<p style="margin:0 0 18px;color:#6b5f55;font-size:14px;line-height:1.5">수강생만 들어올 수 있어요.<br>학번을 입력해 주세요.</p>' +
+      '<input id="gate-id" type="text" inputmode="numeric" maxlength="12" placeholder="예: 2024123456" style="width:100%;box-sizing:border-box;padding:12px;font-size:17px;border:1px solid #cdbfa9;border-radius:10px;text-align:center;">' +
+      '<button type="submit" id="gate-btn" style="margin-top:12px;width:100%;padding:12px;font-size:16px;font-weight:700;color:#fff;background:#b5432f;border:0;border-radius:10px;cursor:pointer;">입장하기</button>' +
+      '<p id="gate-msg" aria-live="polite" style="min-height:20px;margin:12px 0 0;color:#b5432f;font-size:14px"></p>' +
+      '<p style="margin:6px 0 0;color:#8a7d70;font-size:12px">학번이 안 되면 교수자에게 알려 주세요.</p>' +
+      '</form>';
+    document.body.appendChild(box);
+    document.documentElement.style.overflow = "hidden";
+    var form = box.querySelector("#gate-form"), input = box.querySelector("#gate-id"), msg = box.querySelector("#gate-msg"), btn = box.querySelector("#gate-btn");
+    setTimeout(function () { input.focus(); }, 50);
+    function say(t) { msg.textContent = t; }
+    function open() {
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      box.remove();
+      document.documentElement.style.overflow = "";
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var id = input.value.replace(/\s/g, "");
+      if (!/^\d{8,12}$/.test(id)) { say("학번은 숫자 8~12자리로 입력해 주세요."); return; }
+      say("확인하는 중이에요…"); btn.disabled = true;
+      var cb = "gatecb" + Date.now(), s = document.createElement("script"), done = false;
+      function end() { done = true; btn.disabled = false; delete window[cb]; if (s.parentNode) s.parentNode.removeChild(s); }
+      var timer = setTimeout(function () { if (!done) { end(); say("응답이 늦어요. 잠시 뒤 다시 해 보세요."); } }, 20000);
+      window[cb] = function (d) {
+        clearTimeout(timer); end();
+        if (d && d.ok) open();
+        else say("명단에 없는 학번이에요. 학번을 다시 확인하거나 교수자에게 알려 주세요.");
+      };
+      s.onerror = function () { clearTimeout(timer); if (!done) { end(); say("확인하지 못했어요. 인터넷 연결을 확인해 주세요."); } };
+      s.src = URL + "?id=" + encodeURIComponent(id) + "&callback=" + cb;
+      document.body.appendChild(s);
+    });
+  })();
+  </script>
   <header class="site-header" id="top">
     <div class="header-inner">
       <a class="brand" href="#top">
@@ -2782,7 +2837,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.16.1",
+    version: "v1.17.0",
     logoText: "漢",
   },
 
