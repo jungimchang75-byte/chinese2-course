@@ -196,14 +196,6 @@ add(head("헷갈려요 ② 见 · 到 · 懂", "gold") + """
   <div style='border-top:2px solid rgba(0,0,0,.12);margin-top:22px;padding-top:18px;padding-left:34px' class='zh'><span style='font-size:44px'>""" + sy("我没听懂。") + """</span><div class='py'>Wǒ méi tīngdǒng.</div><div class='ko' style='margin-top:4px'>못 알아들었어요.</div></div></div></div>
 <div class='pg'>11</div>""")
 
-# 13 把·被
-add(head("把자문 · 被자문에서도 써요", "gold") + rows([
- ("我把作业做完了。", "Wǒ bǎ zuòyè zuòwán le.", "저는 숙제를 다 했어요."),
- ("蛋糕被弟弟吃完了。", "Dàngāo bèi dìdi chīwán le.", "케이크는 동생이 다 먹었어요. (8과)"),
- ("票差点儿就买到了。", "Piào chàdiǎnr jiù mǎidào le.", "표를 거의 살 뻔했는데(못 샀어요). (8과)"),
- ("票差点儿没买到。", "Piào chàdiǎnr méi mǎidào.", "표를 겨우 샀어요. (8과)"),
-], top=180, h=140, gap=18, color="g") + "<div class='pg'>13</div>")
-
 # 14 한눈에 정리
 add(head("한눈에 정리") + """
 <div style='position:absolute;left:67px;top:172px;width:1466px;display:grid;gap:22px'>
