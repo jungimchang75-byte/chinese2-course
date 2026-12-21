@@ -203,7 +203,7 @@ body .site-footer { background: transparent !important; color: var(--text-soft);
 /* 회원가입·내 강의실은 쓰지 않음 (출석·과제는 LMS에서 관리) */
 #apply[hidden], #classroom[hidden], #stats[hidden], #poll[hidden] { display: none !important; }
 /* 화면 전환: 메뉴에서 고른 섹션 하나만 보임 */
-main > section.view-off, .syl-block.view-off { display: none !important; }
+main > section.view-off, .syl-block.view-off, .ach-pane.view-off { display: none !important; }
 
 /* 메뉴 드롭다운 (교과목 소개) */
 .nav-caret { font-size: 0.75em; margin-left: 2px; }
@@ -2725,6 +2725,9 @@ a { color: var(--green-700); }
 .att-table th, .att-table td { padding: 8px 6px; border: 1px solid #ddd6ca; font-size: 15px; }
 .att-table thead th { background: #f1ece2; }
 .att-table tbody th { background: #faf7f1; white-space: nowrap; }
+.att-sum.ach-sum3 { grid-template-columns: repeat(3, 1fr); }
+.ach-h3 { margin: 22px 0 0; font-size: 17px; }
+td.att-none { color: #9a9287; }
 @media (max-width: 560px) { .att-sum { grid-template-columns: repeat(3, 1fr); } }
 </style>
 </head>
@@ -2851,7 +2854,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.24.1",
+    version: "v1.25.0",
     logoText: "漢",
   },
 
@@ -2864,7 +2867,11 @@ window.SITE_CONFIG = {
     { id: "curriculum", label: "학습내용보기" },
     { id: "tools", label: "AI도구" },
     { id: "faq", label: "FAQ" },
-    { id: "attendance", label: "내 출결 확인" },
+    { id: "attendance", label: "내 성취도 확인", children: [
+      { id: "ach-att", label: "출결" },
+      { id: "ach-assign", label: "과제 제출" },
+      { id: "ach-score", label: "퀴즈 · 중간 · 기말고사" },
+    ] }, // 학번으로 본인의 출결·과제 제출·퀴즈·시험 점수를 확인 (구글 시트 + Apps Script)
   ],
 
   /* 첫 화면 */
@@ -3945,33 +3952,70 @@ window.SiteStore = (function () {
       "</div>"
   );
 
-  /* 내 출결 확인 — 구글 시트 '교양중국어2 전자 출석부'를 읽는 Apps Script에서 학번 하나의 줄만 받아 와요 */
+  /* 내 성취도 확인 — 구글 시트 '교양중국어2 전자 출석부'를 읽는 Apps Script에서 학번 하나의 줄만 받아 와요
+     · 출결: 출석부 탭 (?id=학번)
+     · 과제 제출·퀴즈·중간/기말고사: 성취도 탭 (?type=ach&id=학번) — Apps Script에 성취도 코드를 넣어야 작동해요 */
   (function () {
     var ATT_URL = "https://script.google.com/macros/s/AKfycbz-QdIFcsc-TogaSspssors-t4XESiIkv97pMxi4SHYnlido7pELpq-u5appXAX4emITg/exec";
     if (!document.getElementById("attendance")) return;
-    fill(
-      "attendance",
-      sectionHead("내 출결 확인", "학번을 입력하면 본인의 출결만 보여요. 수업이 끝난 뒤 교수자가 입력하면 반영돼요.") +
-        '<div class="card att-box">' +
-        '<form class="att-form" autocomplete="off"><label for="att-id">학번</label>' +
-        '<input id="att-id" type="text" inputmode="numeric" maxlength="12" placeholder="예: 2024123456" />' +
-        '<button type="submit" class="att-btn">확인</button></form>' +
-        '<div class="att-out" aria-live="polite"></div></div>'
+    var QUIZ = [
+      { k: 1, range: "제1-2과", date: "12/24(목)" }, { k: 2, range: "제3-4과", date: "12/30(수)" },
+      { k: 3, range: "제6-7과", date: "1/11(월)" }, { k: 4, range: "제8-9과", date: "1/14(목)" },
+    ];
+    var EXAM = [{ key: "중간", label: "중간고사", date: "1/4(월)", range: "제1-5과" }, { key: "기말", label: "기말고사", date: "1/15(금)", range: "제6-9과" }];
+    function paneHTML(id, title, lead) {
+      return '<div class="ach-pane" id="' + id + '">' + sectionHead(title, lead) +
+        '<div class="card att-box"><form class="att-form" autocomplete="off"><label for="' + id + '-id">학번</label>' +
+        '<input id="' + id + '-id" type="text" inputmode="numeric" maxlength="12" placeholder="예: 2024123456" />' +
+        '<button type="submit" class="att-btn">확인</button></form><div class="att-out" aria-live="polite"></div></div></div>';
+    }
+    fill("attendance",
+      paneHTML("ach-att", "내 출결 확인", "학번을 입력하면 본인의 출결만 보여요. 수업이 끝난 뒤 교수자가 입력하면 반영돼요.") +
+      paneHTML("ach-assign", "내 과제 제출 확인", "학번을 입력하면 본인의 과제 제출 여부만 보여요. 수업 시간에 낸 과제를 교수자가 확인한 뒤 반영돼요.") +
+      paneHTML("ach-score", "내 퀴즈 · 중간 · 기말고사 확인", "학번을 입력하면 본인의 퀴즈(총 4회)와 중간·기말고사(말하기 + 쓰기) 점수만 보여요. 채점이 끝난 뒤 교수자가 입력하면 반영돼요.")
     );
-    var form = document.querySelector("#attendance .att-form");
-    var input = document.getElementById("att-id");
-    var out = document.querySelector("#attendance .att-out");
+    var lastId = "";
+    function jsonp(query, done, fail) {
+      var cb = "attcb" + Date.now(), s = document.createElement("script"), ended = false;
+      function end() { ended = true; delete window[cb]; if (s.parentNode) s.parentNode.removeChild(s); }
+      var timer = setTimeout(function () { if (!ended) { end(); fail("응답이 늦어요. 잠시 뒤 다시 해 보세요."); } }, 20000);
+      window[cb] = function (d) { clearTimeout(timer); end(); done(d); };
+      s.onerror = function () { clearTimeout(timer); if (!ended) { end(); fail("조회하지 못했어요. 인터넷 연결을 확인해 주세요."); } };
+      s.src = ATT_URL + "?" + query + "&callback=" + cb;
+      document.body.appendChild(s);
+    }
+    function wire(id, render, type) {
+      var pane = document.getElementById(id);
+      var form = pane.querySelector(".att-form"), input = pane.querySelector("input"), out = pane.querySelector(".att-out");
+      function msg(t) { out.innerHTML = '<p class="att-msg">' + esc(t) + "</p>"; }
+      input.addEventListener("input", function () { lastId = input.value; });
+      input.addEventListener("focus", function () { if (!input.value && lastId) input.value = lastId; });
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var sid = input.value.replace(/\s/g, "");
+        if (!/^\d{8,12}$/.test(sid)) { msg("학번은 숫자 8~12자리로 입력해 주세요."); return; }
+        lastId = sid;
+        msg("확인하는 중이에요…");
+        jsonp((type ? "type=" + type + "&" : "") + "id=" + encodeURIComponent(sid), function (d) {
+          if (!d || !d.ok) { msg((d && d.msg) || "조회하지 못했어요. 잠시 뒤 다시 해 보세요."); return; }
+          if (type && !d.v) { msg("성취도 점수는 아직 준비 중이에요. 교수자가 입력하면 볼 수 있어요."); return; }
+          out.innerHTML = render(d);
+        }, msg);
+      });
+    }
+    function who(d) { return '<p class="att-who"><strong>' + esc(d.name) + "</strong> · " + esc(d.dept) + "</p>"; }
+    function blank(v) { return v === "" || v == null; }
+    function num(v) { return blank(v) ? NaN : Number(v); }
+
+    /* 출결 */
     var CLS = { "출": "ok", "지": "late", "결": "abs", "공": "exc" };
-    function msg(t) { out.innerHTML = '<p class="att-msg">' + esc(t) + "</p>"; }
-    function show(d) {
-      if (!d || !d.ok) { msg((d && d.msg) || "조회하지 못했어요. 잠시 뒤 다시 해 보세요."); return; }
+    wire("ach-att", function (d) {
       var rows = (d.days || []).map(function (day) {
         return "<tr><th>" + esc(day.d) + "</th>" + (day.p || []).map(function (s) {
           return '<td class="att-' + (CLS[s] || "none") + '">' + (s ? esc(s) : "·") + "</td>";
         }).join("") + "</tr>";
       }).join("");
-      out.innerHTML =
-        '<p class="att-who"><strong>' + esc(d.name) + "</strong> · " + esc(d.dept) + "</p>" +
+      return who(d) +
         '<div class="att-sum">' +
         '<div class="att-card ok"><b>' + d.present + "</b><span>출석(공결 포함)</span></div>" +
         '<div class="att-card late"><b>' + d.late + "</b><span>지각</span></div>" +
@@ -3983,20 +4027,50 @@ window.SiteStore = (function () {
         '<div class="att-scroll"><table class="att-table"><thead><tr><th>날짜</th><th>1교시</th><th>2교시</th><th>3교시</th><th>4교시</th></tr></thead><tbody>' +
         rows + "</tbody></table></div>" +
         '<p class="att-help">출결이 사실과 다르면 수업 시간이나 이메일로 교수자에게 알려 주세요.</p>';
-    }
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var id = input.value.replace(/\s/g, "");
-      if (!/^\d{8,12}$/.test(id)) { msg("학번은 숫자 8~12자리로 입력해 주세요."); return; }
-      msg("확인하는 중이에요…");
-      var cb = "attcb" + Date.now(), s = document.createElement("script"), done = false;
-      function end() { done = true; delete window[cb]; if (s.parentNode) s.parentNode.removeChild(s); }
-      var timer = setTimeout(function () { if (!done) { end(); msg("응답이 늦어요. 잠시 뒤 다시 해 보세요."); } }, 20000);
-      window[cb] = function (d) { clearTimeout(timer); end(); show(d); };
-      s.onerror = function () { clearTimeout(timer); if (!done) { end(); msg("조회하지 못했어요. 인터넷 연결을 확인해 주세요."); } };
-      s.src = ATT_URL + "?id=" + encodeURIComponent(id) + "&callback=" + cb;
-      document.body.appendChild(s);
+    }, "");
+
+    /* 과제 제출: 과제 목록·마감은 '학습 내용'의 과제에서 가져오고, 제출 여부(O·△·X)는 시트의 「과제1~9」 칸 */
+    var ASSIGN = (C.curriculum.weeks || []).filter(function (w) { return w.assignment && w.assignment.title; }).map(function (w, i) {
+      return { k: i + 1, title: w.assignment.title, due: w.assignment.due };
     });
+    var STATE = { "O": ["ok", "제출"], "△": ["late", "늦게 제출"], "X": ["abs", "미제출"] };
+    wire("ach-assign", function (d) {
+      var n = 0, late = 0, miss = 0;
+      var rows = ASSIGN.map(function (a) {
+        var v = String(d.v["과제" + a.k] == null ? "" : d.v["과제" + a.k]).trim().toUpperCase().replace("Ｏ", "O");
+        var st = STATE[v];
+        if (v === "O") n++; else if (v === "△") { n++; late++; } else if (v === "X") miss++;
+        var due = a.due ? fmtDateTime(parseDate(a.due)) : "";
+        return "<tr><th>" + esc(a.title.replace(/ 제출$/, "")) + "</th><td>" + esc(due) + '</td><td class="att-' + (st ? st[0] : "none") + '">' + (st ? esc(st[1]) : "·") + "</td></tr>";
+      }).join("");
+      return who(d) +
+        '<div class="att-sum ach-sum3">' +
+        '<div class="att-card ok"><b>' + n + " / " + ASSIGN.length + "</b><span>제출(늦게 낸 것 포함)</span></div>" +
+        '<div class="att-card late"><b>' + late + "</b><span>늦게 제출</span></div>" +
+        '<div class="att-card abs"><b>' + miss + "</b><span>미제출</span></div></div>" +
+        '<div class="att-scroll"><table class="att-table"><thead><tr><th>과제</th><th>마감</th><th>제출 여부</th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
+        '<p class="att-rule">칸의 · 는 아직 입력 전이에요. 과제는 수업 시간에 제출하고, 교수자가 확인한 뒤 반영돼요.</p>' +
+        '<p class="att-help">제출 여부가 사실과 다르면 수업 시간이나 이메일로 교수자에게 알려 주세요.</p>';
+    }, "ach");
+
+    /* 퀴즈(총 4회) · 중간고사 · 기말고사(말하기 + 쓰기): 시트의 「퀴즈1~4」「중간 말하기」「중간 쓰기」「기말 말하기」「기말 쓰기」 칸 */
+    wire("ach-score", function (d) {
+      function cell(v) { return blank(v) ? "·" : esc(v); }
+      var qs = QUIZ.map(function (q) {
+        var v = d.v["퀴즈" + q.k];
+        return "<tr><th>퀴즈 " + q.k + "</th><td>" + esc(q.range) + "</td><td>" + esc(q.date) + '</td><td class="' + (blank(v) ? "att-none" : "att-ok") + '">' + cell(v) + "</td></tr>";
+      }).join("");
+      var ex = EXAM.map(function (e) {
+        var a = d.v[e.key + " 말하기"], b = d.v[e.key + " 쓰기"];
+        var sum = !isNaN(num(a)) && !isNaN(num(b)) ? num(a) + num(b) : null;
+        return "<tr><th>" + esc(e.label) + "</th><td>" + esc(e.date + " · " + e.range) + "</td><td>" + cell(a) + "</td><td>" + cell(b) + "</td><td>" + (sum == null ? "·" : "<b>" + sum + "</b>") + "</td></tr>";
+      }).join("");
+      return who(d) +
+        '<h3 class="ach-h3">퀴즈 (총 4회)</h3><div class="att-scroll"><table class="att-table"><thead><tr><th>회차</th><th>범위</th><th>날짜</th><th>점수</th></tr></thead><tbody>' + qs + "</tbody></table></div>" +
+        '<h3 class="ach-h3">중간고사 · 기말고사 (말하기 + 쓰기)</h3><div class="att-scroll"><table class="att-table"><thead><tr><th>시험</th><th>날짜 · 범위</th><th>말하기</th><th>쓰기</th><th>합계</th></tr></thead><tbody>' + ex + "</tbody></table></div>" +
+        '<p class="att-rule">칸의 · 는 아직 입력 전이에요. 말하기와 쓰기가 모두 입력되면 합계가 나와요.</p>' +
+        '<p class="att-help">점수가 사실과 다르면 수업 시간이나 이메일로 교수자에게 알려 주세요.</p>';
+    }, "ach");
   })();
 
   /* 푸터 — 교수자 사진 · 소개 · 연락처 */
@@ -4128,7 +4202,7 @@ window.SiteStore = (function () {
       sec.classList.toggle("view-off", parent ? sec.id !== parent : inMenu);
     });
     /* 교과목 소개 하위 항목 */
-    document.querySelectorAll(".syl-block").forEach(function (b) {
+    document.querySelectorAll(".syl-block, .ach-pane").forEach(function (b) {
       b.classList.toggle("view-off", !!CHILD_OF[id] && b.id !== id);
       if (b.classList.contains("guide-acc")) b.open = b.id === id; /* 수강안내: 메뉴에서 고른 항목만 펼침, '수강안내' 화면에서는 모두 접힘 */
     });
@@ -4140,6 +4214,7 @@ window.SiteStore = (function () {
   }
   function route(keepScroll) {
     var id = decodeURIComponent(location.hash.slice(1));
+    if (id === "attendance") id = "ach-att"; /* 예전 주소(#attendance)는 출결 화면으로 */
     if (!id || id === "top" || VIEW_IDS.indexOf(id) >= 0 || CHILD_OF[id]) showView(id === "top" ? "" : id, keepScroll);
     /* 그 밖의 #주소(문제 번호 등)는 화면을 바꾸지 않음 */
   }
