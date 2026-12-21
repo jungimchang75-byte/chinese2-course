@@ -2854,7 +2854,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.27.0",
+    version: "v1.28.0",
     logoText: "漢",
   },
 
@@ -7476,12 +7476,13 @@ window.SiteStore = (function () {
     },
   };
   var ADV = {
+    /* [메뉴 id(과 안에서 겹치면 안 됨), 글자, 파일 경로, 내려받을 때 이름, 묶음 이름] — 묶음마다 「심화학습」 메뉴에 한 줄이 생기고, 마우스를 올리면 오른쪽에 항목이 펼쳐져요 */
     101: [
-      ["ppt", "📽️ 문법설명", "", ""],
-      ["pdf", "📝 연습문제", "files/lesson101-practice.pdf", "동량보어와 시량보어 (연습문제).pdf"],
-      ["pdf", "📘 결과보어 보충자료", "files/lesson101-resultcomp-supplement.pdf", "결과보어 보충자료.pdf"],
-      ["pdf", "📝 결과보어 연습문제", "files/lesson101-resultcomp-practice.pdf", "결과보어 연습문제.pdf"],
-      ["pdf", "✅ 결과보어 정답·해설", "files/lesson101-resultcomp-answers.pdf", "결과보어 연습문제 정답과 해설.pdf"],
+      ["ppt", "📽️ 문법설명", "", "", "동량/시량보어"],
+      ["pdf-dl", "📝 연습문제", "files/lesson101-practice.pdf", "동량보어와 시량보어 (연습문제).pdf", "동량/시량보어"],
+      ["gr-sup", "📘 문법설명", "files/lesson101-resultcomp-supplement.pdf", "결과보어 보충자료.pdf", "결과보어"],
+      ["gr-prac", "📝 연습문제", "files/lesson101-resultcomp-practice.pdf", "결과보어 연습문제.pdf", "결과보어"],
+      ["gr-ans", "✅ 정답·해설", "files/lesson101-resultcomp-answers.pdf", "결과보어 연습문제 정답과 해설.pdf", "결과보어"],
     ],
   };
   /* 🔊 음원 버튼: 과(WEEK_CONTENT 번호) → 그 과 음원이 든 구글 드라이브 폴더 주소. 링크가 있는 과에만 버튼이 보여요. 새 과는 한 줄 추가. */
@@ -8481,12 +8482,21 @@ window.SiteStore = (function () {
         return inner ? '<div class="wa-sub"><button type="button" class="wa-sub-h" aria-haspopup="menu">' + g + '</button><div class="wa-submenu" role="menu">' + inner + "</div></div>" : "";
       }).join("");
     }
+    if (def.id === "advanced") {
+      /* 심화학습: 묶음(동량/시량보어, 결과보어)만 보이고, 마우스를 올리면 오른쪽에 문법설명·연습문제가 펼쳐져요 */
+      var groups = [];
+      items.forEach(function (x) { if (groups.indexOf(x[4]) < 0) groups.push(x[4]); });
+      m.innerHTML = groups.map(function (g) {
+        var inner = items.filter(function (x) { return x[4] === g; }).map(function (x) { return '<button type="button" role="menuitem" data-mode="' + x[0] + '">' + x[1] + "</button>"; }).join("");
+        return '<div class="wa-sub"><button type="button" class="wa-sub-h" aria-haspopup="menu">' + g + '</button><div class="wa-submenu" role="menu">' + inner + "</div></div>";
+      }).join("");
+    }
     tabs.appendChild(m);
     var bb = btn.getBoundingClientRect(), tb = tabs.getBoundingClientRect();
     m.style.left = Math.max(0, Math.min(bb.left - tb.left, tb.width - m.offsetWidth)) + "px";
     m.style.top = (bb.bottom - tb.top + 4) + "px";
     btn.setAttribute("aria-expanded", "true");
-    if (def.id !== "audio") m.querySelector("button").focus();
+    if (def.id !== "audio" && def.id !== "advanced") m.querySelector("button").focus();
   }
   document.addEventListener("click", function (e) {
     if (!e.target.closest(".wa-menu, .wa-tabs [aria-expanded]")) closeMenus();
