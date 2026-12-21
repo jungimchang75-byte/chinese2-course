@@ -18268,33 +18268,6 @@ window.WEEK_CONTENT = {
    },
    {
     "type": "문형",
-    "zh": "刚才还拿着呢！",
-    "pinyin": "Gāngcái hái názhe ne!",
-    "ko": "방금까지도 들고 있었는데!",
-    "point": "拿着 지속",
-    "pattern": "동사 + 着 + 呢",
-    "explain": "着는 들고 있는 상태가 계속되었음을 나타내고, 呢가 '~하고 있었다니까'라는 어감을 더해요."
-   },
-   {
-    "type": "문형",
-    "zh": "是不是放在包里？",
-    "pinyin": "Shì bu shì fàng zài bāo li?",
-    "ko": "가방에 넣은 거 아니에요?",
-    "point": "放在 개사구 보어",
-    "pattern": "동사 + 在 + 장소",
-    "explain": "물건이 놓인 결과 위치를 동사 뒤 在+장소로 나타내요."
-   },
-   {
-    "type": "문형",
-    "zh": "不好意思，让你久等了。",
-    "pinyin": "Bù hǎoyìsi, ràng nǐ jiǔ děng le.",
-    "ko": "미안해요, 오래 기다리게 했네요.",
-    "point": "让 사역",
-    "pattern": "让 + 사람 + 동사",
-    "explain": "你는 让의 목적어이면서 等의 주어예요. 이런 문장을 겸어문이라고 해요."
-   },
-   {
-    "type": "문형",
     "zh": "因为首尔的天气不好，所以飞机延迟了一个小时。",
     "pinyin": "Yīnwèi Shǒu'ěr de tiānqì bù hǎo, suǒyǐ fēijī yánchí le yí ge xiǎoshí.",
     "ko": "서울 날씨가 안 좋아서 비행기가 한 시간 늦어졌어요.",
@@ -18304,12 +18277,12 @@ window.WEEK_CONTENT = {
    },
    {
     "type": "문형",
-    "zh": "对了，老李他们过得好吗？",
-    "pinyin": "Duì le, Lǎo Lǐ tāmen guò de hǎo ma?",
-    "ko": "참, 라오리네는 잘 지내요?",
-    "point": "过得好吗 상태보어",
-    "pattern": "동사 + 得 + 형용사 + 吗？",
-    "explain": "对了는 화제를 바꿀 때 '참, 그런데'라는 뜻이에요. 过得好는 '잘 지내다'."
+    "zh": "刚才还拿着呢！",
+    "pinyin": "Gāngcái hái názhe ne!",
+    "ko": "방금까지도 들고 있었는데!",
+    "point": "拿着 지속",
+    "pattern": "동사 + 着 + 呢",
+    "explain": "着는 들고 있는 상태가 계속되었음을 나타내고, 呢가 '~하고 있었다니까'라는 어감을 더해요."
    },
    {
     "type": "문법",
@@ -18384,6 +18357,15 @@ window.WEEK_CONTENT = {
     "explain": "走着去는 '걸어서 가다'라는 이동 방식이에요."
    },
    {
+    "type": "문형",
+    "zh": "是不是放在包里？",
+    "pinyin": "Shì bu shì fàng zài bāo li?",
+    "ko": "가방에 넣은 거 아니에요?",
+    "point": "放在 개사구 보어",
+    "pattern": "동사 + 在 + 장소",
+    "explain": "물건이 놓인 결과 위치를 동사 뒤 在+장소로 나타내요."
+   },
+   {
     "type": "문법",
     "zh": "他住在北京。",
     "pinyin": "Tā zhù zài Běijīng.",
@@ -18391,6 +18373,15 @@ window.WEEK_CONTENT = {
     "point": "住在",
     "pattern": "동사 + 在 + 장소",
     "explain": "住在, 坐在, 写在처럼 동사 뒤에 在+장소를 붙여요."
+   },
+   {
+    "type": "문형",
+    "zh": "不好意思，让你久等了。",
+    "pinyin": "Bù hǎoyìsi, ràng nǐ jiǔ děng le.",
+    "ko": "미안해요, 오래 기다리게 했네요.",
+    "point": "让 사역",
+    "pattern": "让 + 사람 + 동사",
+    "explain": "你는 让의 목적어이면서 等의 주어예요. 이런 문장을 겸어문이라고 해요."
    },
    {
     "type": "문법",
@@ -18427,6 +18418,15 @@ window.WEEK_CONTENT = {
     "point": "派 겸어문",
     "pattern": "주어 + 派 + 사람 + 동사",
     "explain": "派(파견하다)도 겸어문을 만들어요."
+   },
+   {
+    "type": "문형",
+    "zh": "对了，老李他们过得好吗？",
+    "pinyin": "Duì le, Lǎo Lǐ tāmen guò de hǎo ma?",
+    "ko": "참, 라오리네는 잘 지내요?",
+    "point": "过得好吗 상태보어",
+    "pattern": "동사 + 得 + 형용사 + 吗？",
+    "explain": "对了는 화제를 바꿀 때 '참, 그런데'라는 뜻이에요. 过得好는 '잘 지내다'."
    },
    {
     "type": "문법",
@@ -19025,42 +19025,6 @@ window.WEEK_CONTENT = {
     "explain": "打工은 이합사라 의문사 什么가 동사와 목적어 사이에 들어가요."
    },
    {
-    "type": "문형",
-    "zh": "你辛辛苦苦挣来的钱，还是自己用吧。",
-    "pinyin": "Nǐ xīnxīnkǔkǔ zhènglái de qián, háishi zìjǐ yòng ba.",
-    "ko": "힘들게 번 돈이니 그냥 네가 쓰는 게 낫겠어.",
-    "point": "辛辛苦苦 · 挣来 · 还是……吧",
-    "pattern": "AABB 중첩 / 동사 + 来 / 还是……吧",
-    "explain": "辛苦를 AABB로 겹쳐 '고생고생해서'라는 생생함을 더하고, 还是……吧로 권유해요."
-   },
-   {
-    "type": "문형",
-    "zh": "你是从什么时候开始工作的？",
-    "pinyin": "Nǐ shì cóng shénme shíhou kāishǐ gōngzuò de?",
-    "ko": "언제부터 일하기 시작했어요?",
-    "point": "是……的",
-    "pattern": "是 + 시간 + 동사 + 的",
-    "explain": "이미 일하고 있다는 사실을 전제로 '언제부터'를 강조해 묻는 是……的 구문이에요."
-   },
-   {
-    "type": "문형",
-    "zh": "得再做两个月家教才能买。",
-    "pinyin": "Děi zài zuò liǎng ge yuè jiājiào cái néng mǎi.",
-    "ko": "과외를 두 달 더 해야 살 수 있어요.",
-    "point": "得 děi + 才",
-    "pattern": "得 + 동사구 + 才能 + 동사",
-    "explain": "得(děi)는 '~해야 한다', 才는 '그래야 비로소'라는 뜻이에요."
-   },
-   {
-    "type": "문형",
-    "zh": "你把餐厅的位置发给我。",
-    "pinyin": "Nǐ bǎ cāntīng de wèizhi fā gěi wǒ.",
-    "ko": "식당 위치를 나한테 보내 줘.",
-    "point": "把 + 동사 + 给",
-    "pattern": "把 + 목적어 + 동사 + 给 + 사람",
-    "explain": "정해진 대상(식당 위치)을 어떻게 처리하는지 把로 강조해요."
-   },
-   {
     "type": "어휘",
     "zh": "我在便利店打工。",
     "pinyin": "Wǒ zài biànlìdiàn dǎgōng.",
@@ -19106,31 +19070,13 @@ window.WEEK_CONTENT = {
     "explain": "시간의 길이도 이합사 사이에 들어가요."
    },
    {
-    "type": "문법",
-    "zh": "现在已经十二点了，你怎么还不回来？",
-    "pinyin": "Xiànzài yǐjīng shí'èr diǎn le, nǐ zěnme hái bù huílai?",
-    "ko": "벌써 12시인데 왜 아직 안 돌아와?",
-    "point": "回来",
-    "pattern": "동사 + 来",
-    "explain": "말하는 사람(집에 있는 엄마) 쪽으로 오니까 回来예요."
-   },
-   {
-    "type": "문법",
-    "zh": "时间不早了，我该回去了。",
-    "pinyin": "Shíjiān bù zǎo le, wǒ gāi huíqu le.",
-    "ko": "시간이 늦었네요, 이제 돌아가야겠어요.",
-    "point": "回去",
-    "pattern": "동사 + 去",
-    "explain": "말하는 사람(친구 집에 있는 나)이 멀어지는 쪽이라 回去예요."
-   },
-   {
-    "type": "문법",
-    "zh": "张老师不在，她出去了。",
-    "pinyin": "Zhāng lǎoshī bú zài, tā chūqu le.",
-    "ko": "장 선생님은 안 계세요, 나가셨어요.",
-    "point": "出去",
-    "pattern": "出 + 去",
-    "explain": "안에서 밖으로, 말하는 사람에게서 멀어지는 방향이에요."
+    "type": "문형",
+    "zh": "你是从什么时候开始工作的？",
+    "pinyin": "Nǐ shì cóng shénme shíhou kāishǐ gōngzuò de?",
+    "ko": "언제부터 일하기 시작했어요?",
+    "point": "是……的",
+    "pattern": "是 + 시간 + 동사 + 的",
+    "explain": "이미 일하고 있다는 사실을 전제로 '언제부터'를 강조해 묻는 是……的 구문이에요."
    },
    {
     "type": "문법",
@@ -19161,6 +19107,42 @@ window.WEEK_CONTENT = {
    },
    {
     "type": "문법",
+    "zh": "现在已经十二点了，你怎么还不回来？",
+    "pinyin": "Xiànzài yǐjīng shí'èr diǎn le, nǐ zěnme hái bù huílai?",
+    "ko": "벌써 12시인데 왜 아직 안 돌아와?",
+    "point": "回来",
+    "pattern": "동사 + 来",
+    "explain": "말하는 사람(집에 있는 엄마) 쪽으로 오니까 回来예요."
+   },
+   {
+    "type": "문법",
+    "zh": "时间不早了，我该回去了。",
+    "pinyin": "Shíjiān bù zǎo le, wǒ gāi huíqu le.",
+    "ko": "시간이 늦었네요, 이제 돌아가야겠어요.",
+    "point": "回去",
+    "pattern": "동사 + 去",
+    "explain": "말하는 사람(친구 집에 있는 나)이 멀어지는 쪽이라 回去예요."
+   },
+   {
+    "type": "문법",
+    "zh": "张老师不在，她出去了。",
+    "pinyin": "Zhāng lǎoshī bú zài, tā chūqu le.",
+    "ko": "장 선생님은 안 계세요, 나가셨어요.",
+    "point": "出去",
+    "pattern": "出 + 去",
+    "explain": "안에서 밖으로, 말하는 사람에게서 멀어지는 방향이에요."
+   },
+   {
+    "type": "문형",
+    "zh": "得再做两个月家教才能买。",
+    "pinyin": "Děi zài zuò liǎng ge yuè jiājiào cái néng mǎi.",
+    "ko": "과외를 두 달 더 해야 살 수 있어요.",
+    "point": "得 děi + 才",
+    "pattern": "得 + 동사구 + 才能 + 동사",
+    "explain": "得(děi)는 '~해야 한다', 才는 '그래야 비로소'라는 뜻이에요."
+   },
+   {
+    "type": "문법",
     "zh": "明天考试，我今天得好好儿复习。",
     "pinyin": "Míngtiān kǎoshì, wǒ jīntiān děi hǎohāor fùxí.",
     "ko": "내일 시험이라 오늘 열심히 복습해야 해요.",
@@ -19176,6 +19158,15 @@ window.WEEK_CONTENT = {
     "point": "得의 부정 不用",
     "pattern": "不用 + 동사",
     "explain": "得(děi)의 부정은 不得가 아니라 不用이에요."
+   },
+   {
+    "type": "문형",
+    "zh": "你把餐厅的位置发给我。",
+    "pinyin": "Nǐ bǎ cāntīng de wèizhi fā gěi wǒ.",
+    "ko": "식당 위치를 나한테 보내 줘.",
+    "point": "把 + 동사 + 给",
+    "pattern": "把 + 목적어 + 동사 + 给 + 사람",
+    "explain": "정해진 대상(식당 위치)을 어떻게 처리하는지 把로 강조해요."
    },
    {
     "type": "문법",
@@ -19212,6 +19203,15 @@ window.WEEK_CONTENT = {
     "point": "把 + 了",
     "pattern": "把 + 목적어 + 동사 + 了",
     "explain": "了도 동사 뒤 부가 성분이 될 수 있어요."
+   },
+   {
+    "type": "문형",
+    "zh": "你辛辛苦苦挣来的钱，还是自己用吧。",
+    "pinyin": "Nǐ xīnxīnkǔkǔ zhènglái de qián, háishi zìjǐ yòng ba.",
+    "ko": "힘들게 번 돈이니 그냥 네가 쓰는 게 낫겠어.",
+    "point": "辛辛苦苦 · 挣来 · 还是……吧",
+    "pattern": "AABB 중첩 / 동사 + 来 / 还是……吧",
+    "explain": "辛苦를 AABB로 겹쳐 '고생고생해서'라는 생생함을 더하고, 还是……吧로 권유해요."
    },
    {
     "type": "문법",
@@ -19752,42 +19752,6 @@ window.WEEK_CONTENT = {
   },
   "sentences": [
    {
-    "type": "문형",
-    "zh": "我出门的时候天气还很好，路上突然就下起雨来了。",
-    "pinyin": "Wǒ chūmén de shíhou tiānqì hái hěn hǎo, lùshang tūrán jiù xià qǐ yǔ lái le.",
-    "ko": "나올 때는 날씨가 좋았는데 길에서 갑자기 비가 내리기 시작했어요.",
-    "point": "下起雨来",
-    "pattern": "동사 + 起 + 목적어 + 来",
-    "explain": "起来는 동작이 시작되어 이어짐을 나타내요. 목적어 雨는 起와 来 사이에 들어가요."
-   },
-   {
-    "type": "문형",
-    "zh": "我们去那里一边喝茶一边聊天儿吧。",
-    "pinyin": "Wǒmen qù nàli yìbiān hē chá yìbiān liáotiānr ba.",
-    "ko": "거기 가서 차 마시면서 이야기해요.",
-    "point": "一边……一边……",
-    "pattern": "一边 + 동사1 + 一边 + 동사2",
-    "explain": "두 동작을 동시에 한다는 뜻이에요."
-   },
-   {
-    "type": "문형",
-    "zh": "你听得懂北京话吗？",
-    "pinyin": "Nǐ tīng de dǒng Běijīnghuà ma?",
-    "ko": "베이징 말 알아들을 수 있어요?",
-    "point": "가능보어 听得懂",
-    "pattern": "동사 + 得 + 결과보어",
-    "explain": "得를 넣어 '그 결과에 도달할 수 있는지'를 나타내요."
-   },
-   {
-    "type": "문형",
-    "zh": "我觉得首尔的秋天比北京清爽一些，雾霾也没有北京严重。",
-    "pinyin": "Wǒ juéde Shǒu'ěr de qiūtiān bǐ Běijīng qīngshuǎng yìxiē, wùmái yě méiyǒu Běijīng yánzhòng.",
-    "ko": "서울의 가을이 베이징보다 좀 더 상쾌하고, 미세먼지도 베이징만큼 심하지 않은 것 같아요.",
-    "point": "比 / 没有 비교",
-    "pattern": "A比B + 형용사 + 一些 / A没有B + 형용사",
-    "explain": "一些는 '조금 더'라는 차이를 나타내요. 没有 비교는 'B만큼 ~하지 않다'예요."
-   },
-   {
     "type": "어휘",
     "zh": "今天晴天，明天阴天。",
     "pinyin": "Jīntiān qíngtiān, míngtiān yīntiān.",
@@ -19815,6 +19779,15 @@ window.WEEK_CONTENT = {
     "explain": "雾霾는 스모그·미세먼지, 口罩는 마스크예요."
    },
    {
+    "type": "문형",
+    "zh": "我出门的时候天气还很好，路上突然就下起雨来了。",
+    "pinyin": "Wǒ chūmén de shíhou tiānqì hái hěn hǎo, lùshang tūrán jiù xià qǐ yǔ lái le.",
+    "ko": "나올 때는 날씨가 좋았는데 길에서 갑자기 비가 내리기 시작했어요.",
+    "point": "下起雨来",
+    "pattern": "동사 + 起 + 목적어 + 来",
+    "explain": "起来는 동작이 시작되어 이어짐을 나타내요. 목적어 雨는 起와 来 사이에 들어가요."
+   },
+   {
     "type": "문법",
     "zh": "他从包里拿出来一本书。",
     "pinyin": "Tā cóng bāo li ná chūlai yì běn shū.",
@@ -19833,6 +19806,15 @@ window.WEEK_CONTENT = {
     "explain": "목적어가 없으면 起来를 붙여서 써요."
    },
    {
+    "type": "문형",
+    "zh": "我们去那里一边喝茶一边聊天儿吧。",
+    "pinyin": "Wǒmen qù nàli yìbiān hē chá yìbiān liáotiānr ba.",
+    "ko": "거기 가서 차 마시면서 이야기해요.",
+    "point": "一边……一边……",
+    "pattern": "一边 + 동사1 + 一边 + 동사2",
+    "explain": "두 동작을 동시에 한다는 뜻이에요."
+   },
+   {
     "type": "문법",
     "zh": "他一边走路一边看手机。",
     "pinyin": "Tā yìbiān zǒulù yìbiān kàn shǒujī.",
@@ -19840,6 +19822,15 @@ window.WEEK_CONTENT = {
     "point": "一边……一边……",
     "pattern": "一边A一边B",
     "explain": "동시 동작. 위험한 습관을 말할 때도 자주 써요."
+   },
+   {
+    "type": "문형",
+    "zh": "你听得懂北京话吗？",
+    "pinyin": "Nǐ tīng de dǒng Běijīnghuà ma?",
+    "ko": "베이징 말 알아들을 수 있어요?",
+    "point": "가능보어 听得懂",
+    "pattern": "동사 + 得 + 결과보어",
+    "explain": "得를 넣어 '그 결과에 도달할 수 있는지'를 나타내요."
    },
    {
     "type": "문법",
@@ -19885,6 +19876,15 @@ window.WEEK_CONTENT = {
     "point": "坐得下",
     "pattern": "동사 + 得 + 下",
     "explain": "下는 공간에 들어갈 수 있는지를 나타내요."
+   },
+   {
+    "type": "문형",
+    "zh": "我觉得首尔的秋天比北京清爽一些，雾霾也没有北京严重。",
+    "pinyin": "Wǒ juéde Shǒu'ěr de qiūtiān bǐ Běijīng qīngshuǎng yìxiē, wùmái yě méiyǒu Běijīng yánzhòng.",
+    "ko": "서울의 가을이 베이징보다 좀 더 상쾌하고, 미세먼지도 베이징만큼 심하지 않은 것 같아요.",
+    "point": "比 / 没有 비교",
+    "pattern": "A比B + 형용사 + 一些 / A没有B + 형용사",
+    "explain": "一些는 '조금 더'라는 차이를 나타내요. 没有 비교는 'B만큼 ~하지 않다'예요."
    },
    {
     "type": "문법",
@@ -20511,51 +20511,6 @@ window.WEEK_CONTENT = {
   },
   "sentences": [
    {
-    "type": "문형",
-    "zh": "今天晚上人怎么这么多！",
-    "pinyin": "Jīntiān wǎnshang rén zěnme zhème duō!",
-    "ko": "오늘 저녁엔 사람이 왜 이렇게 많아요!",
-    "point": "怎么这么 + 형용사",
-    "pattern": "怎么 + 这么 + 형용사",
-    "explain": "이유를 묻기보다 예상 밖이라 놀라는 감탄에 가까워요."
-   },
-   {
-    "type": "문형",
-    "zh": "您想吃什么在上面打钩就可以。",
-    "pinyin": "Nín xiǎng chī shénme zài shàngmiàn dǎgōu jiù kěyǐ.",
-    "ko": "드시고 싶은 걸 위에 체크하시면 돼요.",
-    "point": "什么 비의문",
-    "pattern": "想 + 동사 + 什么，……就可以",
-    "explain": "什么는 '무엇이든'의 뜻으로, 질문이 아니에요. 打钩는 ✓표시하다."
-   },
-   {
-    "type": "문형",
-    "zh": "其他的中国菜我不太熟悉，你来点吧！",
-    "pinyin": "Qítā de Zhōngguó cài wǒ bú tài shúxī, nǐ lái diǎn ba!",
-    "ko": "다른 중국 요리는 잘 모르니까 네가 주문해!",
-    "point": "来 + 동사",
-    "pattern": "주어 + 来 + 동사",
-    "explain": "来는 '오다'가 아니라 그 일을 맡아서 적극적으로 하겠다/해 달라는 뜻이에요."
-   },
-   {
-    "type": "문형",
-    "zh": "虽然有点儿油腻，但是辣辣的，很适合韩国人的口味。",
-    "pinyin": "Suīrán yǒudiǎnr yóunì, dànshì làlà de, hěn shìhé Hánguó rén de kǒuwèi.",
-    "ko": "좀 느끼하긴 하지만 매콤해서 한국 사람 입맛에 잘 맞아요.",
-    "point": "虽然……但是…… / 辣辣的",
-    "pattern": "虽然A，但是B",
-    "explain": "앞을 인정하고 뒤에서 반전해요. 辣辣的는 형용사 중첩으로 '매콤한'."
-   },
-   {
-    "type": "문형",
-    "zh": "不但菜式多样，而且具有独特的麻辣味道。",
-    "pinyin": "Búdàn càishì duōyàng, érqiě jùyǒu dútè de málà wèidao.",
-    "ko": "요리 종류가 다양할 뿐만 아니라 독특한 마라 맛이 있어요.",
-    "point": "不但……而且……",
-    "pattern": "不但A，而且B",
-    "explain": "A에 B를 더해 정도를 높이는 점층 관계예요."
-   },
-   {
     "type": "어휘",
     "zh": "服务员，请给我们菜单。",
     "pinyin": "Fúwùyuán, qǐng gěi wǒmen càidān.",
@@ -20563,15 +20518,6 @@ window.WEEK_CONTENT = {
     "point": "菜单 메뉴",
     "pattern": "请给 + 사람 + 물건",
     "explain": "식당에서 종업원은 服务员이라고 불러요."
-   },
-   {
-    "type": "어휘",
-    "zh": "再来一碗米饭。",
-    "pinyin": "Zài lái yì wǎn mǐfàn.",
-    "ko": "밥 한 공기 더 주세요.",
-    "point": "대동사 来",
-    "pattern": "来 + 수량 + 명사",
-    "explain": "주문할 때 来는 '주세요'처럼 쓰여요."
    },
    {
     "type": "어휘",
@@ -20583,13 +20529,22 @@ window.WEEK_CONTENT = {
     "explain": "맛 표현: 辣 맵다, 甜 달다, 咸 짜다, 酸 시다, 麻 얼얼하다."
    },
    {
-    "type": "문법",
-    "zh": "你怎么那么晚才回来？",
-    "pinyin": "Nǐ zěnme nàme wǎn cái huílai?",
-    "ko": "왜 그렇게 늦게야 돌아왔어?",
-    "point": "怎么那么",
-    "pattern": "怎么 + 那么 + 형용사",
-    "explain": "의아함·불만을 나타내요. 才와 함께 '늦게서야'."
+    "type": "어휘",
+    "zh": "再来一碗米饭。",
+    "pinyin": "Zài lái yì wǎn mǐfàn.",
+    "ko": "밥 한 공기 더 주세요.",
+    "point": "대동사 来",
+    "pattern": "来 + 수량 + 명사",
+    "explain": "주문할 때 来는 '주세요'처럼 쓰여요."
+   },
+   {
+    "type": "문형",
+    "zh": "其他的中国菜我不太熟悉，你来点吧！",
+    "pinyin": "Qítā de Zhōngguó cài wǒ bú tài shúxī, nǐ lái diǎn ba!",
+    "ko": "다른 중국 요리는 잘 모르니까 네가 주문해!",
+    "point": "来 + 동사",
+    "pattern": "주어 + 来 + 동사",
+    "explain": "来는 '오다'가 아니라 그 일을 맡아서 적극적으로 하겠다/해 달라는 뜻이에요."
    },
    {
     "type": "문법",
@@ -20599,6 +20554,24 @@ window.WEEK_CONTENT = {
     "point": "我来",
     "pattern": "我 + 来 + 동사",
     "explain": "내가 나서서 하겠다는 적극적인 태도를 나타내요."
+   },
+   {
+    "type": "문형",
+    "zh": "今天晚上人怎么这么多！",
+    "pinyin": "Jīntiān wǎnshang rén zěnme zhème duō!",
+    "ko": "오늘 저녁엔 사람이 왜 이렇게 많아요!",
+    "point": "怎么这么 + 형용사",
+    "pattern": "怎么 + 这么 + 형용사",
+    "explain": "이유를 묻기보다 예상 밖이라 놀라는 감탄에 가까워요."
+   },
+   {
+    "type": "문법",
+    "zh": "你怎么那么晚才回来？",
+    "pinyin": "Nǐ zěnme nàme wǎn cái huílai?",
+    "ko": "왜 그렇게 늦게야 돌아왔어?",
+    "point": "怎么那么",
+    "pattern": "怎么 + 那么 + 형용사",
+    "explain": "의아함·불만을 나타내요. 才와 함께 '늦게서야'."
    },
    {
     "type": "문법",
@@ -20637,6 +20610,15 @@ window.WEEK_CONTENT = {
     "explain": "언제든 예외 없이."
    },
    {
+    "type": "문형",
+    "zh": "您想吃什么在上面打钩就可以。",
+    "pinyin": "Nín xiǎng chī shénme zài shàngmiàn dǎgōu jiù kěyǐ.",
+    "ko": "드시고 싶은 걸 위에 체크하시면 돼요.",
+    "point": "什么 비의문",
+    "pattern": "想 + 동사 + 什么，……就可以",
+    "explain": "什么는 '무엇이든'의 뜻으로, 질문이 아니에요. 打钩는 ✓표시하다."
+   },
+   {
     "type": "문법",
     "zh": "你是不是想吃点儿什么？",
     "pinyin": "Nǐ shì bu shì xiǎng chī diǎnr shénme?",
@@ -20673,6 +20655,15 @@ window.WEEK_CONTENT = {
     "explain": "就와 함께 자주 써요."
    },
    {
+    "type": "문형",
+    "zh": "虽然有点儿油腻，但是辣辣的，很适合韩国人的口味。",
+    "pinyin": "Suīrán yǒudiǎnr yóunì, dànshì làlà de, hěn shìhé Hánguó rén de kǒuwèi.",
+    "ko": "좀 느끼하긴 하지만 매콤해서 한국 사람 입맛에 잘 맞아요.",
+    "point": "虽然……但是…… / 辣辣的",
+    "pattern": "虽然A，但是B",
+    "explain": "앞을 인정하고 뒤에서 반전해요. 辣辣的는 형용사 중첩으로 '매콤한'."
+   },
+   {
     "type": "문법",
     "zh": "虽然汉语很难，但是很有意思。",
     "pinyin": "Suīrán Hànyǔ hěn nán, dànshì hěn yǒu yìsi.",
@@ -20680,6 +20671,15 @@ window.WEEK_CONTENT = {
     "point": "虽然……但是……",
     "pattern": "虽然A，但是B",
     "explain": "앞 내용과 반대되는 내용을 뒤에 이어요."
+   },
+   {
+    "type": "문형",
+    "zh": "不但菜式多样，而且具有独特的麻辣味道。",
+    "pinyin": "Búdàn càishì duōyàng, érqiě jùyǒu dútè de málà wèidao.",
+    "ko": "요리 종류가 다양할 뿐만 아니라 독특한 마라 맛이 있어요.",
+    "point": "不但……而且……",
+    "pattern": "不但A，而且B",
+    "explain": "A에 B를 더해 정도를 높이는 점층 관계예요."
    },
    {
     "type": "문법",
@@ -21270,51 +21270,6 @@ window.WEEK_CONTENT = {
   },
   "sentences": [
    {
-    "type": "문형",
-    "zh": "今天美元对人民币的汇率是多少？",
-    "pinyin": "Jīntiān Měiyuán duì Rénmínbì de huìlǜ shì duōshao?",
-    "ko": "오늘 달러 대 인민폐 환율이 얼마예요?",
-    "point": "A对B的汇率",
-    "pattern": "A + 对 + B + 的 + 汇率",
-    "explain": "对는 '~에 대한'이라는 관계를 나타내요."
-   },
-   {
-    "type": "문형",
-    "zh": "我们快递站除了EMS，其他快递都可以发。",
-    "pinyin": "Wǒmen kuàidìzhàn chúle EMS, qítā kuàidì dōu kěyǐ fā.",
-    "ko": "저희 택배 센터는 EMS 말고는 다른 택배 모두 보낼 수 있어요.",
-    "point": "除了……都",
-    "pattern": "除了A，其他 + 都 + 동사",
-    "explain": "都와 함께 쓰면 A를 '제외'한다는 뜻이에요."
-   },
-   {
-    "type": "문형",
-    "zh": "这个东西着急用，越快越好。",
-    "pinyin": "Zhège dōngxi zháojí yòng, yuè kuài yuè hǎo.",
-    "ko": "이건 급하게 써야 해서 빠를수록 좋아요.",
-    "point": "越……越……",
-    "pattern": "越A越B",
-    "explain": "A의 정도가 높아질수록 B도 높아진다는 뜻이에요."
-   },
-   {
-    "type": "문형",
-    "zh": "但是一般的快递要三天左右才能到。",
-    "pinyin": "Dànshì yìbān de kuàidì yào sān tiān zuǒyòu cái néng dào.",
-    "ko": "하지만 일반 택배는 사흘쯤 걸려야 도착해요.",
-    "point": "左右 어림수",
-    "pattern": "수량 + 左右",
-    "explain": "左右는 수량 뒤에서 '~쯤'을 나타내요. 才能은 '그래야 비로소'."
-   },
-   {
-    "type": "문형",
-    "zh": "我以为不会超过30块钱呢！",
-    "pinyin": "Wǒ yǐwéi bú huì chāoguò sānshí kuài qián ne!",
-    "ko": "30위안을 안 넘을 줄 알았어요!",
-    "point": "以为",
-    "pattern": "以为 + 문장",
-    "explain": "以为는 생각했던 것이 사실과 달랐을 때 써요."
-   },
-   {
     "type": "어휘",
     "zh": "我想把美元换成人民币。",
     "pinyin": "Wǒ xiǎng bǎ Měiyuán huàn chéng Rénmínbì.",
@@ -21340,6 +21295,15 @@ window.WEEK_CONTENT = {
     "point": "填表",
     "pattern": "填 + 表",
     "explain": "은행·택배 창구에서 자주 듣는 말이에요."
+   },
+   {
+    "type": "문형",
+    "zh": "今天美元对人民币的汇率是多少？",
+    "pinyin": "Jīntiān Měiyuán duì Rénmínbì de huìlǜ shì duōshao?",
+    "ko": "오늘 달러 대 인민폐 환율이 얼마예요?",
+    "point": "A对B的汇率",
+    "pattern": "A + 对 + B + 的 + 汇率",
+    "explain": "对는 '~에 대한'이라는 관계를 나타내요."
    },
    {
     "type": "문법",
@@ -21378,6 +21342,15 @@ window.WEEK_CONTENT = {
     "explain": "길 안내에서 자주 쓰여요."
    },
    {
+    "type": "문형",
+    "zh": "我们快递站除了EMS，其他快递都可以发。",
+    "pinyin": "Wǒmen kuàidìzhàn chúle EMS, qítā kuàidì dōu kěyǐ fā.",
+    "ko": "저희 택배 센터는 EMS 말고는 다른 택배 모두 보낼 수 있어요.",
+    "point": "除了……都",
+    "pattern": "除了A，其他 + 都 + 동사",
+    "explain": "都와 함께 쓰면 A를 '제외'한다는 뜻이에요."
+   },
+   {
     "type": "문법",
     "zh": "这个班除了一个生病的以外，大家都来了。",
     "pinyin": "Zhège bān chúle yí ge shēngbìng de yǐwài, dàjiā dōu lái le.",
@@ -21394,6 +21367,15 @@ window.WEEK_CONTENT = {
     "point": "除了……以外，还",
     "pattern": "除了A以外，还/也……",
     "explain": "还·也와 함께 쓰면 '추가'의 뜻이에요."
+   },
+   {
+    "type": "문형",
+    "zh": "这个东西着急用，越快越好。",
+    "pinyin": "Zhège dōngxi zháojí yòng, yuè kuài yuè hǎo.",
+    "ko": "이건 급하게 써야 해서 빠를수록 좋아요.",
+    "point": "越……越……",
+    "pattern": "越A越B",
+    "explain": "A의 정도가 높아질수록 B도 높아진다는 뜻이에요."
    },
    {
     "type": "문법",
@@ -21423,6 +21405,15 @@ window.WEEK_CONTENT = {
     "explain": "시간이 지나며 점점 변하는 것을 나타내요. 很을 쓰지 않아요."
    },
    {
+    "type": "문형",
+    "zh": "但是一般的快递要三天左右才能到。",
+    "pinyin": "Dànshì yìbān de kuàidì yào sān tiān zuǒyòu cái néng dào.",
+    "ko": "하지만 일반 택배는 사흘쯤 걸려야 도착해요.",
+    "point": "左右 어림수",
+    "pattern": "수량 + 左右",
+    "explain": "左右는 수량 뒤에서 '~쯤'을 나타내요. 才能은 '그래야 비로소'."
+   },
+   {
     "type": "문법",
     "zh": "从这儿到机场要一个小时左右。",
     "pinyin": "Cóng zhèr dào jīchǎng yào yí ge xiǎoshí zuǒyòu.",
@@ -21439,6 +21430,15 @@ window.WEEK_CONTENT = {
     "point": "多 어림수",
     "pattern": "수 + 多 + 양사",
     "explain": "三十多块는 31~39위안 정도."
+   },
+   {
+    "type": "문형",
+    "zh": "我以为不会超过30块钱呢！",
+    "pinyin": "Wǒ yǐwéi bú huì chāoguò sānshí kuài qián ne!",
+    "ko": "30위안을 안 넘을 줄 알았어요!",
+    "point": "以为",
+    "pattern": "以为 + 문장",
+    "explain": "以为는 생각했던 것이 사실과 달랐을 때 써요."
    },
    {
     "type": "문법",
@@ -22015,42 +22015,6 @@ window.WEEK_CONTENT = {
   },
   "sentences": [
    {
-    "type": "문형",
-    "zh": "请问，是在这儿挂号吗？",
-    "pinyin": "Qǐngwèn, shì zài zhèr guàhào ma?",
-    "ko": "실례지만, 여기서 접수하는 게 맞나요?",
-    "point": "강조 초점 是",
-    "pattern": "是 + 강조 부분 + 동사 + 吗？",
-    "explain": "是 뒤의 '在这儿'이 확인하고 싶은 초점이에요."
-   },
-   {
-    "type": "문형",
-    "zh": "一点儿胃口也没有，什么都不想吃。",
-    "pinyin": "Yìdiǎnr wèikǒu yě méiyǒu, shénme dōu bù xiǎng chī.",
-    "ko": "입맛이 하나도 없어서 아무것도 먹고 싶지 않아요.",
-    "point": "一点儿……也 / 什么都",
-    "pattern": "一点儿 + 명사 + 也 + 没有",
-    "explain": "완전 부정을 강조하는 표현 두 가지가 함께 쓰였어요."
-   },
-   {
-    "type": "문형",
-    "zh": "那我该怎么治疗？",
-    "pinyin": "Nà wǒ gāi zěnme zhìliáo?",
-    "ko": "그럼 저는 어떻게 치료해야 하나요?",
-    "point": "该 당위",
-    "pattern": "주어 + 该 + 怎么 + 동사",
-    "explain": "该怎么……?는 '어떻게 ~해야 하나요?'예요."
-   },
-   {
-    "type": "문형",
-    "zh": "退烧药六个小时吃一次，一次一片，一天不得超过四次。",
-    "pinyin": "Tuìshāoyào liù ge xiǎoshí chī yí cì, yí cì yí piàn, yì tiān bùdé chāoguò sì cì.",
-    "ko": "해열제는 6시간마다 한 번, 한 번에 한 알, 하루 4번을 넘으면 안 돼요.",
-    "point": "不得 · 복용법",
-    "pattern": "시간 + 동사 + 횟수",
-    "explain": "不得는 규정이나 지시에서 '~하면 안 된다'예요."
-   },
-   {
     "type": "어휘",
     "zh": "您哪儿不舒服？",
     "pinyin": "Nín nǎr bù shūfu?",
@@ -22085,6 +22049,15 @@ window.WEEK_CONTENT = {
     "point": "得感冒",
     "pattern": "得 + 병명",
     "explain": "'병에 걸리다'는 得(dé)를 써요."
+   },
+   {
+    "type": "문형",
+    "zh": "请问，是在这儿挂号吗？",
+    "pinyin": "Qǐngwèn, shì zài zhèr guàhào ma?",
+    "ko": "실례지만, 여기서 접수하는 게 맞나요?",
+    "point": "강조 초점 是",
+    "pattern": "是 + 강조 부분 + 동사 + 吗？",
+    "explain": "是 뒤의 '在这儿'이 확인하고 싶은 초점이에요."
    },
    {
     "type": "문법",
@@ -22132,6 +22105,15 @@ window.WEEK_CONTENT = {
     "explain": "보충자료집 연습 문제 유형이에요."
    },
    {
+    "type": "문형",
+    "zh": "一点儿胃口也没有，什么都不想吃。",
+    "pinyin": "Yìdiǎnr wèikǒu yě méiyǒu, shénme dōu bù xiǎng chī.",
+    "ko": "입맛이 하나도 없어서 아무것도 먹고 싶지 않아요.",
+    "point": "一点儿……也 / 什么都",
+    "pattern": "一点儿 + 명사 + 也 + 没有",
+    "explain": "완전 부정을 강조하는 표현 두 가지가 함께 쓰였어요."
+   },
+   {
     "type": "문법",
     "zh": "他什么都知道。",
     "pinyin": "Tā shénme dōu zhīdào.",
@@ -22150,6 +22132,15 @@ window.WEEK_CONTENT = {
     "explain": "조언·당위를 나타내요."
    },
    {
+    "type": "문형",
+    "zh": "那我该怎么治疗？",
+    "pinyin": "Nà wǒ gāi zěnme zhìliáo?",
+    "ko": "그럼 저는 어떻게 치료해야 하나요?",
+    "point": "该 당위",
+    "pattern": "주어 + 该 + 怎么 + 동사",
+    "explain": "该怎么……?는 '어떻게 ~해야 하나요?'예요."
+   },
+   {
     "type": "문법",
     "zh": "这么晚了，我该回家了。",
     "pinyin": "Zhème wǎn le, wǒ gāi huí jiā le.",
@@ -22157,6 +22148,15 @@ window.WEEK_CONTENT = {
     "point": "该……了",
     "pattern": "该 + 동사 + 了",
     "explain": "'이제 ~할 때가 됐다'는 구어 표현이에요."
+   },
+   {
+    "type": "문형",
+    "zh": "退烧药六个小时吃一次，一次一片，一天不得超过四次。",
+    "pinyin": "Tuìshāoyào liù ge xiǎoshí chī yí cì, yí cì yí piàn, yì tiān bùdé chāoguò sì cì.",
+    "ko": "해열제는 6시간마다 한 번, 한 번에 한 알, 하루 4번을 넘으면 안 돼요.",
+    "point": "不得 · 복용법",
+    "pattern": "시간 + 동사 + 횟수",
+    "explain": "不得는 규정이나 지시에서 '~하면 안 된다'예요."
    },
    {
     "type": "문법",
@@ -22748,51 +22748,6 @@ window.WEEK_CONTENT = {
   },
   "sentences": [
    {
-    "type": "문형",
-    "zh": "你去过故宫和长城吗？",
-    "pinyin": "Nǐ qù guo Gùgōng hé Chángchéng ma?",
-    "ko": "고궁과 만리장성에 가 본 적 있어요?",
-    "point": "경험의 过",
-    "pattern": "동사 + 过 + 목적어 + 吗？",
-    "explain": "过는 '~한 적이 있다'는 경험을 나타내요."
-   },
-   {
-    "type": "문형",
-    "zh": "既能参观鲁迅的故乡，又能欣赏江南水乡的美景。",
-    "pinyin": "Jì néng cānguān Lǔ Xùn de gùxiāng, yòu néng xīnshǎng Jiāngnán shuǐxiāng de měijǐng.",
-    "ko": "루쉰의 고향도 둘러볼 수 있고 강남 수향의 아름다운 풍경도 감상할 수 있어요.",
-    "point": "既……又……",
-    "pattern": "既 + A，又 + B",
-    "explain": "두 가지를 함께 할 수 있음을 나열해요."
-   },
-   {
-    "type": "문형",
-    "zh": "长途汽车我坐过一次，当时差点儿没晕死。",
-    "pinyin": "Chángtú qìchē wǒ zuò guo yí cì, dāngshí chàdiǎnr méi yūnsǐ.",
-    "ko": "장거리 버스는 한 번 타 봤는데 그때 멀미로 죽을 뻔했어요.",
-    "point": "过 + 횟수 / 差点儿没",
-    "pattern": "동사 + 过 + 一次",
-    "explain": "원치 않는 일에는 差点儿과 差点儿没가 같은 뜻이에요."
-   },
-   {
-    "type": "문형",
-    "zh": "住的地方只要干净就行。",
-    "pinyin": "Zhù de dìfang zhǐyào gānjìng jiù xíng.",
-    "ko": "묵을 곳은 깨끗하기만 하면 돼요.",
-    "point": "只要……就",
-    "pattern": "只要 + 조건 + 就行",
-    "explain": "그 조건만 충족되면 충분하다는 뜻이에요."
-   },
-   {
-    "type": "문형",
-    "zh": "不然过会儿房间都被订满了。",
-    "pinyin": "Bùrán guò huìr fángjiān dōu bèi dìngmǎn le.",
-    "ko": "안 그러면 좀 있다 방이 다 예약돼 버려요.",
-    "point": "被 피동",
-    "pattern": "A + 被 + 동사 + 결과보어 + 了",
-    "explain": "행위자가 분명하지 않으면 被 뒤를 생략할 수 있어요."
-   },
-   {
     "type": "어휘",
     "zh": "我想订一个标准间。",
     "pinyin": "Wǒ xiǎng dìng yí ge biāozhǔnjiān.",
@@ -22820,6 +22775,24 @@ window.WEEK_CONTENT = {
     "explain": "여행 소감을 말할 때 써요."
    },
    {
+    "type": "문형",
+    "zh": "你去过故宫和长城吗？",
+    "pinyin": "Nǐ qù guo Gùgōng hé Chángchéng ma?",
+    "ko": "고궁과 만리장성에 가 본 적 있어요?",
+    "point": "경험의 过",
+    "pattern": "동사 + 过 + 목적어 + 吗？",
+    "explain": "过는 '~한 적이 있다'는 경험을 나타내요."
+   },
+   {
+    "type": "문형",
+    "zh": "长途汽车我坐过一次，当时差点儿没晕死。",
+    "pinyin": "Chángtú qìchē wǒ zuò guo yí cì, dāngshí chàdiǎnr méi yūnsǐ.",
+    "ko": "장거리 버스는 한 번 타 봤는데 그때 멀미로 죽을 뻔했어요.",
+    "point": "过 + 횟수 / 差点儿没",
+    "pattern": "동사 + 过 + 一次",
+    "explain": "원치 않는 일에는 差点儿과 差点儿没가 같은 뜻이에요."
+   },
+   {
     "type": "문법",
     "zh": "我没吃过北京烤鸭。",
     "pinyin": "Wǒ méi chī guo Běijīng kǎoyā.",
@@ -22836,6 +22809,24 @@ window.WEEK_CONTENT = {
     "point": "过 + 횟수",
     "pattern": "목적어(화제) + 주어 + 동사 + 过 + 횟수",
     "explain": "목적어를 앞으로 내 화제로 삼을 수 있어요."
+   },
+   {
+    "type": "문법",
+    "zh": "北京我去倒是去过，不过没去过长城。",
+    "pinyin": "Běijīng wǒ qù dàoshì qù guo, búguò méi qù guo Chángchéng.",
+    "ko": "베이징에 가 보긴 했는데 만리장성은 안 가 봤어요.",
+    "point": "동사 + 倒是 + 동사过",
+    "pattern": "V倒是V过，不过……",
+    "explain": "'~하긴 했지만'으로 양보해요."
+   },
+   {
+    "type": "문형",
+    "zh": "既能参观鲁迅的故乡，又能欣赏江南水乡的美景。",
+    "pinyin": "Jì néng cānguān Lǔ Xùn de gùxiāng, yòu néng xīnshǎng Jiāngnán shuǐxiāng de měijǐng.",
+    "ko": "루쉰의 고향도 둘러볼 수 있고 강남 수향의 아름다운 풍경도 감상할 수 있어요.",
+    "point": "既……又……",
+    "pattern": "既 + A，又 + B",
+    "explain": "두 가지를 함께 할 수 있음을 나열해요."
    },
    {
     "type": "문법",
@@ -22874,6 +22865,15 @@ window.WEEK_CONTENT = {
     "explain": "바라던 일 앞의 差点儿没는 '겨우 해냈다'."
    },
    {
+    "type": "문형",
+    "zh": "住的地方只要干净就行。",
+    "pinyin": "Zhù de dìfang zhǐyào gānjìng jiù xíng.",
+    "ko": "묵을 곳은 깨끗하기만 하면 돼요.",
+    "point": "只要……就",
+    "pattern": "只要 + 조건 + 就行",
+    "explain": "그 조건만 충족되면 충분하다는 뜻이에요."
+   },
+   {
     "type": "문법",
     "zh": "只要你努力，就一定能学好汉语。",
     "pinyin": "Zhǐyào nǐ nǔlì, jiù yídìng néng xué hǎo Hànyǔ.",
@@ -22881,6 +22881,15 @@ window.WEEK_CONTENT = {
     "point": "只要……就",
     "pattern": "只要 + 조건，就 + 결과",
     "explain": "충분조건이에요."
+   },
+   {
+    "type": "문법",
+    "zh": "你不用天天来，只要周末来一次就够了。",
+    "pinyin": "Nǐ búyòng tiāntiān lái, zhǐyào zhōumò lái yí cì jiù gòu le.",
+    "ko": "매일 올 필요 없고 주말에 한 번만 오면 돼요.",
+    "point": "只要……就够了",
+    "pattern": "只要 + 조건 + 就够了",
+    "explain": "보충자료집 빈칸 연습 문장이에요."
    },
    {
     "type": "문법",
@@ -22892,13 +22901,13 @@ window.WEEK_CONTENT = {
     "explain": "그 조건이 아니면 안 된다는 뜻이에요."
    },
    {
-    "type": "문법",
-    "zh": "你不用天天来，只要周末来一次就够了。",
-    "pinyin": "Nǐ búyòng tiāntiān lái, zhǐyào zhōumò lái yí cì jiù gòu le.",
-    "ko": "매일 올 필요 없고 주말에 한 번만 오면 돼요.",
-    "point": "只要……就够了",
-    "pattern": "只要 + 조건 + 就够了",
-    "explain": "보충자료집 빈칸 연습 문장이에요."
+    "type": "문형",
+    "zh": "不然过会儿房间都被订满了。",
+    "pinyin": "Bùrán guò huìr fángjiān dōu bèi dìngmǎn le.",
+    "ko": "안 그러면 좀 있다 방이 다 예약돼 버려요.",
+    "point": "被 피동",
+    "pattern": "A + 被 + 동사 + 결과보어 + 了",
+    "explain": "행위자가 분명하지 않으면 被 뒤를 생략할 수 있어요."
    },
    {
     "type": "문법",
@@ -22944,15 +22953,6 @@ window.WEEK_CONTENT = {
     "point": "难道……吗",
     "pattern": "难道 + 문장 + 吗？",
     "explain": "반어적으로 놀라움을 나타내요."
-   },
-   {
-    "type": "문법",
-    "zh": "北京我去倒是去过，不过没去过长城。",
-    "pinyin": "Běijīng wǒ qù dàoshì qù guo, búguò méi qù guo Chángchéng.",
-    "ko": "베이징에 가 보긴 했는데 만리장성은 안 가 봤어요.",
-    "point": "동사 + 倒是 + 동사过",
-    "pattern": "V倒是V过，不过……",
-    "explain": "'~하긴 했지만'으로 양보해요."
    }
   ],
   "onlineQuiz": {
@@ -23488,51 +23488,6 @@ window.WEEK_CONTENT = {
   },
   "sentences": [
    {
-    "type": "문형",
-    "zh": "无聊的时候不是刷微博，就是看短视频。",
-    "pinyin": "Wúliáo de shíhou bú shì shuā Wēibó, jiù shì kàn duǎnshìpín.",
-    "ko": "심심할 때는 웨이보를 보거나 아니면 숏폼을 봐요.",
-    "point": "不是……就是",
-    "pattern": "不是A，就是B",
-    "explain": "A와 B 둘 중 하나라는 뜻이에요."
-   },
-   {
-    "type": "문형",
-    "zh": "我只用微信，微博从来没用过。",
-    "pinyin": "Wǒ zhǐ yòng Wēixìn, Wēibó cónglái méi yòng guo.",
-    "ko": "저는 위챗만 쓰고 웨이보는 한 번도 안 써 봤어요.",
-    "point": "从来没……过",
-    "pattern": "从来 + 没 + 동사 + 过",
-    "explain": "지금까지 경험이 전혀 없음을 강조해요."
-   },
-   {
-    "type": "문형",
-    "zh": "现在越来越多的人沉迷于网络游戏了！",
-    "pinyin": "Xiànzài yuè lái yuè duō de rén chénmí yú wǎngluò yóuxì le!",
-    "ko": "요즘 점점 더 많은 사람들이 온라인 게임에 빠져 있어요!",
-    "point": "于 · 越来越",
-    "pattern": "沉迷 + 于 + 대상",
-    "explain": "于는 문어적 개사로 '~에'예요."
-   },
-   {
-    "type": "문형",
-    "zh": "不过我现在困死了，想回去补个觉。",
-    "pinyin": "Búguò wǒ xiànzài kùn sǐ le, xiǎng huíqu bǔ ge jiào.",
-    "ko": "그런데 지금 졸려 죽겠어서 돌아가서 잠 좀 보충하고 싶어요.",
-    "point": "정도보어 死了",
-    "pattern": "형용사 + 死了",
-    "explain": "정도가 극심함을 과장해서 말해요."
-   },
-   {
-    "type": "문형",
-    "zh": "我看你是玩儿游戏玩儿糊涂了吧。",
-    "pinyin": "Wǒ kàn nǐ shì wánr yóuxì wánr hútu le ba.",
-    "ko": "내가 보기엔 너 게임하다 정신이 나간 것 같아.",
-    "point": "동사복사문",
-    "pattern": "V + O + V + 보어 + 了",
-    "explain": "목적어가 있으면 동사를 한 번 더 써서 보어를 붙여요."
-   },
-   {
     "type": "어휘",
     "zh": "我每天睡觉前都刷手机。",
     "pinyin": "Wǒ měitiān shuìjiào qián dōu shuā shǒujī.",
@@ -23558,6 +23513,15 @@ window.WEEK_CONTENT = {
     "point": "什么的",
     "pattern": "A、B、C + 什么的",
     "explain": "나열 끝에 붙여 '등등'이에요."
+   },
+   {
+    "type": "문형",
+    "zh": "无聊的时候不是刷微博，就是看短视频。",
+    "pinyin": "Wúliáo de shíhou bú shì shuā Wēibó, jiù shì kàn duǎnshìpín.",
+    "ko": "심심할 때는 웨이보를 보거나 아니면 숏폼을 봐요.",
+    "point": "不是……就是",
+    "pattern": "不是A，就是B",
+    "explain": "A와 B 둘 중 하나라는 뜻이에요."
    },
    {
     "type": "문법",
@@ -23596,6 +23560,15 @@ window.WEEK_CONTENT = {
     "explain": "而은 생략할 수 있어요."
    },
    {
+    "type": "문형",
+    "zh": "我只用微信，微博从来没用过。",
+    "pinyin": "Wǒ zhǐ yòng Wēixìn, Wēibó cónglái méi yòng guo.",
+    "ko": "저는 위챗만 쓰고 웨이보는 한 번도 안 써 봤어요.",
+    "point": "从来没……过",
+    "pattern": "从来 + 没 + 동사 + 过",
+    "explain": "지금까지 경험이 전혀 없음을 강조해요."
+   },
+   {
     "type": "문법",
     "zh": "我从来不喝酒。",
     "pinyin": "Wǒ cónglái bù hē jiǔ.",
@@ -23614,6 +23587,15 @@ window.WEEK_CONTENT = {
     "explain": "경험의 완전 부정."
    },
    {
+    "type": "문형",
+    "zh": "现在越来越多的人沉迷于网络游戏了！",
+    "pinyin": "Xiànzài yuè lái yuè duō de rén chénmí yú wǎngluò yóuxì le!",
+    "ko": "요즘 점점 더 많은 사람들이 온라인 게임에 빠져 있어요!",
+    "point": "于 · 越来越",
+    "pattern": "沉迷 + 于 + 대상",
+    "explain": "于는 문어적 개사로 '~에'예요."
+   },
+   {
     "type": "문법",
     "zh": "我哥哥毕业于北京大学。",
     "pinyin": "Wǒ gēge bìyè yú Běijīng Dàxué.",
@@ -23630,6 +23612,15 @@ window.WEEK_CONTENT = {
     "point": "位于",
     "pattern": "A + 位于 + 장소",
     "explain": "위치를 소개할 때 써요."
+   },
+   {
+    "type": "문형",
+    "zh": "不过我现在困死了，想回去补个觉。",
+    "pinyin": "Búguò wǒ xiànzài kùn sǐ le, xiǎng huíqu bǔ ge jiào.",
+    "ko": "그런데 지금 졸려 죽겠어서 돌아가서 잠 좀 보충하고 싶어요.",
+    "point": "정도보어 死了",
+    "pattern": "형용사 + 死了",
+    "explain": "정도가 극심함을 과장해서 말해요."
    },
    {
     "type": "문법",
@@ -23657,6 +23648,15 @@ window.WEEK_CONTENT = {
     "point": "得要命",
     "pattern": "형용사 + 得 + 要命",
     "explain": "V得C 형식의 정도보어."
+   },
+   {
+    "type": "문형",
+    "zh": "我看你是玩儿游戏玩儿糊涂了吧。",
+    "pinyin": "Wǒ kàn nǐ shì wánr yóuxì wánr hútu le ba.",
+    "ko": "내가 보기엔 너 게임하다 정신이 나간 것 같아.",
+    "point": "동사복사문",
+    "pattern": "V + O + V + 보어 + 了",
+    "explain": "목적어가 있으면 동사를 한 번 더 써서 보어를 붙여요."
    },
    {
     "type": "문법",
