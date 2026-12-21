@@ -2077,9 +2077,10 @@ a { color: var(--green-700); }
 .wa-title { margin: 0; font-family: var(--font); font-size: 18px; color: var(--green-800, #241b55); }
 .au-head { margin: 0 0 10px; font-size: 14px; color: var(--text-soft); }
 .au-now { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
-.au-box { position: relative; width: 100%; max-width: 480px; height: 180px; }
-.au-frame { display: block; width: 100%; height: 180px; border: 0; border-radius: 8px; }
-.au-cover { position: absolute; right: 12px; top: 8px; width: 48px; height: 46px; border-radius: 6px; background: #292a2d; } /* 드라이브 플레이어 오른쪽의 '새 창' 단추를 가림 */
+.au-box { position: relative; width: 216px; height: 46px; overflow: hidden; border-radius: 999px; background: #efe9dc; border: 1px solid #e0d6c2; }
+.au-in { position: relative; width: 480px; height: 180px; transform: scale(.45); transform-origin: 0 0; } /* 드라이브 플레이어를 45%로 줄이고, 아래 볼륨줄은 잘라냄 */
+.au-frame { display: block; width: 480px; height: 180px; border: 0; filter: invert(1) hue-rotate(180deg) sepia(.25); mix-blend-mode: multiply; } /* 어두운 플레이어를 밝은 색으로 */
+.au-cover { position: absolute; right: 12px; top: 8px; width: 48px; height: 46px; border-radius: 6px; background: #efe9dc; } /* 드라이브 플레이어 오른쪽의 '새 창' 단추를 가림 */
 .wa-sub { position: relative; }
 .wa-sub-h { width: 100%; }
 .wa-sub-h::after { content: " ▸"; float: right; margin-left: 10px; }
@@ -2847,7 +2848,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.20.7",
+    version: "v1.21.0",
     logoText: "漢",
   },
 
@@ -7455,7 +7456,7 @@ window.SiteStore = (function () {
     var t = a.tracks[sel];
     return '<div class="au"><p class="au-head">『새내기중국어』 교재+워크북 음원</p>' +
       (t
-        ? '<p class="au-now" lang="zh-CN">' + esc(t[0]) + '</p><div class="au-box"><iframe class="au-frame" src="https://drive.google.com/file/d/' + esc(t[1]) + '/preview" allow="autoplay" title="' + esc(t[0]) + ' 플레이어"></iframe><span class="au-cover" aria-hidden="true"></span></div>'
+        ? '<p class="au-now" lang="zh-CN">' + esc(t[0]) + '</p><div class="au-box"><div class="au-in"><iframe class="au-frame" src="https://drive.google.com/file/d/' + esc(t[1]) + '/preview" allow="autoplay" title="' + esc(t[0]) + ' 플레이어"></iframe><span class="au-cover" aria-hidden="true"></span></div></div>'
         : '<p>위 「🔊 음원 ▾」 버튼에서 곡을 골라 주세요.</p>') + "</div>";
   }
   var TABS = [
