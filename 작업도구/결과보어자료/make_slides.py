@@ -28,8 +28,17 @@ body{background:#faf7f0;font-family:'Malgun Gothic','맑은 고딕','Microsoft Y
 .tag{display:inline-block;padding:6px 22px;border-radius:30px;color:#fff;font-weight:700;font-size:26px;background:#c8553d}
 .tag.t{background:#2f7d86}.tag.g{background:#b5832f}
 .x{color:#c0392b;font-weight:700}.o{color:#1e8449;font-weight:700}
+.sy{display:inline-block}
+.gap{display:inline-block;width:64px;text-align:left;color:#9aa0aa}
+.row.sp .l{margin-left:34px}
 """
 slides = []
+# 스피커(듣기)를 다는 '완전한 문장'만 sy()로 감싸요. 단어·구, 틀린 예(✗)는 감싸지 않아요.
+SAYS = {}   # 문장 → 녹음 id (g01…)
+def sy(key, html=None):
+    if key not in SAYS:
+        SAYS[key] = "g%02d" % (len(SAYS) + 1)
+    return "<span class='sy' data-a='%s'>%s</span>" % (SAYS[key], html or key)
 def add(body, n=None):
     slides.append(body)
 def head(title, color="", pill="결과보어"):
@@ -37,8 +46,8 @@ def head(title, color="", pill="결과보어"):
 def rows(items, top=172, h=150, gap=16, color=""):
     out = ""
     for i, (zh, py, ko) in enumerate(items):
-        out += ("<div class='row %s' style='top:%dpx;height:%dpx'><div class='l'><div class='zh'>%s</div><div class='py'>%s</div></div><div class='r'>%s</div></div>"
-                % (color, top + i * (h + gap), h, zh, py, ko))
+        out += ("<div class='row sp %s' style='top:%dpx;height:%dpx'><div class='l'><div class='zh'>%s</div><div class='py'>%s</div></div><div class='r'>%s</div></div>"
+                % (color, top + i * (h + gap), h, sy(zh), py, ko))
     return out
 
 # 1 표지
@@ -56,8 +65,8 @@ add(head("결과보어란?") + """
  <div style='font-size:46px;font-weight:700;line-height:1.35'>동사 바로 뒤에 붙어서<br><span class='red'>동작의 ‘결과’</span>를 알려 주는 말</div></div>
 <div style='position:absolute;left:67px;top:430px;width:1466px;text-align:center;font-size:62px;font-weight:700' class='zh'>
  주어 + 동사 + <span class='red'>결과보어</span> + (목적어) + 了</div>
-<div class='card w' style='position:absolute;left:67px;top:548px;width:1466px;height:270px;padding:28px 50px'>
- <div class='zh' style='font-size:66px'>我<span class='red'>做完</span>作业了。</div>
+<div class='card w' style='position:absolute;left:67px;top:548px;width:1466px;height:270px;padding:28px 50px 28px 84px'>
+ <div class='zh' style='font-size:66px'>""" + sy("我做完作业了。", "我<span class='red'>做完</span>作业了。") + """</div>
  <div class='py' style='margin-top:6px'>Wǒ zuòwán zuòyè le.</div>
  <div class='ko' style='margin-top:12px'>숙제를 다 했어요. <span style='color:#7a808c'>(做 하다 + 完 끝나다)</span></div></div>
 <div style='position:absolute;left:67px;top:836px;width:1466px;font-size:28px;color:#6b7280'>우리말의 ‘~해 버리다 · ~해 내다 · ~다 하다’처럼, 동작이 어떻게 끝났는지를 한마디로 붙여요.</div>
@@ -128,17 +137,17 @@ add(head("수업에 나온 문장 ②", "teal", "★ 다른 과") + rows([
 # 7 부정
 add(head("부정은 没(有)!") + """
 <div style='position:absolute;left:67px;top:172px;width:1466px;display:grid;grid-template-columns:1fr 1fr;gap:28px'>
- <div class='card' style='height:300px'><span class='tag'>부정</span>
-  <div class='zh' style='font-size:60px;margin-top:20px'>我<span class='red'>没</span>做完作业。</div><div class='py'>Wǒ méi zuòwán zuòyè.</div>
+ <div class='card' style='height:300px;padding-left:74px'><span class='tag'>부정</span>
+  <div class='zh' style='font-size:60px;margin-top:20px'>""" + sy("我没做完作业。", "我<span class='red'>没</span>做完作业。") + """</div><div class='py'>Wǒ méi zuòwán zuòyè.</div>
   <div class='ko' style='margin-top:10px'>숙제를 다 못 했어요.</div></div>
- <div class='card t' style='height:300px'><span class='tag t'>아직 ~하지 못함</span>
-  <div class='zh' style='font-size:60px;margin-top:20px'>我<span class='teal'>还没</span>选好课。</div><div class='py'>Wǒ hái méi xuǎnhǎo kè.</div>
+ <div class='card t' style='height:300px;padding-left:74px'><span class='tag t'>아직 ~하지 못함</span>
+  <div class='zh' style='font-size:60px;margin-top:20px'>""" + sy("我还没选好课。", "我<span class='teal'>还没</span>选好课。") + """</div><div class='py'>Wǒ hái méi xuǎnhǎo kè.</div>
   <div class='ko' style='margin-top:10px'>아직 수강신청을 다 못 했어요.</div></div></div>
 <div class='card w' style='position:absolute;left:67px;top:500px;width:1466px;height:350px;padding:24px 50px'>
  <div style='font-size:38px;font-weight:700;margin-bottom:8px'>꼭 기억해요</div>
  <div class='zh' style='font-size:44px;line-height:1.5'><span class='x'>✗ 不</span> 我不做完作业。 <span style='font-size:30px;color:#6b7280' class='ko'>— 결과는 ‘이미 일어난 일’이라 不가 아니라 没(有)</span><br>
  <span class='x'>✗ 了</span> 我没做完作业了。 <span style='font-size:30px;color:#6b7280' class='ko'>— 부정문에는 了를 쓰지 않아요</span><br>
- <span class='o'>○</span> 我没做完作业。</div></div>
+ <span class='o'>○</span><span class='gap'></span>""" + sy("我没做完作业。") + """</div></div>
 <div class='pg'>7</div>""")
 
 # 8 의문
@@ -154,11 +163,11 @@ add(head("묻는 방법 두 가지") + rows([
 add(head("어순과 了의 자리", "gold") + """
 <div style='position:absolute;left:67px;top:172px;width:1466px;display:grid;gap:18px'>
  <div class='card w' style='height:190px;padding:26px 44px'><span class='tag t'>① 동사 + 결과보어는 붙여서</span>
-  <div class='zh' style='font-size:52px;margin-top:12px'><span class='x'>✗</span> 我做作业完了。 &nbsp;&nbsp; <span class='o'>○</span> 我做完作业了。</div></div>
+  <div class='zh' style='font-size:52px;margin-top:12px'><span class='x'>✗</span> 我做作业完了。 &nbsp;&nbsp; <span class='o'>○</span><span class='gap'></span>""" + sy("我做完作业了。") + """</div></div>
  <div class='card w' style='height:190px;padding:26px 44px'><span class='tag'>② 목적어는 보어 뒤 (앞으로 빼도 돼요)</span>
-  <div class='zh' style='font-size:52px;margin-top:12px'>我做完作业了。 &nbsp;/&nbsp; <span class='red'>作业</span>我做完了。</div></div>
+  <div class='zh' style='font-size:52px;margin-top:12px;margin-left:34px'>""" + sy("我做完作业了。") + """<span class='gap' style='width:96px'>/</span>""" + sy("作业我做完了。", "<span class='red'>作业</span>我做完了。") + """</div></div>
  <div class='card w' style='height:190px;padding:26px 44px'><span class='tag g'>③ 了는 보통 문장 맨 끝</span>
-  <div class='zh' style='font-size:52px;margin-top:12px'>我看懂<span class='gold'>了</span>。 &nbsp;/&nbsp; 你买到票<span class='gold'>了</span>吗？</div></div></div>
+  <div class='zh' style='font-size:52px;margin-top:12px;margin-left:34px'>""" + sy("我看懂了。", "我看懂<span class='gold'>了</span>。") + """<span class='gap' style='width:96px'>/</span>""" + sy("你买到票了吗？", "你买到票<span class='gold'>了</span>吗？") + """</div></div></div>
 <div class='pg'>9</div>""")
 
 # 10 헷갈려요 ①
@@ -166,13 +175,13 @@ add(head("헷갈려요 ① 完 · 好 · 对", "gold") + """
 <div style='position:absolute;left:67px;top:172px;width:1466px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px'>
  <div class='card' style='height:520px'><div class='zh red' style='font-size:100px;font-weight:700'>完</div>
   <div style='font-size:32px;font-weight:700;margin:8px 0 18px'>끝냈다 (끝남에 초점)</div>
-  <div class='zh' style='font-size:44px'>作业做完了。</div><div class='py'>Zuòyè zuòwán le.</div><div class='ko' style='margin-top:6px'>숙제를 다 했어요.</div></div>
+  <div style='margin-left:34px'><div class='zh' style='font-size:44px'>""" + sy("作业做完了。") + """</div><div class='py'>Zuòyè zuòwán le.</div><div class='ko' style='margin-top:6px'>숙제를 다 했어요.</div></div></div>
  <div class='card t' style='height:520px'><div class='zh teal' style='font-size:100px;font-weight:700'>好</div>
   <div style='font-size:32px;font-weight:700;margin:8px 0 18px'>잘 마쳤다 · 준비가 됐다</div>
-  <div class='zh' style='font-size:44px'>作业做好了。</div><div class='py'>Zuòyè zuòhǎo le.</div><div class='ko' style='margin-top:6px'>숙제를 (잘) 해 놨어요.</div></div>
+  <div style='margin-left:34px'><div class='zh' style='font-size:44px'>""" + sy("作业做好了。") + """</div><div class='py'>Zuòyè zuòhǎo le.</div><div class='ko' style='margin-top:6px'>숙제를 (잘) 해 놨어요.</div></div></div>
  <div class='card g' style='height:520px'><div class='zh gold' style='font-size:100px;font-weight:700'>对</div>
   <div style='font-size:32px;font-weight:700;margin:8px 0 18px'>정답이다 · 맞게 했다</div>
-  <div class='zh' style='font-size:44px'>这道题做对了。</div><div class='py'>Zhè dào tí zuòduì le.</div><div class='ko' style='margin-top:6px'>이 문제를 맞게 풀었어요.</div></div></div>
+  <div style='margin-left:34px'><div class='zh' style='font-size:44px'>""" + sy("这道题做对了。") + """</div><div class='py'>Zhè dào tí zuòduì le.</div><div class='ko' style='margin-top:6px'>이 문제를 맞게 풀었어요.</div></div></div></div>
 <div style='position:absolute;left:67px;top:720px;width:1466px;text-align:center;font-size:34px;color:#6b7280'>맞고 틀림은 <b class='zh'>对 / 错</b>로 말해요</div>
 <div class='pg'>10</div>""")
 
@@ -181,10 +190,10 @@ add(head("헷갈려요 ② 见 · 到 · 懂", "gold") + """
 <div style='position:absolute;left:67px;top:172px;width:1466px;display:grid;grid-template-columns:1fr 1fr;gap:26px'>
  <div class='card' style='height:610px;padding:34px 44px'><div style='font-size:34px;font-weight:700;margin-bottom:16px' class='red'>看 (보다)</div>
   <div class='zh' style='font-size:50px;line-height:1.55'>看<b>见</b> <span style='font-size:30px' class='ko'>눈에 보였다</span><br>看<b>到</b> <span style='font-size:30px' class='ko'>보게 됐다</span><br>看<b>懂</b> <span style='font-size:30px' class='ko'>보고 이해했다</span></div>
-  <div style='border-top:2px solid rgba(0,0,0,.12);margin-top:22px;padding-top:18px' class='zh'><span style='font-size:44px'>我看了一遍就看懂了。</span><div class='py'>Wǒ kàn le yí biàn jiù kàndǒng le.</div></div></div>
+  <div style='border-top:2px solid rgba(0,0,0,.12);margin-top:22px;padding-top:18px;padding-left:34px' class='zh'><span style='font-size:44px'>""" + sy("我看了一遍就看懂了。") + """</span><div class='py'>Wǒ kàn le yí biàn jiù kàndǒng le.</div></div></div>
  <div class='card t' style='height:610px;padding:34px 44px'><div style='font-size:34px;font-weight:700;margin-bottom:16px' class='teal'>听 (듣다)</div>
   <div class='zh' style='font-size:50px;line-height:1.55'>听<b>见</b> <span style='font-size:30px' class='ko'>소리가 들렸다</span><br>听<b>懂</b> <span style='font-size:30px' class='ko'>듣고 이해했다</span><br>听<b>清楚</b> <span style='font-size:30px' class='ko'>분명히 들었다</span></div>
-  <div style='border-top:2px solid rgba(0,0,0,.12);margin-top:22px;padding-top:18px' class='zh'><span style='font-size:44px'>我没听懂。</span><div class='py'>Wǒ méi tīngdǒng.</div><div class='ko' style='margin-top:4px'>못 알아들었어요.</div></div></div></div>
+  <div style='border-top:2px solid rgba(0,0,0,.12);margin-top:22px;padding-top:18px;padding-left:34px' class='zh'><span style='font-size:44px'>""" + sy("我没听懂。") + """</span><div class='py'>Wǒ méi tīngdǒng.</div><div class='ko' style='margin-top:4px'>못 알아들었어요.</div></div></div></div>
 <div class='pg'>11</div>""")
 
 # 13 把·被
@@ -207,18 +216,22 @@ add(head("한눈에 정리") + """
 # 15 짝 활동
 add(head("짝 활동 — 서로 물어봐요", "teal", "연습") + """
 <div style='position:absolute;left:67px;top:172px;width:1466px;display:grid;grid-template-columns:1fr 1fr;gap:22px'>
- <div class='card' style='height:220px'><div class='zh' style='font-size:52px'>你做完作业了吗？</div><div class='ko' style='color:#6b7280;margin-top:8px'>숙제 다 했어요?</div></div>
- <div class='card t' style='height:220px'><div class='zh' style='font-size:52px'>你记住生词了吗？</div><div class='ko' style='color:#6b7280;margin-top:8px'>단어 기억했어요?</div></div>
- <div class='card g' style='height:220px'><div class='zh' style='font-size:52px'>你买到课本了吗？</div><div class='ko' style='color:#6b7280;margin-top:8px'>교재 샀어요?</div></div>
- <div class='card w' style='height:220px'><div class='zh' style='font-size:52px'>你听懂老师的话了吗？</div><div class='ko' style='color:#6b7280;margin-top:8px'>선생님 말씀 알아들었어요?</div></div></div>
+ <div class='card' style='height:220px'><div class='zh' style='font-size:52px;margin-left:34px'>""" + sy("你做完作业了吗？") + """</div><div class='ko' style='color:#6b7280;margin-top:8px;margin-left:34px'>숙제 다 했어요?</div></div>
+ <div class='card t' style='height:220px'><div class='zh' style='font-size:52px;margin-left:34px'>""" + sy("你记住生词了吗？") + """</div><div class='ko' style='color:#6b7280;margin-top:8px;margin-left:34px'>단어 기억했어요?</div></div>
+ <div class='card g' style='height:220px'><div class='zh' style='font-size:52px;margin-left:34px'>""" + sy("你买到课本了吗？") + """</div><div class='ko' style='color:#6b7280;margin-top:8px;margin-left:34px'>교재 샀어요?</div></div>
+ <div class='card w' style='height:220px'><div class='zh' style='font-size:52px;margin-left:34px'>""" + sy("你听懂老师的话了吗？") + """</div><div class='ko' style='color:#6b7280;margin-top:8px;margin-left:34px'>선생님 말씀 알아들었어요?</div></div></div>
 <div class='card w' style='position:absolute;left:67px;top:650px;width:1466px;height:170px;padding:30px 44px'>
  <div style='font-size:34px;font-weight:700;margin-bottom:10px'>이렇게 대답해요</div>
  <div class='zh' style='font-size:46px'>做完了。 / 还没做完。 &nbsp; 记住了。 / 没记住。 &nbsp; 买到了。 / 没买到。</div></div>
 <div class='pg'>15</div>""")
 
+# 스피커 위치를 재기 위한 스크립트(화면에는 안 보여요): 각 sy 문장의 [id, 왼쪽 x, 세로 가운데 y]를 숨은 <pre id=rects> 에 적어요
+MEASURE = "<script>document.fonts.ready.then(function(){var r=[];document.querySelectorAll('.sy').forEach(function(e){var b=e.getBoundingClientRect();r.push([e.getAttribute('data-a'),Math.round(b.left),Math.round(b.top+b.height/2)]);});var p=document.createElement('pre');p.id='rects';p.style.display='none';p.textContent=JSON.stringify(r);document.body.appendChild(p);});</script>"
 import re as _re
 for i, b in enumerate(slides, 1):
     b = _re.sub(r"<div class='pg'>\d+</div>", "<div class='pg'>%d</div>" % i, b)
     open(os.path.join(OUT, "%02d.html" % i), "w", encoding="utf-8").write(
-        "<!DOCTYPE html><html lang='ko'><head><meta charset='utf-8'><style>%s</style></head><body>%s</body></html>" % (CSS, b))
-print(len(slides), "slides")
+        "<!DOCTYPE html><html lang='ko'><head><meta charset='utf-8'><style>%s</style></head><body>%s%s</body></html>" % (CSS, b, MEASURE))
+import json
+json.dump({v: k for k, v in SAYS.items()}, open(os.path.join(os.path.dirname(OUT), "say_texts.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(len(slides), "slides,", len(SAYS), "문장")

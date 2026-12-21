@@ -127,7 +127,7 @@ def build(answers):
     P.append("<h1>결과보어 연습문제%s</h1>" % (" · 정답과 해설" if answers else ""))
     P.append("<p class='sub'>교양중국어2 · 심화학습 · 초급 · 제1~9과 중심</p>")
     if not answers:
-        P.append("<p class='name'>학번 ____________ &nbsp; 이름 ____________ &nbsp; 점수 ______ / 67</p>")
+        P.append("<p class='name'>학번 ____________ &nbsp; 이름 ____________ &nbsp; 점수 ______ / 63</p>")
     def A(x): return "<span class='ans'>%s</span>" % x
     # 1
     P.append(sec("1", "알맞은 결과보어 넣기 (각 1점)", "보기의 말을 한 번씩만 골라 빈칸에 넣으세요."))
@@ -187,15 +187,7 @@ def build(answers):
         P.append("<li>%s<br>%s</li>" % (zh(s), (zh(A(a)) if answers else "<span class='line'></span>")))
     P.append("</ol>")
     # 6
-    P.append(sec("6", "가능보어 빈칸 (각 1점)", "得 · 不 · 懂 · 完 중에서 골라 넣으세요. (한 칸에 한 글자, 또는 두 글자)"))
-    q6 = [("这个汉字太难了，我看%s。", "(못 알아보겠어요.)", "不懂"), ("他说得很慢，我听%s。", "(알아들을 수 있어요.)", "得懂"),
-          ("三十个饺子，我一个人吃%s。", "(다 못 먹어요.)", "不完"), ("你听%s北京话吗？", "(알아들을 수 있어요?)", "得懂")]
-    P.append("<ol class='q'>")
-    for s, ko, a in q6:
-        P.append("<li>%s <span class='small'>%s</span></li>" % (zh(s % (A(a) if answers else b("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"))), ko))
-    P.append("</ol>")
-    # 7
-    P.append(sec("7", "중국어로 쓰기 (각 2점)", "결과보어를 넣어 중국어로 쓰세요."))
+    P.append(sec("6", "중국어로 쓰기 (각 2점)", "결과보어를 넣어 중국어로 쓰세요."))
     q7 = [("숙제를 다 했어요?", "你做完作业了吗？ / 作业你做完了吗？"), ("저는 아직 수강신청을 다 못 했어요.", "我还没选好课。"),
           ("이 단어를 기억했어요?", "你记住这个词了吗？ / 这个词你记住了吗？"), ("저는 표를 못 샀어요.", "我没买到票。"),
           ("저는 선생님 말씀을 못 알아들었어요.", "我没听懂老师的话。")]
@@ -203,15 +195,15 @@ def build(answers):
     for s, a in q7:
         P.append("<li>%s<br>%s</li>" % (s, (zh(A(a)) if answers else "<span class='line'></span>")))
     P.append("</ol>")
-    # 8
-    P.append(sec("8", "내 문장 만들기 (각 3점)", "상황에 맞게 결과보어를 넣어 한 문장씩 쓰세요. (정답은 여러 가지예요)"))
+    # 7
+    P.append(sec("7", "내 문장 만들기 (각 3점)", "상황에 맞게 결과보어를 넣어 한 문장씩 쓰세요. (정답은 여러 가지예요)"))
     q8 = [("친구에게 밥을 다 먹었는지 물어보기", "你吃完饭了吗？"), ("아직 책을 다 못 샀다고 말하기", "我还没买到书。 / 我还没买好书。"), ("선생님 말씀이 분명하게 안 들렸다고 말하기", "我没听清楚老师的话。")]
     P.append("<ol class='q'>")
     for s, a in q8:
         P.append("<li>%s<br>%s</li>" % (s, ("<span class='small'>예시:</span> " + zh(A(a)) if answers else "<span class='line'></span>")))
     P.append("</ol>")
     if answers:
-        P.append("<div class='box'><p><b>채점 안내</b> &nbsp;1번 10점 · 2번 6점 · 3번 6점 · 4번 12점 · 5번 10점 · 6번 4점 · 7번 10점 · 8번 9점 &nbsp;= 합계 67점</p></div>")
+        P.append("<div class='box'><p><b>채점 안내</b> &nbsp;1번 10점 · 2번 6점 · 3번 6점 · 4번 12점 · 5번 10점 · 6번 10점 · 7번 9점 &nbsp;= 합계 63점</p></div>")
     return "".join(P)
 
 open(os.path.join(OUT, "practice.html"), "w", encoding="utf-8").write(page("결과보어 연습문제", build(False)))
