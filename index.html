@@ -2076,10 +2076,11 @@ a { color: var(--green-700); }
 .wa { margin-top: 22px; padding-top: 18px; border-top: 2px dashed var(--line, #e2dacb); display: grid; gap: 14px; }
 .wa-title { margin: 0; font-family: var(--font); font-size: 18px; color: var(--green-800, #241b55); }
 .au-head { margin: 0 0 10px; font-size: 14px; color: var(--text-soft); }
-.au-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.au-item { padding: 6px 10px; border-radius: 12px; background: var(--surface); border: 1px solid #e4ddd0; }
-.au-item .au-play { width: 30px; height: 30px; margin-right: 6px; padding: 0; border: 0; border-radius: 50%; font-size: 13px; line-height: 30px; color: #fff; background: var(--grad, #c0392b); cursor: pointer; }
-.au-frame { display: block; width: 100%; max-width: 480px; height: 70px; margin-top: 6px; border: 0; border-radius: 8px; }
+.au-now { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+.au-box { position: relative; width: 100%; max-width: 480px; height: 70px; }
+.au-frame { display: block; width: 100%; height: 70px; border: 0; border-radius: 8px; }
+.au-cover { position: absolute; right: 0; top: 0; width: 56px; height: 100%; border-radius: 0 8px 8px 0; background: #292a2d; } /* 드라이브 플레이어 오른쪽의 '새 창' 단추를 가림 */
+.wa-menu[data-for="audio"] { max-height: 320px; overflow-y: auto; }
 .wa-empty { margin: 0; padding: 14px; border-radius: 12px; text-align: center; color: var(--text-soft); background: var(--cream-100, #efe9df); }
 .wa-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .wa-br { flex-basis: 100%; height: 0; }
@@ -2842,7 +2843,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.18.1",
+    version: "v1.19.0",
     logoText: "漢",
   },
 
@@ -7447,13 +7448,15 @@ window.SiteStore = (function () {
       ],
     },
   };
-  function audioHTML(n) {
+  var el_au = {}; // 과 → 고른 음원 번호
+  function audioHTML(n, sel) {
     var a = AUDIO[n];
     if (!a) return "";
-    return '<div class="au"><p class="au-head">『새내기중국어』 교재+워크북 음원 · ▶를 누르면 플레이어가 열려요 · <a href="' + esc(a.folder) + '" target="_blank" rel="noopener">드라이브 폴더 열기 ↗</a></p><ul class="au-list">' +
-      list(a.tracks, function (t) {
-        return '<li class="au-item"><button type="button" class="au-play" data-fid="' + esc(t[1]) + '" aria-label="' + esc(t[0]) + ' 재생">▶</button> <span lang="zh-CN">' + esc(t[0]) + "</span></li>";
-      }) + "</ul></div>";
+    var t = a.tracks[sel];
+    return '<div class="au"><p class="au-head">『새내기중국어』 교재+워크북 음원 · <a href="' + esc(a.folder) + '" target="_blank" rel="noopener">드라이브 폴더 열기 ↗</a></p>' +
+      (t
+        ? '<p class="au-now" lang="zh-CN">' + esc(t[0]) + '</p><div class="au-box"><iframe class="au-frame" src="https://drive.google.com/file/d/' + esc(t[1]) + '/preview" allow="autoplay" title="' + esc(t[0]) + ' 플레이어"></iframe><span class="au-cover" aria-hidden="true"></span></div>'
+        : '<p>위 「🔊 음원 ▾」 버튼에서 곡을 골라 주세요.</p>') + "</div>";
   }
   var TABS = [
     /* row: 탭 버튼 줄 (1줄 배우기 · 2줄 연습 · 3줄 과제) */
@@ -7465,7 +7468,7 @@ window.SiteStore = (function () {
     { id: "onlineQuiz", label: "✅ self-check", row: 2 }, // 예전 이름: 온라인 퀴즈
     { id: "speaking", label: "🎙️ 말하기 ▾", row: 2, menu: [["read", "🎵 성조 곡선 낭독"], ["free", "💬 자유 말하기"]] }, // 성조 곡선 낭독·자유 말하기 (weeks/speaking.js, 시험판: 제1~9과)
     { id: "readings", label: "📖 독해연습", row: 2 }, // HSK 3·4·5급 읽기 자료 (weeks/readings.js)
-    { id: "audio", label: "🔊 음원", row: 3 }, // 교재+워크북 음원: 곡 목록과 드라이브 플레이어 (AUDIO에서 관리)
+    { id: "audio", label: "🔊 음원 ▾", row: 3, menu: [] }, // 교재+워크북 음원: 곡 목록과 드라이브 플레이어 (AUDIO에서 관리)
     { id: "assignment", label: "📌 과제", row: 3 },
     { id: "videos", label: "🎬 영상", row: 3 },
     { id: "songs", label: "🎵 노래", row: 3 },
@@ -8290,7 +8293,7 @@ window.SiteStore = (function () {
     m.className = "wa-menu";
     m.setAttribute("role", "menu");
     m.setAttribute("data-for", def.id);
-    var items = def.id === "advanced" ? (ADV[el.getAttribute("data-week")] || []) : def.menu;
+    var items = def.id === "advanced" ? (ADV[el.getAttribute("data-week")] || []) : def.id === "audio" ? (AUDIO[el.getAttribute("data-week")].tracks.map(function (t, i) { return [i, t[0]]; })) : def.menu;
     m.innerHTML = items.map(function (x) { return '<button type="button" role="menuitem" data-mode="' + x[0] + '">' + x[1] + "</button>"; }).join("");
     tabs.appendChild(m);
     var bb = btn.getBoundingClientRect(), tb = tabs.getBoundingClientRect();
@@ -8341,7 +8344,7 @@ window.SiteStore = (function () {
     if (id === "advanced") return gpptHTML(n);
     if (id === "videos") return ytGrid(c.videos, "영상");
     if (id === "songs") return ytGrid(c.songs, "노래");
-    if (id === "audio") return audioHTML(n);
+    if (id === "audio") return audioHTML(n, el_au[n]);
     return "";
   }
 
@@ -8823,6 +8826,16 @@ window.SiteStore = (function () {
         }
         return;
       }
+      if (mtab === "audio") {
+        /* 음원: 고른 곡의 플레이어만 보여요 */
+        stopSpeak();
+        stopSlides(el.querySelector(".cs"));
+        el_au[n] = Number(mi.getAttribute("data-mode"));
+        el._editing = null;
+        el._draft = null;
+        el._tab = "audio";
+        return renderPanel(el);
+      }
       if (mtab === "speaking" && window.SPEAKING) SPEAKING.setMode(el, mi.getAttribute("data-mode"));
       if (el._tab === mtab) return;
       t = el.querySelector('.wa-tabs [data-tab="' + mtab + '"]');
@@ -8830,23 +8843,6 @@ window.SiteStore = (function () {
       return toggleMenu(el, t.closest("[data-tab]"));
     }
     var tab = t.closest(".wa-tabs [data-tab]");
-    var auBtn = t.closest(".au-play");
-    if (auBtn) {
-      /* ▶ 음원: 그 줄 아래에 드라이브 플레이어를 열고, 다시 누르면 닫아요 (한 번에 하나만) */
-      var li0 = auBtn.closest(".au-item"), had = li0.querySelector(".au-frame");
-      el.querySelectorAll(".au-frame").forEach(function (f) { f.remove(); });
-      el.querySelectorAll(".au-play").forEach(function (b) { b.textContent = "▶"; });
-      if (!had) {
-        var fr = document.createElement("iframe");
-        fr.className = "au-frame";
-        fr.src = "https://drive.google.com/file/d/" + auBtn.getAttribute("data-fid") + "/preview";
-        fr.allow = "autoplay";
-        fr.title = "음원 플레이어";
-        li0.appendChild(fr);
-        auBtn.textContent = "■";
-      }
-      return;
-    }
     if (tab) {
       closeMenus();
       stopSpeak();
