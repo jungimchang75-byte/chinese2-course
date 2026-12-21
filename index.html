@@ -2847,7 +2847,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.20.6",
+    version: "v1.20.7",
     logoText: "漢",
   },
 
@@ -7453,7 +7453,7 @@ window.SiteStore = (function () {
     var a = AUDIO[n];
     if (!a) return "";
     var t = a.tracks[sel];
-    return '<div class="au"><p class="au-head">『새내기중국어』 교재+워크북 음원 · <a href="' + esc(a.folder) + '" target="_blank" rel="noopener">드라이브 폴더 열기 ↗</a></p>' +
+    return '<div class="au"><p class="au-head">『새내기중국어』 교재+워크북 음원</p>' +
       (t
         ? '<p class="au-now" lang="zh-CN">' + esc(t[0]) + '</p><div class="au-box"><iframe class="au-frame" src="https://drive.google.com/file/d/' + esc(t[1]) + '/preview" allow="autoplay" title="' + esc(t[0]) + ' 플레이어"></iframe><span class="au-cover" aria-hidden="true"></span></div>'
         : '<p>위 「🔊 음원 ▾」 버튼에서 곡을 골라 주세요.</p>') + "</div>";
