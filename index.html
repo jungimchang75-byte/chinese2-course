@@ -2851,7 +2851,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.24.0",
+    version: "v1.24.1",
     logoText: "漢",
   },
 
@@ -8295,7 +8295,7 @@ window.SiteStore = (function () {
           "</div>" + glossNote(s.title, s.text, s.points, s.keyword, s.phrase) + "</section>"
         );
       }) +
-      "</div>" + slideCtrlHTML(false) + "</div>"
+      "</div>" + slideCtrlHTML(true) + "</div>"
     );
   }
 
@@ -8860,7 +8860,7 @@ window.SiteStore = (function () {
   function startSlides(cs) {
     if (!cs) return;
     stopSlides(cs);
-    cs._paused = cs._paused == null ? cs.hasAttribute("data-paused") : cs._paused;
+    cs._paused = !cs.querySelector(".cs-play") ? true : cs._paused == null ? cs.hasAttribute("data-paused") : cs._paused; /* ▶ 단추가 없는 슬라이드는 자동으로 넘어가지 않아요 */
     showSlide(cs, cs._i || 0);
     /* 넘길 때마다 시간을 새로 셈 (수동으로 넘긴 직후 바로 또 넘어가지 않도록) */
     (function tick() {
