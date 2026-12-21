@@ -197,11 +197,11 @@ add(head("把자문 · 被자문에서도 써요", "gold") + rows([
 
 # 14 한눈에 정리
 add(head("한눈에 정리") + """
-<div style='position:absolute;left:67px;top:172px;width:1466px;display:grid;gap:16px'>
- <div class='card' style='height:140px;padding:26px 44px;display:flex;align-items:center;gap:28px'><span class='tag' style='font-size:34px'>1</span><div style='font-size:36px'>동사 바로 뒤에 결과를 붙여요 <span class='zh' style='font-size:44px;font-weight:700'>做完 · 选好 · 买到 · 记住 · 说对 · 听懂</span></div></div>
- <div class='card t' style='height:140px;padding:26px 44px;display:flex;align-items:center;gap:28px'><span class='tag t' style='font-size:34px'>2</span><div style='font-size:36px'>부정은 <b class='zh teal' style='font-size:44px'>没(有) / 还没</b> — 부정문에는 <b class='zh'>了</b>를 쓰지 않아요</div></div>
- <div class='card g' style='height:140px;padding:26px 44px;display:flex;align-items:center;gap:28px'><span class='tag g' style='font-size:34px'>3</span><div style='font-size:36px'>묻는 말은 <b class='zh gold' style='font-size:44px'>……了吗？ / ……了没有？</b></div></div>
- <div class='card w' style='height:140px;padding:26px 44px;display:flex;align-items:center;gap:28px'><span class='tag' style='font-size:34px'>4</span><div style='font-size:36px'>사이에 <b class='zh red' style='font-size:44px'>得 / 不</b>를 넣으면 가능 · 불가능 <span class='zh' style='font-size:44px'>听得懂 / 听不懂</span></div></div></div>
+<div style='position:absolute;left:67px;top:172px;width:1466px;display:grid;gap:22px'>
+ <div class='card' style='height:180px;padding:26px 44px;display:flex;align-items:center;gap:28px'><span class='tag' style='font-size:34px'>1</span><div style='font-size:36px'>동사 바로 뒤에 결과를 붙여요 <span class='zh' style='font-size:44px;font-weight:700'>做完 · 选好 · 买到 · 记住 · 说对 · 听懂</span></div></div>
+ <div class='card t' style='height:180px;padding:26px 44px;display:flex;align-items:center;gap:28px'><span class='tag t' style='font-size:34px'>2</span><div style='font-size:36px'>부정은 <b class='zh teal' style='font-size:44px'>没(有) / 还没</b> — 부정문에는 <b class='zh'>了</b>를 쓰지 않아요</div></div>
+ <div class='card g' style='height:180px;padding:26px 44px;display:flex;align-items:center;gap:28px'><span class='tag g' style='font-size:34px'>3</span><div style='font-size:36px'>묻는 말은 <b class='zh gold' style='font-size:44px'>……了吗？ / ……了没有？</b></div></div>
+</div>
 <div class='pg'>14</div>""")
 
 # 15 짝 활동
