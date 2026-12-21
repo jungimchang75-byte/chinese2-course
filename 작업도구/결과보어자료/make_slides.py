@@ -121,7 +121,7 @@ add(head("수업에 나온 문장 ①", "teal", "★ 1과") + rows([
 add(head("수업에 나온 문장 ②", "teal", "★ 다른 과") + rows([
  ("你准备好了吗？", "Nǐ zhǔnbèihǎo le ma?", "준비 다 됐어요? (3과)"),
  ("我看了一遍就看懂了。", "Wǒ kàn le yí biàn jiù kàndǒng le.", "한 번 보고 바로 이해했어요. (5과)"),
- ("你听得懂北京话吗？", "Nǐ tīng de dǒng Běijīnghuà ma?", "베이징 말을 알아들을 수 있어요? (4과) → 가능보어"),
+ ("你听得懂北京话吗？", "Nǐ tīng de dǒng Běijīnghuà ma?", "베이징 말을 알아들을 수 있어요? (4과)"),
  ("蛋糕被弟弟吃完了。", "Dàngāo bèi dìdi chīwán le.", "케이크는 동생이 다 먹었어요. (8과) → 被자문"),
 ], top=190, h=140, gap=20, color="t") + "<div class='pg'>7</div>")
 
@@ -187,19 +187,6 @@ add(head("헷갈려요 ② 见 · 到 · 懂", "gold") + """
   <div style='border-top:2px solid rgba(0,0,0,.12);margin-top:22px;padding-top:18px' class='zh'><span style='font-size:44px'>我没听懂。</span><div class='py'>Wǒ méi tīngdǒng.</div><div class='ko' style='margin-top:4px'>못 알아들었어요.</div></div></div></div>
 <div class='pg'>11</div>""")
 
-# 12 가능보어
-add(head("得 · 不를 넣으면 가능보어", "teal", "제4과 연결") + """
-<div style='position:absolute;left:67px;top:172px;width:1466px'>
- <div style='display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;text-align:center;font-size:34px;font-weight:700;margin-bottom:10px'>
-  <div>결과보어</div><div class='teal'>~할 수 있다 (得)</div><div class='red'>~할 수 없다 (不)</div></div>
- <div style='display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;text-align:center'>
-  <div class='card w zh' style='font-size:54px;padding:20px'>听懂</div><div class='card t zh' style='font-size:54px;padding:20px'>听<b>得</b>懂</div><div class='card zh' style='font-size:54px;padding:20px'>听<b>不</b>懂</div>
-  <div class='card w zh' style='font-size:54px;padding:20px'>看完</div><div class='card t zh' style='font-size:54px;padding:20px'>看<b>得</b>完</div><div class='card zh' style='font-size:54px;padding:20px'>看<b>不</b>完</div>
-  <div class='card w zh' style='font-size:54px;padding:20px'>买到</div><div class='card t zh' style='font-size:54px;padding:20px'>买<b>得</b>到</div><div class='card zh' style='font-size:54px;padding:20px'>买<b>不</b>到</div></div>
- <div style='margin-top:26px;padding:0 20px'><div class='zh' style='font-size:48px'>你听得懂北京话吗？ <span class='py'>Nǐ tīng de dǒng Běijīnghuà ma?</span></div>
-  <div class='zh' style='font-size:48px;margin-top:8px'>这部韩剧我今天看不完。 <span class='py'>Zhè bù Hánjù wǒ jīntiān kàn bu wán.</span></div></div></div>
-<div class='pg'>12</div>""")
-
 # 13 把·被
 add(head("把자문 · 被자문에서도 써요", "gold") + rows([
  ("我把作业做完了。", "Wǒ bǎ zuòyè zuòwán le.", "저는 숙제를 다 했어요."),
@@ -228,15 +215,6 @@ add(head("짝 활동 — 서로 물어봐요", "teal", "연습") + """
  <div style='font-size:34px;font-weight:700;margin-bottom:10px'>이렇게 대답해요</div>
  <div class='zh' style='font-size:46px'>做完了。 / 还没做完。 &nbsp; 记住了。 / 没记住。 &nbsp; 买到了。 / 没买到。</div></div>
 <div class='pg'>15</div>""")
-
-# 16 마무리
-add("""<div style='position:absolute;left:0;top:0;width:24px;height:900px;background:#c8553d'></div>
-<div style='position:absolute;left:24px;top:0;width:24px;height:900px;background:#2f7d86'></div>
-<div style='position:absolute;left:1066px;top:68px;width:500px;height:500px;border-radius:50%;background:#fbebe5'></div>
-<div style='position:absolute;left:1266px;top:384px;width:400px;height:400px;border-radius:50%;background:#e3f1f2'></div>
-<div style='position:absolute;left:146px;top:270px;font-size:96px;font-weight:700'>연습문제를 풀어 봐요</div>
-<div style='position:absolute;left:146px;top:430px;font-size:44px;line-height:1.6;color:#4b5563'>심화학습 ▸ <b class='red'>결과보어</b> ▸ 연습문제<br>정답은 ‘정답·해설’에서 확인해요</div>
-<div class='zh red' style='position:absolute;left:146px;top:640px;font-size:60px;font-weight:700'>做完了吗？ 做好了吗？</div>""")
 
 import re as _re
 for i, b in enumerate(slides, 1):

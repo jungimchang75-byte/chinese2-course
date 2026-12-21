@@ -2854,7 +2854,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.30.2",
+    version: "v1.30.3",
     logoText: "漢",
   },
 
@@ -7476,7 +7476,7 @@ window.SiteStore = (function () {
     },
   };
   /* 결과보어 문법설명 슬라이드(작업도구/결과보어자료/make_slides.py 로 만든 1600x900 그림 16장). 키 "101gr" — 문장 듣기(say)는 아직 없어요 */
-  GPPT["101gr"] = { dir: "files/lesson101-gr-ppt/", n: 17, title: "결과보어", audioDir: "", say: {} };
+  GPPT["101gr"] = { dir: "files/lesson101-gr-ppt/", n: 15, title: "결과보어", audioDir: "", say: {} };
   var el_adv = {}; // 과 → 심화학습에서 고른 슬라이드 묶음 키 (없으면 과 번호)
   var ADV = {
     /* [메뉴 id(과 안에서 겹치면 안 됨), 글자, 파일 경로, 내려받을 때 이름, 묶음 이름] — 묶음마다 「심화학습」 메뉴에 한 줄이 생기고, 마우스를 올리면 오른쪽에 항목이 펼쳐져요 */
