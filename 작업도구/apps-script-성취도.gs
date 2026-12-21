@@ -24,7 +24,7 @@ function achResponse(e) {
 
 function achLookup(id) {
   if (!/^\d{8,12}$/.test(id)) return { ok: false, msg: "학번은 숫자 8~12자리로 입력해 주세요." };
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("성취도");
+  var sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName("성취도");
   if (!sh) return { ok: false, msg: "성취도 점수는 아직 준비 중이에요." };
   var data = sh.getDataRange().getDisplayValues();
   var head = data[0];
@@ -33,7 +33,7 @@ function achLookup(id) {
     if (String(data[r][idCol]).replace(/\s/g, "") === id) {
       var v = {};
       for (var c = 0; c < head.length; c++) {
-        if (c === idCol || c === nameCol || c === deptCol || !head[c]) continue;
+        if (!/^과제\d+$/.test(head[c])) continue; // 과제 제출 칸만 내보냄 (퀴즈·시험 점수는 절대 내보내지 않음)
         v[head[c]] = data[r][c]; // 입력 전이면 빈 문자열
       }
       return { ok: true, name: data[r][nameCol], dept: data[r][deptCol], v: v };
