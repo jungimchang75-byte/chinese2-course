@@ -2,7 +2,7 @@
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $out = Join-Path $here "..\..\files"
 $edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-$map = @{ "supplement" = "lesson101-resultcomp-supplement.pdf"; "practice" = "lesson101-resultcomp-practice.pdf"; "answers" = "lesson101-resultcomp-answers.pdf"; "answers_dl" = "lesson101-answers.pdf" }
+$map = @{ "practice" = "lesson101-resultcomp-practice.pdf"; "answers" = "lesson101-resultcomp-answers.pdf"; "answers_dl" = "lesson101-answers.pdf" }
 foreach ($k in $map.Keys) {
   $src = "file:///" + ((Join-Path $here "$k.html") -replace "\\","/")
   $dst = [System.IO.Path]::GetFullPath((Join-Path $out $map[$k]))

@@ -56,10 +56,11 @@ add(head("결과보어란?") + """
  <div style='font-size:46px;font-weight:700;line-height:1.35'>동사 바로 뒤에 붙어서<br><span class='red'>동작의 ‘결과’</span>를 알려 주는 말</div></div>
 <div style='position:absolute;left:67px;top:430px;width:1466px;text-align:center;font-size:62px;font-weight:700' class='zh'>
  주어 + 동사 + <span class='red'>결과보어</span> + (목적어) + 了</div>
-<div class='card w' style='position:absolute;left:67px;top:560px;width:1466px;height:260px;padding:30px 50px'>
+<div class='card w' style='position:absolute;left:67px;top:548px;width:1466px;height:270px;padding:28px 50px'>
  <div class='zh' style='font-size:66px'>我<span class='red'>做完</span>作业了。</div>
  <div class='py' style='margin-top:6px'>Wǒ zuòwán zuòyè le.</div>
  <div class='ko' style='margin-top:12px'>숙제를 다 했어요. <span style='color:#7a808c'>(做 하다 + 完 끝나다)</span></div></div>
+<div style='position:absolute;left:67px;top:836px;width:1466px;font-size:28px;color:#6b7280'>우리말의 ‘~해 버리다 · ~해 내다 · ~다 하다’처럼, 동작이 어떻게 끝났는지를 한마디로 붙여요.</div>
 <div class='pg'>2</div>""")
 
 # 3 이렇게 만들어요
@@ -100,19 +101,29 @@ add(head("자주 쓰는 결과보어 ②", "teal", "★ 수업에 나온 말") +
     + kc("对", "맞게 ~하다", ex("说对 · 做对 · 写对", "맞게 말하다 · 맞게 하다"), "teal", "duì", 480)
     + kc("懂", "~해서 이해하다", ex("看懂 · 听懂", "보고 이해하다 · 듣고 이해하다"), "red", "dǒng", 480)
     + kc("会", "~해서 할 줄 알다", ex("学会", "배워서 할 줄 알게 되다"), "gold", "huì", 480) + """</div>
-<div class='card w' style='position:absolute;left:67px;top:676px;width:1466px;height:160px;padding:22px 36px'>
+<div class='card w' style='position:absolute;left:67px;top:668px;width:1466px;height:176px;padding:18px 36px'>
  <div style='font-size:30px;color:#2f7d86;font-weight:700'>더 알아 두기</div>
- <div class='zh' style='font-size:42px;margin-top:4px'><b>错</b> 说错 · 写错 &nbsp;&nbsp; <b>见</b> 看见 · 听见 &nbsp;&nbsp; <b>清楚</b> 听清楚 · 看清楚</div></div>
+ <div class='zh' style='font-size:38px;margin-top:2px'><b>错</b> 说错 · 听错 · 走错 &nbsp;&nbsp; <b>见</b> 看见 · 听见 &nbsp;&nbsp; <b>清楚</b> 听清楚 · 看清楚</div>
+ <div style='font-size:26px;color:#6b7280;margin-top:2px'>错 틀리게 ~하다 &nbsp;·&nbsp; 见 눈에 보이다 · 귀에 들리다 &nbsp;·&nbsp; 清楚 분명하게 ~하다</div></div>
 <div class='pg'>5</div>""")
 
-# 6 수업에 나온 문장
-add(head("수업에 나온 문장", "teal", "★ 1과") + rows([
+# 6 수업에 나온 문장 (1과)
+add(head("수업에 나온 문장 ①", "teal", "★ 1과") + rows([
  ("你选好课了吗？", "Nǐ xuǎnhǎo kè le ma?", "수강신청 다 했어요?"),
  ("作业你做完了吗？", "Zuòyè nǐ zuòwán le ma?", "숙제 다 했어요?"),
  ("课本都买到了吗？", "Kèběn dōu mǎidào le ma?", "교재는 다 샀어요?"),
  ("生词你都记住了吗？", "Shēngcí nǐ dōu jìzhù le ma?", "단어는 다 기억했어요?"),
- ("我说对了吗？", "Wǒ shuōduì le ma?", "제가 맞게 말했나요?"),
-], top=172, h=118, gap=14, color="t") + "<div class='pg'>6</div>")
+ ("今天是九月五号，我说对了吗？", "Jīntiān shì jiǔ yuè wǔ hào, wǒ shuōduì le ma?", "오늘이 9월 5일인데, 제가 맞게 말했나요?"),
+ ("这个小孩子很聪明，一学就会。", "Zhège xiǎo háizi hěn cōngmíng, yì xué jiù huì.", "이 아이는 똑똑해서 한 번 배우면 바로 해요."),
+], top=168, h=104, gap=10, color="t") + "<div class='pg'>6</div>")
+
+# 6b 다른 과
+add(head("수업에 나온 문장 ②", "teal", "★ 다른 과") + rows([
+ ("你准备好了吗？", "Nǐ zhǔnbèihǎo le ma?", "준비 다 됐어요? (3과)"),
+ ("我看了一遍就看懂了。", "Wǒ kàn le yí biàn jiù kàndǒng le.", "한 번 보고 바로 이해했어요. (5과)"),
+ ("你听得懂北京话吗？", "Nǐ tīng de dǒng Běijīnghuà ma?", "베이징 말을 알아들을 수 있어요? (4과) → 가능보어"),
+ ("蛋糕被弟弟吃完了。", "Dàngāo bèi dìdi chīwán le.", "케이크는 동생이 다 먹었어요. (8과) → 被자문"),
+], top=190, h=140, gap=20, color="t") + "<div class='pg'>7</div>")
 
 # 7 부정
 add(head("부정은 没(有)!") + """
@@ -125,18 +136,19 @@ add(head("부정은 没(有)!") + """
   <div class='ko' style='margin-top:10px'>아직 수강신청을 다 못 했어요.</div></div></div>
 <div class='card w' style='position:absolute;left:67px;top:500px;width:1466px;height:350px;padding:24px 50px'>
  <div style='font-size:38px;font-weight:700;margin-bottom:8px'>꼭 기억해요</div>
- <div class='zh' style='font-size:44px;line-height:1.5'><span class='x'>✗ 不</span> 我不做完作业。 <span style='font-size:30px;color:#6b7280' class='ko'>— 不가 아니라 没(有)</span><br>
+ <div class='zh' style='font-size:44px;line-height:1.5'><span class='x'>✗ 不</span> 我不做完作业。 <span style='font-size:30px;color:#6b7280' class='ko'>— 결과는 ‘이미 일어난 일’이라 不가 아니라 没(有)</span><br>
  <span class='x'>✗ 了</span> 我没做完作业了。 <span style='font-size:30px;color:#6b7280' class='ko'>— 부정문에는 了를 쓰지 않아요</span><br>
  <span class='o'>○</span> 我没做完作业。</div></div>
 <div class='pg'>7</div>""")
 
 # 8 의문
 add(head("묻는 방법 두 가지") + rows([
+ ("我选好课了。", "Wǒ xuǎnhǎo kè le.", "긍정: 동사 + 결과보어 + (목적어) + 了"),
  ("你做完作业了吗？", "Nǐ zuòwán zuòyè le ma?", "……了吗？"),
  ("你做完作业了没有？", "Nǐ zuòwán zuòyè le méiyǒu?", "……了没有？"),
  ("他看懂这本书了吗？", "Tā kàndǒng zhè běn shū le ma?", "그는 이 책을 보고 이해했어요?"),
  ("你们选好课了没有？", "Nǐmen xuǎnhǎo kè le méiyǒu?", "너희는 수강신청 다 했어?"),
-], top=172, h=150, gap=18) + "<div class='pg'>8</div>")
+], top=168, h=124, gap=14) + "<div class='pg'>8</div>")
 
 # 9 어순
 add(head("어순과 了의 자리", "gold") + """
@@ -226,7 +238,9 @@ add("""<div style='position:absolute;left:0;top:0;width:24px;height:900px;backgr
 <div style='position:absolute;left:146px;top:430px;font-size:44px;line-height:1.6;color:#4b5563'>심화학습 ▸ <b class='red'>결과보어</b> ▸ 연습문제<br>정답은 ‘정답·해설’에서 확인해요</div>
 <div class='zh red' style='position:absolute;left:146px;top:640px;font-size:60px;font-weight:700'>做完了吗？ 做好了吗？</div>""")
 
+import re as _re
 for i, b in enumerate(slides, 1):
+    b = _re.sub(r"<div class='pg'>\d+</div>", "<div class='pg'>%d</div>" % i, b)
     open(os.path.join(OUT, "%02d.html" % i), "w", encoding="utf-8").write(
         "<!DOCTYPE html><html lang='ko'><head><meta charset='utf-8'><style>%s</style></head><body>%s</body></html>" % (CSS, b))
 print(len(slides), "slides")
