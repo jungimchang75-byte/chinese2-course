@@ -2851,7 +2851,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.23.7",
+    version: "v1.24.0",
     logoText: "漢",
   },
 
@@ -7841,7 +7841,8 @@ window.SiteStore = (function () {
       '<div class="cs-bar"><span></span></div>' +
       '<p class="cs-count" aria-live="polite"></p>' +
       '<div class="cs-ctrl"><button type="button" class="cs-prev" aria-label="이전" title="이전 장">‹</button>' +
-      '<button type="button" class="cs-play" aria-label="' + (paused ? "자동 넘기기 시작" : "자동 넘기기 멈춤") + '" title="' + (paused ? "자동 넘기기 시작" : "자동 넘기기 멈춤") + '">' + (paused ? "▶" : "❚❚") + "</button>" +
+      /* 강의 노트·심화학습(paused=true)은 자동 넘기기 없이 손으로만 넘겨요 → ▶ 단추를 빼요. 문화 슬라이드만 자동 넘기기 단추가 있어요 */
+      (paused ? "" : '<button type="button" class="cs-play" aria-label="자동 넘기기 멈춤" title="자동 넘기기 멈춤">❚❚</button>') +
       '<button type="button" class="cs-next" aria-label="다음" title="다음 장">›</button>' +
       '<button type="button" class="cs-full" aria-label="프레젠테이션 모드" title="전체 화면으로 크게 보기 (F) — 수업 시간 화면 띄우기용">🖥 <span>발표</span></button></div>'
     );
@@ -8892,7 +8893,7 @@ window.SiteStore = (function () {
     if (!cs || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); moveSlide(cs, 1); }
     if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); moveSlide(cs, -1); }
-    if (e.key === " " && document.activeElement === cs) { e.preventDefault(); cs.querySelector(".cs-play").click(); }
+    if (e.key === " " && document.activeElement === cs) { e.preventDefault(); var pl = cs.querySelector(".cs-play"); if (pl) pl.click(); }
     if (e.key === "Home") { e.preventDefault(); moveSlide(cs, -cs._i); }
     if (e.key === "End") { e.preventDefault(); moveSlide(cs, cs.querySelectorAll(".cs-slide").length - 1 - cs._i); }
     if (e.key === "f" || e.key === "F") togglePresent(cs);
