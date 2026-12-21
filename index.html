@@ -2854,7 +2854,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.29.1",
+    version: "v1.30.0",
     logoText: "漢",
   },
 
@@ -7475,13 +7475,17 @@ window.SiteStore = (function () {
       },
     },
   };
+  /* 결과보어 문법설명 슬라이드(작업도구/결과보어자료/make_slides.py 로 만든 1600x900 그림 16장). 키 "101gr" — 문장 듣기(say)는 아직 없어요 */
+  GPPT["101gr"] = { dir: "files/lesson101-gr-ppt/", n: 16, title: "결과보어", audioDir: "", say: {} };
+  var el_adv = {}; // 과 → 심화학습에서 고른 슬라이드 묶음 키 (없으면 과 번호)
   var ADV = {
     /* [메뉴 id(과 안에서 겹치면 안 됨), 글자, 파일 경로, 내려받을 때 이름, 묶음 이름] — 묶음마다 「심화학습」 메뉴에 한 줄이 생기고, 마우스를 올리면 오른쪽에 항목이 펼쳐져요 */
     101: [
       ["ppt", "📽️ 문법설명", "", "", "동량/시량보어"],
       ["pdf-dl", "📝 연습문제", "files/lesson101-practice.pdf", "동량보어와 시량보어 (연습문제).pdf", "동량/시량보어"],
       ["pdf-dl-ans", "✅ 정답·해설", "files/lesson101-answers.pdf", "동량보어와 시량보어 (정답과 해설).pdf", "동량/시량보어"],
-      ["gr-sup", "📘 문법설명", "files/lesson101-resultcomp-supplement.pdf", "결과보어 보충자료.pdf", "결과보어"],
+      ["gr-ppt", "📽️ 문법설명", "", "", "결과보어"],
+      ["gr-sup", "📘 보충자료(PDF)", "files/lesson101-resultcomp-supplement.pdf", "결과보어 보충자료.pdf", "결과보어"],
       ["gr-prac", "📝 연습문제", "files/lesson101-resultcomp-practice.pdf", "결과보어 연습문제.pdf", "결과보어"],
       ["gr-ans", "✅ 정답·해설", "files/lesson101-resultcomp-answers.pdf", "결과보어 연습문제 정답과 해설.pdf", "결과보어"],
     ],
@@ -7874,8 +7878,8 @@ window.SiteStore = (function () {
     var pr = gpAudio.play();
     if (pr && pr.catch) pr.catch(function () { gpStop(); });
   }, true);
-  function gpptHTML(n) {
-    var g = GPPT[n];
+  function gpptHTML(n, key) {
+    var g = GPPT[key || n];
     if (!g) return "";
     var imgs = "";
     for (var i = 1; i <= g.n; i++) {
@@ -8546,7 +8550,7 @@ window.SiteStore = (function () {
     if (id === "readings") return readingsHTML(c.readings);
     if (id === "speaking") return window.SPEAKING ? SPEAKING.html(n, c) : "";
     if (id === "culture") return cultureHTML(c.culture);
-    if (id === "advanced") return gpptHTML(n);
+    if (id === "advanced") return gpptHTML(n, el_adv[n]);
     if (id === "videos") return ytGrid(c.videos, "영상");
     if (id === "songs") return ytGrid(c.songs, "노래");
     if (id === "audio") return audioHTML(n, el_au[n]);
@@ -9011,7 +9015,9 @@ window.SiteStore = (function () {
       var mtab = mi.closest(".wa-menu").getAttribute("data-for");
       if (mtab === "advanced") {
         /* 심화학습: 문법ppt는 강의 노트처럼 화면 안에서 슬라이드로 열고, 연습문제(PDF)는 새 탭으로 열어요 */
-        if (mi.getAttribute("data-mode") === "ppt") {
+        var amode = mi.getAttribute("data-mode");
+        if (amode === "ppt" || amode === "gr-ppt") {
+          el_adv[n] = amode === "gr-ppt" ? n + "gr" : n;
           if (el._editing && !confirm("편집 중인 내용이 저장되지 않았습니다. 탭을 바꿀까요?")) return;
           stopSpeak();
           stopSlides(el.querySelector(".cs"));
