@@ -72,23 +72,6 @@ add(head("连……都/也 란?") + """
 <div style='position:absolute;left:67px;top:836px;width:1466px;font-size:28px;color:#6b7280'>우리말의 ‘~조차(도) · ~마저(도) · ~까지(도)’와 비슷해요. (제1과 · 제8과)</div>
 <div class='pg'>2</div>""")
 
-# 3 이렇게 만들어요
-def part(tag, color, zh, ko, h=330):
-    return ("<div class='card %s' style='height:%dpx;text-align:center;padding:34px 16px'>"
-            "<div class='tag %s' style='font-size:30px'>%s</div>"
-            "<div class='zh' style='font-size:80px;font-weight:700;margin-top:26px'>%s</div>"
-            "<div class='ko' style='margin-top:20px;line-height:1.4'>%s</div></div>") % (color, h, color, tag, zh, ko)
-add(head("이렇게 만들어요") + """
-<div style='position:absolute;left:67px;top:172px;width:1466px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px'>"""
-    + part("①", "", "连 + <span class='red'>星期天</span>", "극단의 예<br>(명사·구·절)", 330).replace("<div class='tag  '", "<div class='tag'")
-    + part("②", "t", "<span class='teal'>都 / 也</span>", "‘~도’ 강조<br>(둘 중 아무거나)", 330)
-    + part("③", "g", "<span class='gold'>得上班</span>", "동사구<br>(긍정 · 부정 모두)", 330) + """</div>
-<div class='card w' style='position:absolute;left:67px;top:540px;width:1466px;height:290px;padding:26px 50px 26px 84px'>
- <div class='zh' style='font-size:60px'>""" + sy("他工作很忙，连星期天都得上班。", "连<span class='red'>星期天</span><span class='teal'>都</span><span class='gold'>得上班</span>") + """</div>
- <div class='ko' style='margin-top:14px;line-height:1.5'>① 맨 앞에 <b class='red'>连</b> 을 붙여요 &nbsp;② 극단의 예 바로 뒤에 <b class='teal'>都/也</b> &nbsp;③ 그 뒤에 동사구</div>
- <div class='ko' style='margin-top:8px;color:#6b7280'>보통 앞 문장에서 상황(예: 他工作很忙)을 먼저 말하고, 뒤에 连로 극단의 예를 덧붙여요.</div></div>
-<div class='pg'>3</div>""")
-
 # 4 긍정문
 add(head("긍정문: 이것까지도 해요", "teal", "긍정") + rows([
  ("他很会写汉字，连“龢”都会写。", "Tā hěn huì xiě Hànzì, lián “hé” dōu huì xiě.", "한자를 아주 잘 써서 어려운 ‘龢’도 쓸 줄 알아요."),
@@ -124,17 +107,6 @@ add(head("부정은 不 · 没 중 하나!", "gold", "부정") + """
  · 이미 일어난 일(…하지 못했다)은 <b class='teal'>没</b>, 습관·상태는 <b class='red'>不</b> &nbsp;/ 认识의 부정은 늘 <b class='red'>不认识</b></div></div>
 <div class='pg'>6</div>""")
 
-# 7 극단의 예, 무엇이 올까?
-add(head("‘극단의 예’로 뭐가 올까?", "gold", "정리") + """
-<div style='position:absolute;left:67px;top:172px;width:1466px;display:grid;gap:12px'>
- <div class='card' style='height:112px;padding:12px 40px;display:flex;align-items:center;gap:30px'><span class='tag' style='min-width:260px;text-align:center'>한 글자 · 한 마디</span><div class='zh' style='font-size:42px'>连“一”都不会写 · 连一句汉语也不会说</div></div>
- <div class='card t' style='height:112px;padding:12px 40px;display:flex;align-items:center;gap:30px'><span class='tag t' style='min-width:260px;text-align:center'>때 · 시간</span><div class='zh' style='font-size:42px'>连星期天都 · 连周末都 · 连晚上十点都</div></div>
- <div class='card g' style='height:112px;padding:12px 40px;display:flex;align-items:center;gap:30px'><span class='tag g' style='min-width:260px;text-align:center'>쉬운 것 · 작은 것</span><div class='zh' style='font-size:42px'>连水都不喝 · 连简单的字也不认识 · 连很小的事都记得</div></div>
- <div class='card w' style='height:112px;padding:12px 40px;display:flex;align-items:center;gap:30px'><span class='tag' style='min-width:260px;text-align:center;background:#7a5fa8'>사람</span><div class='zh' style='font-size:42px'>连中国人也听不出来 · 连不怕冷的人都穿上了厚衣服</div></div>
- <div class='card' style='height:112px;padding:12px 40px;display:flex;align-items:center;gap:30px'><span class='tag' style='min-width:260px;text-align:center;background:#4f6d3a'>상황 · 절</span><div class='zh' style='font-size:42px'>连上厕所的时候都看手机 · 连什么时候实习都计划好了</div></div></div>
-<div style='position:absolute;left:67px;top:800px;width:1466px;font-size:28px;color:#6b7280'>‘가장 작거나 가장 심한 예’를 골라야 ‘이것까지도!’ 하는 느낌이 살아요.</div>
-<div class='pg'>7</div>""")
-
 # 8 수업에 나온 문장 ① (1과)
 add(head("수업에 나온 문장 ①", "teal", "★ 1과") + rows([
  ("你连什么时候实习都计划好了啊！", "Nǐ lián shénme shíhou shíxí dōu jìhuà hǎo le a!", "언제 실습할지까지 다 계획했구나!"),
@@ -142,14 +114,6 @@ add(head("수업에 나온 문장 ①", "teal", "★ 1과") + rows([
  ("他工作很忙，连星期天都得上班。", "Tā gōngzuò hěn máng, lián xīngqītiān dōu děi shàngbān.", "일이 바빠서 일요일에도 출근해야 해요."),
  ("他在哪儿都看手机，连上厕所的时候都看手机。", "Tā zài nǎr dōu kàn shǒujī, lián shàng cèsuǒ de shíhou dōu kàn shǒujī.", "어디서나 휴대폰을 봐요, 화장실 갈 때도 봐요."),
 ], top=172, h=160, gap=16, color="t") + "<div class='pg'>8</div>")
-
-# 9 수업에 나온 문장 ② (8과)
-add(head("수업에 나온 문장 ②", "teal", "★ 8과") + rows([
- ("他汉语学得很好，连这么难的字都认识。", "Tā Hànyǔ xué de hěn hǎo, lián zhème nán de zì dōu rènshi.", "중국어를 잘해서 이렇게 어려운 글자도 알아요."),
- ("这家饭店太受欢迎了，连晚上十点都还有人排队。", "Zhè jiā fàndiàn tài shòu huānyíng le, lián wǎnshang shí diǎn dōu hái yǒu rén páiduì.", "인기가 많아서 밤 10시에도 줄 선 사람이 있어요."),
- ("今天特别冷，连不怕冷的人都穿上了厚衣服。", "Jīntiān tèbié lěng, lián bú pà lěng de rén dōu chuānshang le hòu yīfu.", "오늘은 추위를 안 타는 사람도 두꺼운 옷을 입었어요."),
- ("这个学生非常用功，连别人休息的时候都在学习。", "Zhège xuésheng fēicháng yònggōng, lián biéren xiūxi de shíhou dōu zài xuéxí.", "아주 열심이라 다른 사람이 쉴 때도 공부해요."),
-], top=172, h=160, gap=16, color="t") + "<div class='pg'>9</div>")
 
 # 10 都/也 · 빠뜨리지 않기
 add(head("都와 也, 그리고 빠뜨리지 말기", "gold", "주의") + """

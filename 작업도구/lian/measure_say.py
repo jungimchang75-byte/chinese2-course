@@ -4,7 +4,7 @@ import os, re, json, subprocess, pathlib
 here = os.path.dirname(os.path.abspath(__file__))
 edge = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 out = {}
-for n in range(1, 13):
+for n in range(1, 10):
     uri = pathlib.Path(os.path.join(here, "slides", "%02d.html" % n)).as_uri()
     r = subprocess.run([edge, "--headless", "--disable-gpu", "--virtual-time-budget=4000", "--window-size=1600,900", "--dump-dom", uri],
                        capture_output=True, timeout=60)
