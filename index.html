@@ -2737,7 +2737,7 @@ td.att-none { color: #9a9287; }
      GATE_ON을 true로 바꾸면 켜져요. 켜기 전에 출석부 시트에 수강생 전원의 학번이 들어 있어야 해요.
      학번은 '내 출결 확인'과 같은 Apps Script로 출석부 명단에서 확인해요. 눈가림 수준의 입구라서 완전한 보안은 아니에요. */
   (function () {
-    var GATE_ON = true;
+    var GATE_ON = false;
     var URL = "https://script.google.com/macros/s/AKfycbz-QdIFcsc-TogaSspssors-t4XESiIkv97pMxi4SHYnlido7pELpq-u5appXAX4emITg/exec";
     var KEY = "cc2_gate_ok";
     if (!GATE_ON) return;
@@ -2770,6 +2770,15 @@ td.att-none { color: #9a9287; }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var id = input.value.replace(/\s/g, "");
+      /* 교수자 교번(숫자 6자리): 명단 확인 없이 입장. 교번은 코드에 그대로 두지 않고 SHA-256("cc2:" + 교번) 값으로만 비교해요. 교번을 더하려면 INSTR_HASH에 값을 추가. */
+      var INSTR_HASH = ["daaf3a0a01dcb1a4db4cd327d33f9badb26ae60dab1505fb514e294e3da39fd1"];
+      if (/^\d{6}$/.test(id) && window.crypto && crypto.subtle) {
+        crypto.subtle.digest("SHA-256", new TextEncoder().encode("cc2:" + id)).then(function (buf) {
+          var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+          if (INSTR_HASH.indexOf(hex) >= 0) open(); else say("명단에 없는 번호예요. 학번을 다시 확인하거나 교수자에게 알려 주세요.");
+        });
+        return;
+      }
       if (!/^\d{8,12}$/.test(id)) { say("학번은 숫자 8~12자리로 입력해 주세요."); return; }
       say("확인하는 중이에요…"); btn.disabled = true;
       var cb = "gatecb" + Date.now(), s = document.createElement("script"), done = false;
@@ -2854,7 +2863,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.31.1",
+    version: "v1.31.3",
     logoText: "漢",
   },
 
