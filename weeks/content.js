@@ -18162,6 +18162,7 @@ window.WEEK_CONTENT = {
     },
     {
      "emoji": "🖼️",
+     "img": "files/img/lesson102-coffee.svg?v=2",
      "title": "着 ② 존재문",
      "points": [
       "장소 + 동사 + 着 + 사물",

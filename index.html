@@ -2114,6 +2114,10 @@ a { color: var(--green-700); }
 .cs-flow li, .cs-qs li { padding-left: 0 !important; }
 .cs-q { display: inline-block; margin-right: 4px; padding: 0 7px; border-radius: 6px; font-size: 0.85em; color: #2b2b2b; background: #ffe08a; }
 .cs-py { color: #6246ea; }
+.cs-py.is-s { display: block; }
+.cs-ko { display: block; }
+ruby.zpy { ruby-position: under; ruby-align: center; }
+ruby.zpy > rt { font-size: max(12px, 0.66em); font-weight: 400; color: #6246ea; line-height: 1.3; user-select: none; }
 .cs-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 .cs-count { position: absolute; left: 14px; bottom: 16px; margin: 0; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff; background: rgba(0, 0, 0, 0.3); }
 .cs-ctrl .cs-full { width: auto; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 700; }
@@ -2839,7 +2843,7 @@ td.att-none { color: #9a9287; }
 
   <button class="to-top" type="button" aria-label="맨 위로 이동">↑</button>
 
-<script src="weeks/content.js?v=1.30.7"></script>
+<script src="weeks/content.js?v=1.33.0b"></script>
 <script src="weeks/glossary.js?v=1.12.3"></script>
 <script src="weeks/readings.js?v=1.12.3"></script>
 <script src="weeks/readings6.js?v=1.12.3"></script>
@@ -2863,7 +2867,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.32.3",
+    version: "v1.33.0",
     logoText: "漢",
   },
 
@@ -7486,8 +7490,23 @@ window.SiteStore = (function () {
   /* 결과보어 문법설명 슬라이드(작업도구/결과보어자료/make_slides.py 로 만든 1600x900 그림 16장). 키 "101gr" — 문장 듣기(say)는 아직 없어요 */
   GPPT["101gr"] = { dir: "files/lesson101-gr-ppt/", n: 14, title: "결과보어", audioDir: "files/lesson101-gr-audio/", say: { 2: [[153, 622, "g01"]], 6: [[151, 203, "g02"], [151, 317, "g03"], [151, 431, "g04"], [151, 545, "g05"], [151, 659, "g06"], [151, 773, "g07"]], 7: [[151, 243, "g08"], [151, 403, "g09"], [151, 563, "g10"], [151, 723, "g11"]], 8: [[141, 312, "g12"], [888, 312, "g13"], [210, 749, "g12"]], 9: [[151, 213, "g14"], [151, 351, "g15"], [151, 489, "g16"], [151, 627, "g17"], [151, 765, "g18"]], 10: [[692, 294, "g01"], [147, 501, "g01"], [607, 501, "g19"], [147, 709, "g20"], [503, 709, "g21"]], 11: [[141, 437, "g22"], [637, 437, "g23"], [1133, 437, "g24"]], 12: [[145, 571, "g09"], [891, 571, "g25"]], 14: [[141, 241, "g15"], [885, 241, "g26"], [141, 483, "g27"], [887, 485, "g28"]] } };
   GPPT["101lian"] = { dir: "files/lesson101-lian-ppt/", n: 9, title: "连……都/也", audioDir: "files/lesson101-lian-audio/", say: { 2: [[153, 619, "l01"]], 3: [[151, 237, "l02"], [151, 413, "l03"], [151, 589, "l04"], [151, 765, "l05"]], 4: [[151, 237, "l06"], [151, 413, "l07"], [151, 589, "l08"], [151, 765, "l09"]], 5: [[143, 285, "l10"], [143, 418, "l11"], [890, 310, "l12"], [890, 442, "l13"]], 6: [[151, 237, "l14"], [151, 413, "l15"], [151, 589, "l01"], [151, 765, "l16"]], 7: [[143, 335, "l17"], [143, 448, "l18"], [939, 380, "l19"], [153, 694, "l20"]] } };
+  GPPT[102] = { dir: "files/lesson102-ppt/", audioDir: "files/lesson102-zhe-audio/", say: {"2": [[159, 577, "z01"], [159, 682, "z02"]], "3": [[151, 231, "z03"], [151, 395, "z04"], [151, 559, "z05"], [151, 723, "z06"]], "4": [[143, 394, "z07"], [890, 394, "z08"]], "5": [[151, 231, "z09"], [151, 396, "z10"], [151, 559, "z11"], [151, 723, "z12"]], "6": [[151, 231, "z13"], [151, 395, "z14"], [151, 559, "z15"], [151, 723, "z16"]], "7": [[545, 231, "z03"], [625, 395, "z08"], [665, 559, "z17"], [665, 723, "z18"]], "9": [[333, 233, "z19"], [333, 365, "z20"]]}, n: 9, title: "상태 지속의 着" };
+  /* 키 102gr = 겸어문, 102lian = 상태보어 (메뉴 id gr-ppt · lian-ppt 를 함께 써요) */
+  GPPT["102gr"] = { dir: "files/lesson102-jy-ppt/", audioDir: "files/lesson102-jianyu-audio/", say: {"2": [[159, 577, "j01"]], "3": [[620, 231, "j02"], [660, 395, "j03"], [700, 559, "j04"], [620, 723, "j05"]], "4": [[293, 231, "j06"], [293, 395, "j07"], [293, 559, "j08"], [293, 723, "j09"]], "5": [[151, 231, "j10"], [151, 395, "j11"], [151, 559, "j12"], [151, 723, "j13"]], "6": [[665, 231, "j14"], [705, 395, "j15"], [151, 559, "j16"]], "8": [[278, 233, "j17"], [278, 299, "j18"], [278, 365, "j19"], [278, 431, "j20"]]}, n: 8, title: "겸어문" };
+  GPPT["102lian"] = { dir: "files/lesson102-de-ppt/", audioDir: "files/lesson102-de-audio/", say: {"2": [[159, 577, "d01"], [159, 682, "d02"]], "3": [[151, 231, "d01"], [151, 395, "d03"], [151, 559, "d04"], [151, 723, "d05"]], "4": [[151, 231, "d06"], [151, 395, "d07"], [151, 559, "d08"], [151, 723, "d09"]], "5": [[151, 325, "d10"], [151, 481, "d11"], [151, 637, "d12"]], "6": [[151, 231, "d13"], [151, 395, "d14"], [151, 559, "d15"], [151, 723, "d16"]], "8": [[278, 233, "d17"], [278, 299, "d18"], [278, 365, "d19"], [278, 431, "d20"], [278, 497, "d21"]]}, n: 8, title: "상태보어 得" };
   var el_adv = {}; // 과 → 심화학습에서 고른 슬라이드 묶음 키 (없으면 과 번호)
   var ADV = {
+    102: [
+      ["ppt", "📽️ 문법설명", "", "", "상태 지속의 着"],
+      ["pdf-dl", "📝 연습문제", "files/lesson102-zhe-practice.pdf", "着 연습문제.pdf", "상태 지속의 着"],
+      ["pdf-dl-ans", "✅ 정답·해설", "files/lesson102-zhe-answers.pdf", "着 연습문제 정답과 해설.pdf", "상태 지속의 着"],
+      ["gr-ppt", "📽️ 문법설명", "", "", "겸어문"],
+      ["gr-prac", "📝 연습문제", "files/lesson102-jianyu-practice.pdf", "겸어문 연습문제.pdf", "겸어문"],
+      ["gr-ans", "✅ 정답·해설", "files/lesson102-jianyu-answers.pdf", "겸어문 연습문제 정답과 해설.pdf", "겸어문"],
+      ["lian-ppt", "📽️ 문법설명", "", "", "상태보어 得"],
+      ["lian-prac", "📝 연습문제", "files/lesson102-de-practice.pdf", "상태보어 得 연습문제.pdf", "상태보어 得"],
+      ["lian-ans", "✅ 정답·해설", "files/lesson102-de-answers.pdf", "상태보어 得 연습문제 정답과 해설.pdf", "상태보어 得"],
+    ],
     /* [메뉴 id(과 안에서 겹치면 안 됨), 글자, 파일 경로, 내려받을 때 이름, 묶음 이름] — 묶음마다 「심화학습」 메뉴에 한 줄이 생기고, 마우스를 올리면 오른쪽에 항목이 펼쳐져요 */
     101: [
       ["ppt", "📽️ 문법설명", "", "", "동량/시량보어"],
@@ -7812,7 +7831,7 @@ window.SiteStore = (function () {
       slides.push({ emoji: esc(s.emoji || "📘"), img: s.img, kicker: (Number(wn) > 100 ? "제" + (wn - 100) + "과" : wn + "주차") + " 강의 노트", title: s.title, titleHTML: glossMark(s.title), note: glossNote(s.title, s.points, s.zh), body:
         ((s.points || []).length ? '<ul class="cs-points">' + list(s.points, function (p) { return "<li>" + glossMark(p) + "</li>"; }) + "</ul>" : "") +
         (s.zh ? '<p class="cs-phrase"><button class="wa-say" type="button" data-say="' + esc(s.zh) + '" aria-label="듣기">🔊</button> <span><b lang="zh-CN">' + glossMark(s.zh) + "</b>" +
-          (s.pinyin ? ' <small class="cs-py">' + esc(s.pinyin) + "</small>" : "") + (s.ko ? "<br />" + esc(s.ko) : "") + "</span></p>" : "") });
+          (s.pinyin ? ' <small class="cs-py' + (/[。！？?!.]["”]?\s*$/.test(s.zh) ? " is-s" : "") + '">' + esc(s.pinyin) + "</small>" : "") + (s.ko ? '<span class="cs-ko">' + esc(s.ko) + "</span>" : "") + "</span></p>" : "") });
     });
     if (slides.length) return slidesShell(slides, "강의 노트 슬라이드", true);
     slides.push({ emoji: "📘", kicker: (Number(wn) > 100 ? "제" + (wn - 100) + "과" : wn + "주차") + " 강의 노트", title: n.title || "강의 노트", body:
@@ -9459,6 +9478,48 @@ window.SiteStore = (function () {
       reader.readAsDataURL(f);
     })();
   }
+})();
+</script>
+<script>
+/* 본문 속 「문장(pīnyīn)」은 화면에 그릴 때 병음을 문장 아래로 내려요(단어는 옆에 그대로). 원본 글(weeks/*.js)은 그대로예요. */
+(function () {
+  var TONE = "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ";
+  var RE = new RegExp("([\\u3400-\\u9fff](?:[\\u3400-\\u9fff，、。！？…·]*[\\u3400-\\u9fff。！？])?)\\s?[(（]\\s*([A-Za-zü" + TONE + TONE.toUpperCase() + "\\s,.?!'’…·/-]+?)\\s*[)）]", "g");
+  var IS_PY = new RegExp("[" + TONE + "]|^(de|le|ma|ne|ba|zhe|men|me|a)$", "i");
+  function convert(node) {
+    var text = node.nodeValue, last = 0, frag = null, m;
+    RE.lastIndex = 0;
+    while ((m = RE.exec(text))) {
+      if (!IS_PY.test(m[2]) || !(/[。！？]$/.test(m[1]) || /[.?!]$/.test(m[2]))) continue; // 단어·구는 그대로 옆에
+      frag = frag || document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var r = document.createElement("ruby"), rt = document.createElement("rt");
+      r.className = "zpy";
+      r.textContent = m[1];
+      rt.textContent = m[2];
+      r.appendChild(rt);
+      frag.appendChild(r);
+      last = RE.lastIndex;
+    }
+    if (!frag) return;
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function walk(root) {
+    if (root.nodeType === 3) { if (ok(root)) convert(root); return; }
+    if (root.nodeType !== 1) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [], n;
+    while ((n = w.nextNode())) if (ok(n)) list.push(n);
+    list.forEach(convert);
+  }
+  function ok(n) {
+    var p = n.parentElement;
+    return !!p && !p.closest("script,style,textarea,select,ruby,svg,[contenteditable='true']");
+  }
+  new MutationObserver(function (ms) {
+    ms.forEach(function (x) { Array.prototype.forEach.call(x.addedNodes, function (n) { if (n.isConnected) walk(n); }); });
+  }).observe(document.body, { childList: true, subtree: true });
+  walk(document.body);
 })();
 </script>
 </body>
