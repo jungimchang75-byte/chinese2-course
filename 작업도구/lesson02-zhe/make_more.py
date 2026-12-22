@@ -126,7 +126,7 @@ for key, name, title, S, PARTS in (("jianyu", "lesson102-jy-ppt", "겸어문", J
         B = ["<h1>%s 연습문제%s</h1>" % (title, " · 정답과 해설" if ans else ""), "<p class='sub'>교양중국어2 · 심화학습 · 제2과</p>"]
         if not ans: B.append("<p class='name'>학번 ____________ &nbsp; 이름 ____________ &nbsp; 점수 ______ / %d</p>" % total)
         for t, instr, _, qs in PARTS:
-            B.append("<h2>%s</h2><p class='small'>%s</p><ol class='q'>" % (t, instr + (" (예시 답)" if ans and t.startswith("3. 질문") else "")))
+            B.append(("<div style='break-before:page'></div>" if key == "de" and t.startswith("3. 질문") else "") + "<h2>%s</h2><p class='small'>%s</p><ol class='q'>" % (t, instr + (" (예시 답)" if ans and t.startswith("3. 질문") else "")))
             for q, a, why in qs:
                 tail = ("<br><span class='ans zh'>%s</span> <span class='small'>%s</span>" % (a, why)) if ans else "<span class='line'></span>"
                 B.append("<li><span class='zh'>%s</span>%s</li>" % (q, tail))
