@@ -2868,7 +2868,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.34.0",
+    version: "v1.34.1",
     logoText: "漢",
   },
 
@@ -4030,7 +4030,7 @@ window.SiteStore = (function () {
         '<div class="att-card tot"><b>' + d.converted + "</b><span>환산 결석</span></div></div>" +
         '<p class="att-rule">교시 단위로 셉니다. 교시 시작 후 ' + esc(d.lateMinutes) + "분 이상 늦으면 지각이고, 지각 " + esc(d.lateToAbsent) +
         "교시는 결석 1교시로 환산해요. 칸의 · 는 아직 입력 전이에요.</p>" +
-        '<div class="att-scroll"><table class="att-table"><thead><tr><th>날짜</th><th>1교시</th><th>2교시</th><th>3교시</th><th>4교시</th></tr></thead><tbody>' +
+        '<div class="att-scroll"><table class="att-table"><thead><tr><th>날짜</th>' + (((d.days || [])[0] || {}).p || []).map(function (s, i) { return "<th>" + (i + 1) + "교시</th>"; }).join("") + '</tr></thead><tbody>' +
         rows + "</tbody></table></div>" +
         '<p class="att-help">출결이 사실과 다르면 수업 시간이나 이메일로 교수자에게 알려 주세요.</p>';
     }, "");
