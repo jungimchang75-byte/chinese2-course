@@ -60,12 +60,6 @@ S.append(head("동작의 방식: ~한 채로 ~하다", "teal", "V1着V2") + rows
  ("别躺<span class='hl'>着</span>看书。", "Bié tǎngzhe kàn shū.", "누워서 책 보지 마세요."),
  ("咱们走<span class='hl'>着</span>去吧。", "Zánmen zǒuzhe qù ba.", "우리 걸어서 가요."),
 ], color="t") + "<div class='zh' style='position:absolute;left:67px;top:836px;font-size:32px;font-weight:700'>동사1 + 着 (방식) + 동사2 (주된 동작)</div>")
-S.append(head("이렇게 쓰면 틀려요", "gold", "주의") + rows([
- ("<span class='x'>✗</span> 门<span class='hl'>不</span>开着。 → <span class='o'>○</span> 门没开着。", "Mén méi kāizhe.", "부정은 没"),
- ("<span class='x'>✗</span> 他穿着上大衣。 → <span class='o'>○</span> 他穿着大衣。", "Tā chuānzhe dàyī.", "결과보어(上)와 함께 안 써요"),
- ("<span class='x'>✗</span> 我看着了三本书。 → <span class='o'>○</span> 我看了三本书。", "Wǒ kàn le sān běn shū.", "끝난 일·수량은 了"),
- ("<span class='x'>✗</span> 他在床上躺看书。 → <span class='o'>○</span> 他在床上躺着看书。", "Tā zài chuáng shang tǎngzhe kàn shū.", "방식을 나타낼 때 着 필요"),
-], color="g"))
 S.append(head("한눈에 정리") + "".join(
  "<div class='card %s' style='position:absolute;left:67px;top:%dpx;width:1466px;height:140px;font-size:36px;display:flex;align-items:center;gap:30px'><span class='tag %s'>%d</span><span>%s</span></div>" % (c, 172 + i * 162, c, i + 1, t)
  for i, (c, t) in enumerate([("", "상태 지속: <b class='zh'>동사 + 着</b> (门开着)"), ("t", "부정은 <b class='zh'>没 + 동사 + 着</b>, 의문은 <b class='zh'>吗 / 没有</b>"),
