@@ -2849,6 +2849,7 @@ td.att-none { color: #9a9287; }
 <script src="weeks/readings6.js?v=1.12.3"></script>
 <script src="weeks/readings-gloss.js?v=1.12.3"></script>
 <script src="weeks/speaking.js?v=1.33.2"></script>
+<script src="weeks/advanced.js?v=1.34.0"></script>
 <script>
 /* ===== config ===== */
 /* CONFIG-START */
@@ -2867,7 +2868,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.33.6",
+    version: "v1.34.0",
     logoText: "漢",
   },
 
@@ -7520,6 +7521,11 @@ window.SiteStore = (function () {
       ["lian-ans", "✅ 정답·해설", "files/lesson101-lian-answers.pdf", "连……都也 연습문제 정답과 해설.pdf", "连……都/也"],
     ],
   };
+  /* 3~8과 심화학습은 weeks/advanced.js (작업도구/lesson03-08/make.py 가 만들어요) */
+  if (window.ADV_GEN) {
+    Object.keys(ADV_GEN.gppt).forEach(function (k) { GPPT[k] = ADV_GEN.gppt[k]; });
+    Object.keys(ADV_GEN.adv).forEach(function (k) { ADV[k] = ADV_GEN.adv[k]; });
+  }
   /* 🔊 음원 버튼: 과(WEEK_CONTENT 번호) → 그 과 음원이 든 구글 드라이브 폴더 주소. 링크가 있는 과에만 버튼이 보여요. 새 과는 한 줄 추가. */
   /* 형식: 과 → { folder: 폴더 주소, tracks: [[곡 이름, 드라이브 파일 id, (워크북이면 "워크북")], …] }. 파일은 사이트에 복사하지 않고 드라이브 파일을 그대로 재생해요(▶ 누르면 플레이어가 열림). */
   var AUDIO = {
