@@ -18412,15 +18412,6 @@ window.WEEK_CONTENT = {
     "explain": "부정어는 让 앞에 둡니다."
    },
    {
-    "type": "문법",
-    "zh": "公司派他去上海工作。",
-    "pinyin": "Gōngsī pài tā qù Shànghǎi gōngzuò.",
-    "ko": "회사가 그를 상하이로 파견해 일하게 했어요.",
-    "point": "派 겸어문",
-    "pattern": "주어 + 派 + 사람 + 동사",
-    "explain": "派(파견하다)도 겸어문을 만들어요."
-   },
-   {
     "type": "문형",
     "zh": "对了，老李他们过得好吗？",
     "pinyin": "Duì le, Lǎo Lǐ tāmen guò de hǎo ma?",
