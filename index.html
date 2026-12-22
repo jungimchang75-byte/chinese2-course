@@ -2733,6 +2733,7 @@ a { color: var(--green-700); }
 .ach-h3 { margin: 22px 0 0; font-size: 17px; }
 td.att-none { color: #9a9287; }
 @media (max-width: 560px) { .att-sum { grid-template-columns: repeat(3, 1fr); } }
+.fact strong { white-space: pre-line; } /* 수업시간: 교시마다 한 줄 */
 </style>
 </head>
 <body>
@@ -2868,7 +2869,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.34.3",
+    version: "v1.34.4",
     logoText: "漢",
   },
 
@@ -2901,7 +2902,7 @@ window.SITE_CONFIG = {
     /* 제목 아래 한눈에 보는 정보 — "auto:range"는 학습 내용(수업일) 날짜로 자동 계산됩니다 */
     facts: [
       { icon: "📅", label: "일정 / 강의실", value: "auto:range", extra: "서관 224A호" },
-      { icon: "🕙", label: "수업시간", value: "월-금요일 1교시 9:00-10:15 · 2교시 10:30-11:45 · 3교시 12:00-12:50" },
+      { icon: "🕙", label: "수업시간 (월-금)", value: "1교시 9:00-10:15\n2교시 10:30-11:45\n3교시 12:00-12:50" },
       { icon: "👩‍🏫", label: "담당교수", value: "장정임", email: "jichang@korea.ac.kr" },
       { icon: "🎓", label: "수강요건", value: "교양중국어I 혹은 그에 상응하는 중국어 실력" },
     ],
