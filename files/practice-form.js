@@ -82,7 +82,7 @@
         line.appendChild(document.createTextNode(m[1]));
         var list = p.choices || m[2].split("/").map(function (s) { return s.trim(); });
         /* 고를 말이 많으면 문장에는 빈칸을 두고 단추는 아래에 모아요 */
-        var many = list.length > 4, box = el(many ? "div" : "span", "choices"), blank = el("span", "blank", data[id] || "");
+        var many = list.length > 4 || list.join("").length > 10, box = el(many ? "div" : "span", "choices"), blank = el("span", "blank", data[id] || "");
         list.forEach(function (c) {
           var b = el("button", "choice", c);
           b.type = "button";
