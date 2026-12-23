@@ -115,7 +115,7 @@ def index():
         ids = [("ppt" if not suffix else mid + "-ppt"), ("pdf-dl" if not suffix else mid + "-prac"), ("pdf-dl-ans" if not suffix else mid + "-ans")]
         A.setdefault(str(t["week"]), []).extend([
             [ids[0], "📽️ 문법설명", "", "", t["name"]],
-            [ids[1], "📝 연습문제", "files/%s-practice.pdf" % tag, "%s 연습문제.pdf" % t["name"].replace("/", "·"), t["name"]],
+            [ids[1], "📝 연습문제", "files/%s-practice.html" % tag, "%s 연습문제.pdf" % t["name"].replace("/", "·"), t["name"]],
             [ids[2], "✅ 정답·해설", "files/%s-answers.pdf" % tag, "%s 연습문제 정답과 해설.pdf" % t["name"].replace("/", "·"), t["name"]]])
     (ROOT / "weeks" / "advanced.js").write_text("/* 3~8과 심화학습 목록. 작업도구/lesson03-08/make.py 가 만들어요. */\nwindow.ADV_GEN = " + json.dumps({"gppt": G, "adv": A}, ensure_ascii=False) + ";\n", encoding="utf-8")
     print("advanced.js", len(G), "묶음")
