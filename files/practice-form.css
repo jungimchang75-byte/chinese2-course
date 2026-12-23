@@ -15,7 +15,9 @@ textarea { display: block; width: 100%; margin-top: 4px; resize: vertical; font-
 .zh { font-size: 1.2rem; font-family: "Microsoft YaHei", "PingFang SC", "Malgun Gothic", sans-serif; }
 ol { padding-left: 1.4em; }
 li { margin: 12px 0; }
-.choices { display: inline-flex; gap: 6px; margin: 0 6px; vertical-align: middle; }
+.choices { display: inline-flex; flex-wrap: wrap; gap: 6px; margin: 0 6px; vertical-align: middle; }
+.blank { display: inline-block; min-width: 3em; margin: 0 4px; border-bottom: 2px solid var(--ink); color: var(--red); font-weight: 700; text-align: center; vertical-align: bottom; min-height: 1.6em; }
+div.choices { display: flex; margin: 6px 0 0; }
 .choice { font: inherit; min-width: 3em; padding: 4px 14px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); cursor: pointer; }
 .choice[aria-pressed="true"] { border-color: var(--red); background: var(--red); color: #fff; font-weight: 700; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
@@ -39,5 +41,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   li { break-inside: avoid; }
   textarea { resize: none; overflow: hidden; }
   textarea::placeholder { color: transparent; }
-  .choice { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .blank { display: inline-block; min-width: 3em; margin: 0 4px; border-bottom: 2px solid var(--ink); color: var(--red); font-weight: 700; text-align: center; vertical-align: bottom; min-height: 1.6em; }
+div.choices { display: flex; margin: 6px 0 0; }
+.choice { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

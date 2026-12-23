@@ -76,26 +76,32 @@
       var id = "q" + (pi + 1) + "-" + (qi + 1), li = el("li");
       ids.push(id);
       if (p.type === "pick") {
-        var m = q.match(/^(.*?)（\s*(.+?)\s*\/\s*(.+?)\s*）(.*)$/), line = el("div", "zh");
+        /* 빈칸 （ ） 자리에 단추를 놓아요. 고를 말은 p.choices, 없으면 괄호 안의 " / " */
+        var m = q.match(/^(.*?)（([^（）]*)）(.*)$/), line = el("div", "zh");
         line.lang = "zh-CN";
         line.appendChild(document.createTextNode(m[1]));
-        var box = el("span", "choices");
-        [m[2], m[3]].forEach(function (c) {
+        var list = p.choices || m[2].split("/").map(function (s) { return s.trim(); });
+        /* 고를 말이 많으면 문장에는 빈칸을 두고 단추는 아래에 모아요 */
+        var many = list.length > 4, box = el(many ? "div" : "span", "choices"), blank = el("span", "blank", data[id] || "");
+        list.forEach(function (c) {
           var b = el("button", "choice", c);
           b.type = "button";
           b.setAttribute("aria-pressed", data[id] === c ? "true" : "false");
           b.addEventListener("click", function () {
             data[id] = data[id] === c ? "" : c;
             Array.prototype.forEach.call(box.children, function (o) { o.setAttribute("aria-pressed", data[id] === o.textContent ? "true" : "false"); });
+            blank.textContent = data[id] || "";
             save();
           });
           box.appendChild(b);
         });
-        line.appendChild(box);
-        line.appendChild(document.createTextNode(m[4]));
+        line.appendChild(many ? blank : box);
+        line.appendChild(document.createTextNode(m[3]));
         li.appendChild(line);
+        if (many) { box.lang = "zh-CN"; li.appendChild(box); }
       } else {
         var t = el("div", "zh", p.type === "order" ? "" : q), a = el("textarea");
+        if (p.type !== "order" && q.indexOf("<u>") >= 0) t.innerHTML = q; /* 밑줄 표시 */
         a.rows = 1; a.lang = "zh-CN"; a.value = data[id] || ""; a.placeholder = "중국어로 입력";
         a.setAttribute("aria-label", p.title + " " + (qi + 1) + "번 답");
         a.spellcheck = false; a.autocomplete = "off";
@@ -110,7 +116,7 @@
   });
 
   /* ── 제출·채점 ── 띄어쓰기와 문장 부호는 빼고 비교해요 */
-  function plain(s) { return (s || "").replace(/[\s。，、．！？；：“”‘’"'.,!?;:…]/g, ""); }
+  function plain(s) { return (s || "").replace(/[\s。，、．！？；：“”‘’"'.,!?;:…\/]/g, ""); }
   var scoreBox = who.querySelector(".score"), summary = el("p", "summary");
   summary.setAttribute("role", "status");
   summary.tabIndex = -1;
