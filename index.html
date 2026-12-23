@@ -2869,7 +2869,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.37.3",
+    version: "v1.38.0",
     logoText: "漢",
   },
 
@@ -7471,7 +7471,7 @@ window.SiteStore = (function () {
   /* 심화학습 > 문법ppt: 과(WEEK_CONTENT 번호) → 슬라이드 그림 폴더(01.png, 02.png …)와 장 수. 새 과는 PPT를 그림으로 내보내 files 폴더에 두고 한 줄 추가해요. */
   var GPPT = {
     101: {
-      dir: "files/lesson101-ppt/", n: 17, title: "동량보어와 시량보어",
+      dir: "files/lesson101-ppt/", n: 7, pages: [3, 4, 5, 6, 7, 8, 9], title: "동량보어",
       /* 슬라이드의 중국어 문장 왼쪽에 붙는 스피커: 쪽 번호 → [[문장 시작 가로 x, 세로 가운데 y (슬라이드 1600x900 기준 픽셀), 녹음 파일 이름], …]
          녹음은 audioDir의 mp3예요. 문장을 읽은 내용은 각 줄 끝의 주석을 보세요. */
       audioDir: "files/lesson101-audio/",
@@ -7496,6 +7496,8 @@ window.SiteStore = (function () {
   /* 키 102gr = 겸어문, 102lian = 상태보어 (메뉴 id gr-ppt · lian-ppt 를 함께 써요) */
   GPPT["102gr"] = { dir: "files/lesson102-jy-ppt/", audioDir: "files/lesson102-jianyu-audio/", v: 2, say: {"2": [[159, 577, "j01"]], "3": [[620, 231, "j02"], [660, 395, "j03"], [700, 559, "j04"], [620, 723, "j05"]], "4": [[293, 231, "j06"], [293, 395, "j07"], [293, 559, "j08"]], "5": [[151, 231, "j09"], [151, 395, "j10"], [151, 559, "j11"], [151, 723, "j12"]], "6": [[665, 231, "j13"], [705, 395, "j14"], [151, 559, "j15"]], "8": [[278, 233, "j16"], [278, 299, "j17"], [278, 365, "j18"], [278, 431, "j19"]]}, n: 8, title: "겸어문" };
   GPPT["102lian"] = { dir: "files/lesson102-de-ppt/", audioDir: "files/lesson102-de-audio/", v: 2, say: {"2": [[159, 577, "d01"], [159, 682, "d02"]], "3": [[151, 231, "d01"], [151, 395, "d03"], [151, 559, "d04"], [151, 723, "d05"]], "4": [[151, 231, "d06"], [151, 395, "d07"], [151, 559, "d08"], [151, 723, "d09"]], "5": [[151, 325, "d10"], [151, 481, "d11"], [151, 637, "d12"]], "6": [[151, 231, "d13"], [151, 395, "d14"], [151, 559, "d15"], [151, 723, "d16"]], "8": [[278, 233, "d17"], [278, 299, "d18"], [278, 365, "d19"], [278, 431, "d20"], [278, 497, "d21"]]}, n: 8, title: "상태보어 得" };
+  /* 101sl = 시량보어: 동량보어와 같은 그림 폴더의 10~17쪽 */
+  GPPT["101sl"] = { dir: GPPT[101].dir, audioDir: GPPT[101].audioDir, say: GPPT[101].say, n: 8, pages: [10, 11, 12, 13, 14, 15, 16, 17], title: "시량보어" };
   var el_adv = {}; // 과 → 심화학습에서 고른 슬라이드 묶음 키 (없으면 과 번호)
   var ADV = {
     102: [
@@ -7511,9 +7513,12 @@ window.SiteStore = (function () {
     ],
     /* [메뉴 id(과 안에서 겹치면 안 됨), 글자, 파일 경로, 내려받을 때 이름, 묶음 이름] — 묶음마다 「심화학습」 메뉴에 한 줄이 생기고, 마우스를 올리면 오른쪽에 항목이 펼쳐져요 */
     101: [
-      ["ppt", "📽️ 문법설명", "", "", "동량/시량보어"],
-      ["pdf-dl", "📝 연습문제", "files/lesson101-practice.html", "동량보어와 시량보어 (연습문제).pdf", "동량/시량보어"],
-      ["pdf-dl-ans", "✅ 정답·해설", "files/lesson101-answers.pdf", "동량보어와 시량보어 (정답과 해설).pdf", "동량/시량보어"],
+      ["ppt", "📽️ 문법설명", "", "", "동량보어"],
+      ["pdf-dl", "📝 연습문제", "files/lesson101-practice.html", "동량보어 (연습문제).pdf", "동량보어"],
+      ["pdf-dl-ans", "✅ 정답·해설", "files/lesson101-dongliang-answers.pdf", "동량보어 (정답과 해설).pdf", "동량보어"],
+      ["sl-ppt", "📽️ 문법설명", "", "", "시량보어"],
+      ["sl-prac", "📝 연습문제", "files/lesson101-shiliang-practice.html", "시량보어 (연습문제).pdf", "시량보어"],
+      ["sl-ans", "✅ 정답·해설", "files/lesson101-shiliang-answers.pdf", "시량보어 (정답과 해설).pdf", "시량보어"],
       ["gr-ppt", "📽️ 문법설명", "", "", "결과보어"],
       ["gr-prac", "📝 연습문제", "files/lesson101-resultcomp-practice.html", "결과보어 연습문제.pdf", "결과보어"],
       ["gr-ans", "✅ 정답·해설", "files/lesson101-resultcomp-answers.pdf", "결과보어 연습문제 정답과 해설.pdf", "결과보어"],
@@ -7920,10 +7925,11 @@ window.SiteStore = (function () {
     if (!g) return "";
     var imgs = "";
     for (var i = 1; i <= g.n; i++) {
+      var p = g.pages ? g.pages[i - 1] : i; /* 그림 파일 번호 */
       imgs +=
         '<section class="cs-slide cs-pptslide' + (i === 1 ? " on" : "") + '" aria-hidden="' + (i === 1 ? "false" : "true") + '">' +
-        '<div class="gp-fit"><img src="' + g.dir + (i < 10 ? "0" : "") + i + ".png" + (g.v ? "?v=" + g.v : "") + '" alt="' + esc(g.title) + " 문법 PPT " + i + "/" + g.n + '쪽" loading="' + (i < 3 ? "eager" : "lazy") + '" decoding="async" />' +
-        gpSayHTML(g, i) + "</div></section>";
+        '<div class="gp-fit"><img src="' + g.dir + (p < 10 ? "0" : "") + p + ".png" + (g.v ? "?v=" + g.v : "") + '" alt="' + esc(g.title) + " 문법 PPT " + i + "/" + g.n + '쪽" loading="' + (i < 3 ? "eager" : "lazy") + '" decoding="async" />' +
+        gpSayHTML(g, p) + "</div></section>";
     }
     return (
       '<div class="cs cs-notes cs-ppt" tabindex="0" data-paused="1" data-ms="20000" aria-roledescription="슬라이드쇼" aria-label="' + esc(g.title) + ' 문법 PPT">' +
@@ -9053,8 +9059,8 @@ window.SiteStore = (function () {
       if (mtab === "advanced") {
         /* 심화학습: 문법ppt는 강의 노트처럼 화면 안에서 슬라이드로 열고, 연습문제(PDF)는 새 탭으로 열어요 */
         var amode = mi.getAttribute("data-mode");
-        if (amode === "ppt" || amode === "gr-ppt" || amode === "lian-ppt") {
-          el_adv[n] = amode === "gr-ppt" ? n + "gr" : amode === "lian-ppt" ? n + "lian" : n;
+        if (amode === "ppt" || amode === "sl-ppt" || amode === "gr-ppt" || amode === "lian-ppt") {
+          el_adv[n] = amode === "sl-ppt" ? n + "sl" : amode === "gr-ppt" ? n + "gr" : amode === "lian-ppt" ? n + "lian" : n;
           if (el._editing && !confirm("편집 중인 내용이 저장되지 않았습니다. 탭을 바꿀까요?")) return;
           stopSpeak();
           stopSlides(el.querySelector(".cs"));
