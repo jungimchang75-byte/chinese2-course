@@ -5,10 +5,10 @@ def t(week, slot, key, name, title, sub, desc, pattern, ex, rows, summ, pairs, p
     T.append(dict(week=week, slot=slot, key=key, name=name, title=title, sub=sub, desc=desc, pattern=pattern, ex=ex, rows=rows, summ=summ, pairs=pairs, parts=[p1, p2, p3]))
 
 # ───── 3과 ─────
-t(103,0,"shide","是……的","是……的","이미 일어난 일의 시간·장소·방법 강조",
- "이미 일어난 일에서 <span class='red'>언제 · 어디서 · 어떻게 · 누가</span>를<br>콕 집어 <span class='red'>강조</span>할 때 써요.", "주어 + <span class='red'>是</span> + 강조할 말 + 동사 + <span class='red'>的</span>",
+t(103,0,"shide","是……的","是……的","이미 일어난 일의 시간·장소·방법·주체 강조",
+ "이미 일어난 일에서 <span class='red'>언제 · 어디서 · 어떻게 · 누가</span>를<br>콕 집어 <span class='red'>강조</span>할 때 써요.", "주어/화제 + <span class='red'>是</span> + 강조할 말 + 동사 + <span class='red'>的</span>",
  ["我们是去年冬天认识的。|Wǒmen shì qùnián dōngtiān rènshi de.|우리는 작년 겨울에 알게 됐어요."],
- [("강조하는 것",["你是什么时候开始工作的？|Nǐ shì shénme shíhou kāishǐ gōngzuò de?|시간","你们是在哪儿认识的？|Nǐmen shì zài nǎr rènshi de?|장소","你今天是怎么来学校的？|Nǐ jīntiān shì zěnme lái xuéxiào de?|방법","是谁给你买的？|Shì shéi gěi nǐ mǎi de?|주체"],"묻는 말(什么时候·在哪儿·怎么·谁)을 是 뒤에 놓아요."),
+ [("강조하는 것",["你是什么时候开始工作的？|Nǐ shì shénme shíhou kāishǐ gōngzuò de?|시간","你们是在哪儿认识的？|Nǐmen shì zài nǎr rènshi de?|장소","你今天是怎么来学校的？ = 来的学校？|Nǐ jīntiān shì zěnme lái xuéxiào de?|방법","这件衣服是谁给你买的？|Zhè jiàn yīfu shì shéi gěi nǐ mǎi de?|주체"],"묻는 말(什么时候·在哪儿·怎么·谁)을 是 뒤에 놓아요."),
   ("대답하기",["我是在大学认识他的。|Wǒ shì zài dàxué rènshi tā de.|대학에서 만났어요.","我今天是坐公共汽车来的。|Wǒ jīntiān shì zuò gōnggòng qìchē lái de.|버스를 타고 왔어요.","是我妈妈给我买的。|Shì wǒ māma gěi wǒ mǎi de.|엄마가 사 주셨어요.","是三万韩元买的。|Shì sānwàn hányuán mǎi de.|3만 원에 샀어요."],"是는 생략할 수 있지만 的는 빠뜨리지 않아요."),
   ("목적어와 부정",["我是上个暑假去的北京。|Wǒ shì shàng ge shǔjià qù de Běijīng.|지난 여름방학에 갔어요.","我是在韩国学的汉语。|Wǒ shì zài Hánguó xué de Hànyǔ.|한국에서 배웠어요.","我不是坐飞机来的。|Wǒ bú shì zuò fēijī lái de.|비행기로 온 게 아니에요."],"的는 목적어 앞에 올 수 있고, 부정은 <b class='zh'>不是……的</b>예요.")],
  ["<b class='zh'>是 + 시간/장소/방법/주체 + 동사 + 的</b>","이미 일어난 일에만 써요","부정은 <b class='zh'>不是……的</b>","목적어는 的 뒤로 보낼 수 있어요 (学的汉语)"],
