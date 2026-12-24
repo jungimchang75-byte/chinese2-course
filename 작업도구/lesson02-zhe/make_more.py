@@ -53,10 +53,10 @@ JY = [cover("兼语句", "겸어문 · ~에게 ~하게 하다"),
  head("주의할 점", "gold", P) + rows([
    ("<span class='x'>✗</span> 妈妈让了我吃饭。 → <span class='o'>○</span> 妈妈让我吃饭了。", "Māma ràng wǒ chī fàn le.", "让·叫 바로 뒤에 了를 안 써요"),
    ("<span class='x'>✗</span> 老师让回答问题我。 → <span class='o'>○</span> 老师让我回答问题。", "Lǎoshī ràng wǒ huídá wèntí.", "겸어는 두 동사 사이"),
-   ("医生让他每天晚上去公园散半个小时步。", "Yīshēng ràng tā měitiān wǎnshang qù gōngyuán sàn bàn ge xiǎoshí bù.", "散步는 이합사: 시간은 散과 步 사이"),
+   ("医生让他每天晚上去公园散半个小时步。", "Yīshēng ràng tā měitiān wǎnshang qù gōngyuán sàn bàn ge xiǎoshí bù.", ""),
  ], color="g"),
  summary(P, ["어순: <b class='zh'>주어 + 请/叫/让 + 겸어 + 동사구</b>", "겸어 = 앞 동사의 목적어 + 뒤 동사의 주어", "부정: <b class='zh'>不让 · 没让</b> (첫 동사 앞)", "<b class='zh'>请</b>은 공손, <b class='zh'>叫·让</b>은 시킴"]),
- head("짝 활동 — 누가 무엇을 시켜요?", "teal", "연습") + big("① 你妈妈常常让你做什么？<br>② 老师叫你们做什么？<br>③ 过生日的时候，你想请谁？<br>④ 爸爸妈妈不让你做什么？", 172, 400)
+ head("짝 활동 — 누가 무엇을 시켜요?", "teal", "연습") + big("① 你妈妈常常让你做什么？<br>② 老师叫你们做什么？<br>③ 过生日的时候，你想请谁吃饭？<br>④ 爸爸妈妈不让你做什么？", 172, 400)
    + big("<span style='font-size:34px'>대답할 때 让·叫·请을 꼭 써요. 예) 我妈妈常常让我打扫房间。</span>", 600, 185),
 ]
 
