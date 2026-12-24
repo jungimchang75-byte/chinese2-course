@@ -2869,7 +2869,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.38.8",
+    version: "v1.38.9",
     logoText: "漢",
   },
 
@@ -8483,7 +8483,8 @@ window.SiteStore = (function () {
       el.innerHTML = "";
       return;
     }
-    var cur = el._tab && tabs.some(function (t) { return t.id === el._tab; }) ? el._tab : tabs.length ? tabs[0].id : "";
+    /* el._tab === "" 은 열린 탭을 다시 눌러 닫은 상태 */
+    var cur = el._tab === "" ? "" : el._tab && tabs.some(function (t) { return t.id === el._tab; }) ? el._tab : tabs.length ? tabs[0].id : "";
     el._tab = cur;
     el.innerHTML =
       '<div class="wa">' +
@@ -8493,8 +8494,8 @@ window.SiteStore = (function () {
         ? '<div class="wa-tabs" role="tablist">' + list(tabs, function (t, i) {
             return (i && t.row !== tabs[i - 1].row ? '<span class="wa-br" aria-hidden="true"></span>' : "") + '<button' + (t.menu ? ' aria-haspopup="menu" aria-expanded="false"' : "") + ' type="button" role="tab" data-tab="' + t.id + '" aria-selected="' + (t.id === cur) + '" class="' + (t.id === cur ? "is-on" : "") + '">' + t.label + "</button>";
           }) + "</div>" +
-          editBarHTML(el, cur) +
-          '<div class="wa-body">' + (el._editing === cur ? editorHTML(el, cur) : tabBody(cur, c, w, n)) + "</div>"
+          (cur ? editBarHTML(el, cur) : "") +
+          (cur ? '<div class="wa-body">' + (el._editing === cur ? editorHTML(el, cur) : tabBody(cur, c, w, n)) + "</div>" : "")
         : '<p class="wa-empty">아직 만든 자료가 없습니다. 위의 버튼으로 만들어 보세요.</p>') +
       "</div>";
     if (cur === "culture" || cur === "notes" || cur === "advanced") startSlides(el.querySelector(".cs"));
@@ -9093,7 +9094,7 @@ window.SiteStore = (function () {
       if (mtab === "speaking" && window.SPEAKING) SPEAKING.setMode(el, mi.getAttribute("data-mode"));
       if (el._tab === mtab) return;
       t = el.querySelector('.wa-tabs [data-tab="' + mtab + '"]');
-    } else if (t.closest(".wa-tabs [data-tab]") && TABS.some(function (x) { return x.menu && x.id === t.closest("[data-tab]").getAttribute("data-tab"); })) {
+    } else if (t.closest(".wa-tabs [data-tab]") && t.closest("[data-tab]").getAttribute("data-tab") !== el._tab && TABS.some(function (x) { return x.menu && x.id === t.closest("[data-tab]").getAttribute("data-tab"); })) {
       return toggleMenu(el, t.closest("[data-tab]"));
     }
     var tab = t.closest(".wa-tabs [data-tab]");
@@ -9104,7 +9105,7 @@ window.SiteStore = (function () {
       if (el._editing && !confirm("편집 중인 내용이 저장되지 않았습니다. 탭을 바꿀까요?")) return;
       el._editing = null;
       el._draft = null;
-      el._tab = tab.getAttribute("data-tab");
+      el._tab = el._tab === tab.getAttribute("data-tab") ? "" : tab.getAttribute("data-tab");
       return renderPanel(el);
     }
     var say = t.closest(".wa-say");
