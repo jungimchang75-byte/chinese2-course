@@ -90,7 +90,7 @@ foreach ($src in '작업도구\lesson03-08\a.py', '작업도구\lesson03-08\b.py
     $t = ConvertFrom-Tcall $code.Substring($m.Index + 1)
     $week = $t[0]; $key = $t[2]; $name = $t[3]
     $sets = @()
-    for ($k = 0; $k -lt 3; $k++) {
+    for ($k = 0; $k -lt $t.Count - 12; $k++) {
       $p = $t[12 + $k]; $title = $p[0]; $note = $p[1]; $pts = $p[2]
       $items = @(foreach ($line in $p[3]) {
         $f = $line.Split('|'); $a = @($f[1])
