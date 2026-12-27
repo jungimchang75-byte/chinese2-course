@@ -2096,6 +2096,8 @@ a { color: var(--green-700); }
 .wa-dock .rd-bar { margin-bottom: 0; }
 .wa-tabs { position: relative; }
 .wa-menu { position: absolute; z-index: 20; display: grid; min-width: 170px; padding: 4px; border: 1px solid #dcd5c6; border-radius: 12px; background: var(--surface, #fff); box-shadow: 0 8px 24px rgba(60, 40, 20, .16); }
+/* 메뉴가 열려 있는 동안에는 카드 밖으로 나가도 잘리지 않게 */
+.week-item:has(.wa-menu) { overflow: visible; }
 .wa-menu button { display: block; text-align: left; min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 14px; font-weight: 600; color: inherit; cursor: pointer; }
 .wa-menu button:hover, .wa-menu button:focus-visible { background: #f6e3e0; color: #a3271c; outline: none; }
 .wa-tabs button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; color: var(--green-700, #6246ea); background: var(--surface); box-shadow: var(--raise, var(--shadow)); cursor: pointer; }
@@ -2850,7 +2852,7 @@ td.att-none { color: #9a9287; }
 <script src="weeks/readings6.js?v=1.37.0"></script>
 <script src="weeks/readings-gloss.js?v=1.37.0"></script>
 <script src="weeks/speaking.js?v=1.37.0"></script>
-<script src="weeks/advanced.js?v=1.38.26"></script>
+<script src="weeks/advanced.js?v=1.39.0"></script>
 <script>
 /* ===== config ===== */
 /* CONFIG-START */
@@ -2869,7 +2871,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.38.28",
+    version: "v1.39.0",
     logoText: "漢",
   },
 
@@ -9061,8 +9063,8 @@ window.SiteStore = (function () {
       if (mtab === "advanced") {
         /* 심화학습: 문법ppt는 강의 노트처럼 화면 안에서 슬라이드로 열고, 연습문제(PDF)는 새 탭으로 열어요 */
         var amode = mi.getAttribute("data-mode");
-        if (amode === "ppt" || amode === "sl-ppt" || amode === "gr-ppt" || amode === "lian-ppt") {
-          el_adv[n] = amode === "sl-ppt" ? n + "sl" : amode === "gr-ppt" ? n + "gr" : amode === "lian-ppt" ? n + "lian" : n;
+        if (amode === "ppt" || amode === "sl-ppt" || amode === "gr-ppt" || amode === "lian-ppt" || amode === "le-ppt") {
+          el_adv[n] = amode === "sl-ppt" ? n + "sl" : amode === "gr-ppt" ? n + "gr" : amode === "lian-ppt" ? n + "lian" : amode === "le-ppt" ? n + "le" : n;
           if (el._editing && !confirm("편집 중인 내용이 저장되지 않았습니다. 탭을 바꿀까요?")) return;
           stopSpeak();
           stopSlides(el.querySelector(".cs"));
