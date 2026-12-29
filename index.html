@@ -2262,6 +2262,7 @@ ruby.zpy > rt { font-size: max(12px, 0.66em); font-weight: 400; color: #6246ea; 
 .rd-text .hg-star { font-size: 0.62em; }
 .rd-words .hg-badge { font-size: 11px; }
 .rd-words-note { margin: 10px 0 0; font-size: 12.5px; color: #7a7286; }
+.rd-br { display: block; height: 6px; } /* 새 단락 (문장의 4번째 값이 1) */
 .rd-s { cursor: pointer; border-radius: 6px; transition: background .15s; }
 .rd-s:hover { background: rgba(192, 57, 43, .07); }
 .rd-s.is-speaking { background: #fff1c2; color: #2a2420; }
@@ -2851,9 +2852,9 @@ td.att-none { color: #9a9287; }
 
 <script src="weeks/content.js?v=1.37.0"></script>
 <script src="weeks/glossary.js?v=1.37.0"></script>
-<script src="weeks/readings.js?v=1.37.0"></script>
+<script src="weeks/readings.js?v=1.40.2"></script>
 <script src="weeks/readings6.js?v=1.37.0"></script>
-<script src="weeks/readings-gloss.js?v=1.37.0"></script>
+<script src="weeks/readings-gloss.js?v=1.40.2"></script>
 <script src="weeks/speaking.js?v=1.37.0"></script>
 <script src="weeks/advanced.js?v=1.40.1"></script>
 <script>
@@ -2874,7 +2875,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.40.1",
+    version: "v1.40.2",
     logoText: "漢",
   },
 
@@ -8130,7 +8131,8 @@ window.SiteStore = (function () {
      - 교실 화면에 그대로 띄우므로, 관리자 화면에서도 정답을 미리 표시하지 않습니다. */
   /* 독해연습 탭: HSK 3·4·5급 중 하나를 골라 읽기. 병음·번역 켜고 끄기, 문장 누르면 읽어 주기, 전체 듣기.
      고른 등급은 이 브라우저에 기억합니다. 글은 weeks/readings.js에 있어요. */
-  var RD_LEVELS = ["3", "4", "5", "6"]; // 6급은 weeks/readings6.js
+  var RD_LEVELS = ["ba", "3", "4", "5", "6"]; // ba = 把字句 연습(HSK 3급 수준), 6급은 weeks/readings6.js
+  function rdGrade(lv) { return lv === "ba" ? "3" : lv; }
   function readingLevel(r) {
     var lv = String(S.prefGet("readLevel", "3"));
     if (r[lv]) return lv;
@@ -8152,10 +8154,10 @@ window.SiteStore = (function () {
     });
     return (
       '<h4 class="rd-title">' + esc(item.title) + "</h4>" +
-      '<p class="rd-sub">' + esc(item.ko) + " · HSK " + lv + "급 · " + chars + "자</p>" +
+      '<p class="rd-sub">' + esc(item.ko) + " · HSK " + rdGrade(lv) + "급 · " + chars + "자</p>" +
       '<div class="rd-text">' +
       list(item.s, function (x) {
-        return '<span class="rd-s" data-say="' + esc(x[0]) + '" title="누르면 이 문장을 읽어 줘요"><span class="rd-zh">' + (RG ? glossMark(x[0], RG) : esc(x[0])) + '</span><span class="rd-py">' + esc(x[1]) + '</span><span class="rd-ko">' + esc(x[2]) + "</span></span>";
+        return (x[3] ? '<span class="rd-br"></span>' : "") + '<span class="rd-s" data-say="' + esc(x[0]) + '" title="누르면 이 문장을 읽어 줘요"><span class="rd-zh">' + (RG ? glossMark(x[0], RG) : esc(x[0])) + '</span><span class="rd-py">' + esc(x[1]) + '</span><span class="rd-ko">' + esc(x[2]) + "</span></span>";
       }) +
       "</div>" +
       (words.length
@@ -8163,7 +8165,7 @@ window.SiteStore = (function () {
             return "<li>" + (e.lv ? '<span class="hg-star" aria-hidden="true">*</span> ' : "") + "<b>" + esc(e.w) + '</b> <span class="rd-wpy">' + esc(e.py) + "</span> " + esc(e.ko) +
               (e.lv ? ' <span class="hg-badge">HSK' + esc(hskLabel(e.lv)) + "</span>" : "") + "</li>";
           }) + "</ul>" +
-          (RG ? '<p class="rd-words-note"><span class="hg-star" aria-hidden="true">*</span> 이 글의 급수(HSK ' + esc(String(lv)) + "급)보다 높은 단어예요. 네모 안은 그 단어의 급수예요.</p>" : "") +
+          (RG ? '<p class="rd-words-note"><span class="hg-star" aria-hidden="true">*</span> 이 글의 급수(HSK ' + esc(rdGrade(String(lv))) + "급)보다 높은 단어예요. 네모 안은 그 단어의 급수예요.</p>" : "") +
           "</div>"
         : "") +
       rdQuizHTML(item.q)
@@ -8224,7 +8226,7 @@ window.SiteStore = (function () {
       '<div class="rd">' +
       '<div class="rd-bar">' +
       '<select class="rd-level wa-rate" aria-label="HSK 등급 고르기">' +
-      RD_LEVELS.filter(function (k) { return r[k]; }).map(function (k) { return '<option value="' + k + '"' + (k === lv ? " selected" : "") + ">HSK " + k + "급</option>"; }).join("") +
+      RD_LEVELS.filter(function (k) { return r[k]; }).map(function (k) { return '<option value="' + k + '"' + (k === lv ? " selected" : "") + ">" + (k === "ba" ? "把字句 (HSK 3급)" : "HSK " + k + "급") + "</option>"; }).join("") +
       "</select>" +
       '<label class="ed-check"><input type="checkbox" class="rd-show-py" /> 병음</label>' +
       '<label class="ed-check"><input type="checkbox" class="rd-show-ko" /> 번역</label>' +
