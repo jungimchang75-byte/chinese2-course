@@ -45,34 +45,19 @@ $S += @{ say = @('快下雨了。', '明天就要考试了。'); body = (Head '�
 <div class='card w zh' style='position:absolute;left:67px;top:510px;width:1466px;height:340px;font-size:50px;line-height:1.3;padding:34px 70px'>快下雨了。<div class='py'>Kuài xià yǔ le.　곧 비가 오겠어요.</div><div style='height:30px'></div>明天就要考试了。<div class='py'>Míngtiān jiù yào kǎoshì le.　내일이면 곧 시험이에요.</div></div>
 "@ }
 
-$p = @('快下雨了，你出门的时候别忘了带伞。', '电影快要开始了，我们快进去吧。', '快考试了，大家都开始复习了。', '快要下雨了，我们回家吧。')
-$S += @{ say = $p; body = (Head '快(要)……了 ① 곧 ~하려 해요' 'teal' $pill) + (Rows @(
-  @($p[0], 'Kuài xià yǔ le, nǐ chūmén de shíhou bié wàngle dài sǎn.', '快……了'),
-  @($p[1], 'Diànyǐng kuàiyào kāishǐ le, wǒmen kuài jìnqu ba.', '快要……了'),
-  @($p[2], 'Kuài kǎoshì le, dàjiā dōu kāishǐ fùxí le.', '快……了'),
-  @($p[3], 'Kuàiyào xià yǔ le, wǒmen huí jiā ba.', '快要……了')) 't') + (Note '<b class=zh>快……了</b>와 <b class=zh>快要……了</b>는 뜻이 같아요.') }
+$p = @('快下雨了，你出门的时候别忘了带伞。', '电影快要开始了，我们快进去吧。', '快过年了，街上人越来越多。', '快十二点了，该睡觉了。')
+$S += @{ say = $p; body = (Head '快(要)……了 곧 ~하려 해요' 'teal' $pill) + (Rows @(
+  @($p[0], 'Kuài xià yǔ le, nǐ chūmén de shíhou bié wàngle dài sǎn.', '날씨'),
+  @($p[1], 'Diànyǐng kuàiyào kāishǐ le, wǒmen kuài jìnqu ba.', '시작'),
+  @($p[2], 'Kuài guònián le, jiē shang rén yuèláiyuè duō.', '명절'),
+  @($p[3], "Kuài shí'èr diǎn le, gāi shuìjiào le.", '시각')) 't') + (Note '<b class=zh>快……了</b> = <b class=zh>快要……了</b>. <b class=zh>快</b> 뒤에는 <b class=zh>十二点</b>처럼 때를 나타내는 말도 와요.') }
 
-$p = @('快过年了，街上人越来越多。', '快十二点了，该睡觉了。', '快放暑假了，孩子们很开心。', '快到冬天了，天气越来越冷。')
-$S += @{ say = $p; body = (Head '快(要)……了 ② 때가 다가와요' 'gold' $pill) + (Rows @(
-  @($p[0], 'Kuài guònián le, jiē shang rén yuèláiyuè duō.', '명절'),
-  @($p[1], "Kuài shí'èr diǎn le, gāi shuìjiào le.", '시각'),
-  @($p[2], 'Kuài fàng shǔjià le, háizimen hěn kāixīn.', '방학'),
-  @($p[3], 'Kuài dào dōngtiān le, tiānqì yuèláiyuè lěng.', '계절')) 'g') + (Note '<b class=zh>快</b> 뒤에는 <b class=zh>十二点</b>처럼 때를 나타내는 말도 올 수 있어요.') }
-
-$p = @('马上就要考试了，大家都开始紧张起来。', '明天就要出发了，行李都收拾好了吗？', '一会儿就要上课了，快点回教室吧。', '再过十分钟就要下班了，把电脑关一下吧。')
-$S += @{ say = $p; body = (Head '시간 말 + 就(要)……了 ①' '' $pill) + (Rows @(
+$p = @('马上就要考试了，大家都开始紧张起来。', '明天就要出发了，行李都收拾好了吗？', '下个月我就要大学毕业了。', '火车再过十分钟就要开了，我们快上车吧。')
+$S += @{ say = $p; body = (Head '시간 말 + 就(要)……了' '' $pill) + (Rows @(
   @($p[0], 'Mǎshàng jiù yào kǎoshì le, dàjiā dōu kāishǐ jǐnzhāng qǐlai.', '马上'),
   @($p[1], 'Míngtiān jiù yào chūfā le, xíngli dōu shōushi hǎo le ma?', '明天'),
-  @($p[2], 'Yíhuìr jiù yào shàngkè le, kuài diǎn huí jiàoshì ba.', '一会儿'),
-  @($p[3], 'Zài guò shí fēnzhōng jiù yào xiàbān le, bǎ diànnǎo guān yíxià ba.', '再过十分钟')) '') + (Note '앞에 시간을 나타내는 말이 있으면 <b class=red>就(要)……了</b>만 써요.') }
-
-$p = @('今天晚上就要下雨了，别忘了带伞。', '这个月底就要交报告了，时间不多了。', '下个月我就要大学毕业了。', '火车再过十分钟就要开了，我们快上车吧。')
-$S += @{ say = $p; body = (Head '시간 말 + 就(要)……了 ②' '' $pill) + (Rows @(
-  @($p[0], 'Jīntiān wǎnshang jiù yào xià yǔ le, bié wàngle dài sǎn.', '今天晚上'),
-  @($p[1], 'Zhège yuèdǐ jiù yào jiāo bàogào le, shíjiān bù duō le.', '这个月底'),
   @($p[2], 'Xià ge yuè wǒ jiù yào dàxué bìyè le.', '下个月'),
-  @($p[3], 'Huǒchē zài guò shí fēnzhōng jiù yào kāi le, wǒmen kuài shàng chē ba.', '再过十分钟')) '') + (Note '<b class=zh>要</b>를 빼고 <b class=zh>就……了</b>만 써도 돼요. (<span class=zh>明天就考试了</span>)') }
-
+  @($p[3], 'Huǒchē zài guò shí fēnzhōng jiù yào kāi le, wǒmen kuài shàng chē ba.', '再过十分钟')) '') + (Note '시간 말이 있으면 <b class=red>就(要)……了</b>를 써요. <b class=zh>要</b>를 빼고 <b class=zh>就……了</b>만 써도 돼요.') }
 $ok = "<span class='o'>○</span> "; $no = "<span class='x'>✗</span> "; $arrow = "&nbsp; → &nbsp;$ok"
 $p = @('明天就要考试了。', '下个月我就要毕业了。', '一会儿就要上课了。')
 $S += @{ say = $p; body = (Head '快要? 就要? 헷갈리지 않기' 'teal' $pill) + '<style>.row .l{max-width:none;white-space:nowrap}.row .l .qa{font-size:50px}.row .r{font-size:30px}</style>' + (Rows @(
@@ -119,7 +104,9 @@ function Invoke-Edge($extra, $url) {
   if (-not $pr.WaitForExit(40000)) { $pr.Kill() }
   $o.Result
 }
-$names = [ordered]@{}; $say = [ordered]@{}
+# 음성 파일 번호는 처음 만든 그대로 둬요(뺀 문장도 번호 자리는 남김)
+$names = [ordered]@{}; $n0 = 0
+foreach ($x in @('快下雨了。', '明天就要考试了。', '快下雨了，你出门的时候别忘了带伞。', '电影快要开始了，我们快进去吧。', '快考试了，大家都开始复习了。', '快要下雨了，我们回家吧。', '快过年了，街上人越来越多。', '快十二点了，该睡觉了。', '快放暑假了，孩子们很开心。', '快到冬天了，天气越来越冷。', '马上就要考试了，大家都开始紧张起来。', '明天就要出发了，行李都收拾好了吗？', '一会儿就要上课了，快点回教室吧。', '再过十分钟就要下班了，把电脑关一下吧。', '今天晚上就要下雨了，别忘了带伞。', '这个月底就要交报告了，时间不多了。', '下个月我就要大学毕业了。', '火车再过十分钟就要开了，我们快上车吧。', '下个月我就要毕业了。', '一会儿就要上课了。', '快过年了，你有什么打算？', '后天就要考试了，你复习得怎么样了？', '快下课了吗？', '电影开始了吗？', '快放假了，你想去哪儿？', '快过生日了，你想要什么礼物？', '考试快到了，你准备好了吗？', '你什么时候大学毕业？')) { $n0++; $names[$x] = 'f{0:d2}' -f $n0 }; $say = [ordered]@{}
 for ($n = 1; $n -le $S.Count; $n++) {
   $want = @($S[$n - 1].say); $pg = if ($n -gt 1) { "<div class='pg'>$n</div>" } else { '' }
   $wantJson = if ($want.Count) { ConvertTo-Json -InputObject $want -Compress } else { '[]' }
@@ -158,6 +145,7 @@ $syn.Voice = [Windows.Media.SpeechSynthesis.SpeechSynthesizer]::AllVoices | Wher
 $folder = Wait-Op ([Windows.Storage.StorageFolder]::GetFolderFromPathAsync($tmp)) ([Windows.Storage.StorageFolder])
 foreach ($text in $names.Keys) {
   $id = $names[$text]
+  if (Test-Path -LiteralPath "$audio\$id.mp3") { continue }
   $st = Wait-Op ($syn.SynthesizeTextToStreamAsync($text)) ([Windows.Media.SpeechSynthesis.SpeechSynthesisStream])
   $net = [System.IO.WindowsRuntimeStreamExtensions]::AsStreamForRead($st)
   $fs = [IO.File]::Create("$tmp\$id.wav"); $net.CopyTo($fs); $fs.Close()
