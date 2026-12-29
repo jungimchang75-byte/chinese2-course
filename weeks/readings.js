@@ -83,7 +83,23 @@ window.READINGS = {
     }
   },
   "103": {
-    "3": {
+    "ba": {
+      title: "图书馆借书", ko: "도서관에서 책 빌리기 (把자문)",
+      s: [
+        ["今天下午，小明去图书馆借书。", "Jīntiān xiàwǔ, Xiǎo Míng qù túshūguǎn jiè shū.", "오늘 오후에 샤오밍은 도서관에 책을 빌리러 갔어요."],
+        ["走到门口，他才发现自己把学生证忘在房间里了，只好回去把它拿来。", "Zǒu dào ménkǒu, tā cái fāxiàn zìjǐ bǎ xuéshēngzhèng wàng zài fángjiān li le, zhǐhǎo huíqu bǎ tā ná lái.", "문 앞에 가서야 학생증을 방에 두고 온 것을 알고, 돌아가서 가져올 수밖에 없었어요."],
+        ["职员：“你把学生证带来了吗？”", "Zhíyuán: “Nǐ bǎ xuéshēngzhèng dài lái le ma?”", "직원: “학생증 가져왔어요?”"],
+        ["小明：“带来了。”", "Xiǎo Míng: “Dài lái le.”", "샤오밍: “가져왔어요.”"],
+        ["职员：“请把学生证给我，把你要借的书放在桌子上。”", "Zhíyuán: “Qǐng bǎ xuéshēngzhèng gěi wǒ, bǎ nǐ yào jiè de shū fàng zài zhuōzi shang.”", "직원: “학생증을 저에게 주고, 빌릴 책을 책상 위에 놓으세요.”"],
+        ["小明：“我可以把这本词典也借走吗？”", "Xiǎo Míng: “Wǒ kěyǐ bǎ zhè běn cídiǎn yě jiè zǒu ma?”", "샤오밍: “이 사전도 빌려 가도 되나요?”"],
+        ["职员：“对不起，请把词典放回原来的地方。”", "Zhíyuán: “Duìbuqǐ, qǐng bǎ cídiǎn fàng huí yuánlái de dìfang.”", "직원: “미안해요, 사전은 원래 자리에 갖다 놓으세요.”"],
+        ["小明把词典放回去了，又找了一本小说。", "Xiǎo Míng bǎ cídiǎn fàng huíqu le, yòu zhǎo le yì běn xiǎoshuō.", "샤오밍은 사전을 갖다 놓고 소설책 한 권을 또 찾았어요."],
+        ["职员：“请按时把书还回来，别把书弄脏了。现在我把学生证还给你。”", "Zhíyuán: “Qǐng ànshí bǎ shū huán huílai, bié bǎ shū nòng zāng le. Xiànzài wǒ bǎ xuéshēngzhèng huán gěi nǐ.”", "직원: “기한에 맞춰 책을 반납하고, 더럽히지 마세요. 이제 학생증을 돌려줄게요.”"],
+        ["回去以后，小明开始看小说。他看得太认真了，竟然把吃晚饭的事忘了。", "Huíqu yǐhòu, Xiǎo Míng kāishǐ kàn xiǎoshuō. Tā kàn de tài rènzhēn le, jìngrán bǎ chī wǎnfàn de shì wàng le.", "돌아간 뒤 샤오밍은 소설을 읽기 시작했어요. 너무 열심히 읽다가 저녁 먹는 것까지 잊어버렸어요."]
+      ],
+      w: [["学生证", "xuéshēngzhèng", "학생증"], ["借", "jiè", "빌리다"], ["还", "huán", "돌려주다"], ["词典", "cídiǎn", "사전"], ["弄脏", "nòng zāng", "더럽히다"]]
+    },
+"3": {
       title: "我在咖啡店打工", ko: "카페에서 아르바이트해요",
       s: [
         ["我是大学二年级的学生，周末在一家咖啡店打工。", "Wǒ shì dàxué èr niánjí de xuésheng, zhōumò zài yì jiā kāfēidiàn dǎgōng.", "저는 대학교 2학년이고 주말에 카페에서 아르바이트해요."],
@@ -515,6 +531,14 @@ window.READING_QUIZ = {
   }
 };
 /* 확인 문제를 각 글에 합치기 */
+/* 把字句 독해(제3과)의 확인 문제 */
+window.READING_QUIZ["103"].ba = [
+  ["小明为什么回去？", ["拿书包", "拿学生证", "吃晚饭", "拿手机"], 1],
+  ["哪本书不能借出去？", ["小说", "课本", "词典", "地图"], 2],
+  ["职员要求小明做什么？", ["按时还书", "打扫房间", "买一本词典", "关手机"], 0],
+  ["小明因为看小说，忘了什么事？", ["还书", "吃晚饭", "拿书包", "睡觉"], 1],
+  ["下面哪个句子是对的？", ["请学生证把给我。", "请把学生证给我。", "请给我把学生证。", "请把给我学生证。"], 1]
+];
 Object.keys(window.READING_QUIZ).forEach(function (n) {
   Object.keys(window.READING_QUIZ[n]).forEach(function (lv) {
     if (window.READINGS[n] && window.READINGS[n][lv]) window.READINGS[n][lv].q = window.READING_QUIZ[n][lv];
