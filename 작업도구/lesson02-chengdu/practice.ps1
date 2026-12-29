@@ -1,4 +1,4 @@
-﻿# 제2과 심화학습 「정도보어」 연습문제(입력·채점형)와 빈 문제지·정답 PDF
+﻿# 제4과 심화학습 「정도보어」 연습문제(입력·채점형)와 빈 문제지·정답 PDF
 # 실행 (PowerShell, 사이트 폴더에서):
 #   $env:SITE=(Get-Location).Path; & ([scriptblock]::Create([IO.File]::ReadAllText("$env:SITE\작업도구\lesson02-chengdu\practice.ps1")))
 $ErrorActionPreference = 'Stop'
@@ -12,7 +12,7 @@ $sets = @(
   New-Part '1. 맞으면 ○, 틀리면 × (각 2점)' "정도보어가 바르게 쓰였는지 고르세요. 　$gloss" 2 'pick' @(
     (I '今天很热极了。（　）' '×' '极了 앞에는 很을 쓰지 않아요'),
     (I '我最近忙得很。（　）' '○'),
-    (I '听说放假了，他高兴得慌。（　）' '×' '得慌은 불편한 느낌에만 써요'),
+    (I '我渴得死了。（　）' '×' '死了는 得 없이 바로 붙여요'),
     (I '走了一天，我累死了。（　）' '○'),
     (I '这个菜好吃得很了。（　）' '×' '得很 뒤에는 了를 붙이지 않아요'),
     (I '妹妹爱小狗爱得不得了。（　）' '○')) '' @('○', '×') $null
@@ -32,7 +32,7 @@ $sets = @(
     (I '그 영화는 정말 재미있어요. (极了)' @('那个电影有意思极了。', '那部电影有意思极了。', '那个电影好看极了。', '那部电影好看极了。')),
     (I '저는 요즘 아주 바빠요. (得很)' @('我最近忙得很。', '最近我忙得很。'))) 'soft' $null $null
 )
-Write-Page 'lesson102-chengdu' '정도보어 연습문제' 2 $sets
+Write-Page 'lesson102-chengdu' '정도보어 연습문제' 4 $sets
 
 # PDF: practice-form/make-pdf-lessons.ps1 을 이 한 종에만 돌려요 (Edge 는 시간 제한을 두고 실행)
 $code = [IO.File]::ReadAllText("$site\작업도구\practice-form\make-pdf-lessons.ps1")

@@ -1,4 +1,4 @@
-﻿# 제2과 심화학습 「정도보어」: 슬라이드 PNG + 🔊 음성(Windows Yaoyao) + say.json
+﻿# 제4과 심화학습 「정도보어」: 슬라이드 PNG + 🔊 음성(Windows Yaoyao) + say.json
 # 실행 (PowerShell, 사이트 폴더에서):
 #   $env:SITE=(Get-Location).Path; & ([scriptblock]::Create([IO.File]::ReadAllText("$env:SITE\작업도구\lesson02-chengdu\build.ps1")))
 $ErrorActionPreference = 'Stop'
@@ -43,7 +43,7 @@ $S += @{ say = @(); body = @"
 <div style='position:absolute;left:1166px;top:40px;width:420px;height:420px;border-radius:50%;background:#fbebe5'></div><div style='position:absolute;left:1300px;top:430px;width:360px;height:360px;border-radius:50%;background:#e3f1f2'></div>
 <div class='zh' style='position:absolute;left:146px;top:180px;font-size:100px;font-weight:700;line-height:1.35'>정도보어<br>热得要命！</div>
 <div style='position:absolute;left:146px;top:490px;font-size:60px;font-weight:700'>몹시 ~해요 — 정도를 나타내는 말</div>
-<div style='position:absolute;left:146px;top:620px;font-size:38px;color:#6b7280'>교양중국어2 · 제2과 · 심화학습</div>
+<div style='position:absolute;left:146px;top:620px;font-size:38px;color:#6b7280'>교양중국어2 · 제4과 · 심화학습</div>
 "@ }
 
 $S += @{ say = @('好极了！', '热得要命。'); body = (Head '얼마나 ~한지를 뒤에서 말해요' '' $pill) + @"
@@ -74,10 +74,10 @@ $S += @{ say = $p; body = (Head '得不得了 · 得慌' 'gold' $pill) + (Rows @
   @($p[3], 'Zhànle yì tiān, tuǐ lèi de huang.', '괴로움')) 'g') + (Note '목적어가 있으면 동사를 한 번 더! <b class=red>得慌</b>은 불편한 느낌에만 써요.') + (W "$wBu$gap$wHuang") }
 
 $ok = "<span class='o'>○</span> "; $no = "<span class='x'>✗</span> "; $arrow = "&nbsp; → &nbsp;$ok"
-$p = @('今天热极了。', '他高兴得不得了。', '我最近忙得很。', '这个菜好吃得很。')
+$p = @('今天热极了。', '我累死了。', '我最近忙得很。', '这个菜好吃得很。')
 $S += @{ say = $p; body = (Head '헷갈리지 않기' 'teal' $pill) + '<style>.row .l{max-width:none;white-space:nowrap}.row .l .qa{font-size:50px}.row .r{font-size:30px}</style>' + (Rows @(
   @("${no}今天很热极了。$arrow$($p[0])", '', '很 ✗'),
-  @("${no}他高兴得慌。$arrow$($p[1])", '', '得慌 ✗'),
+  @("${no}我累得死了。$arrow$($p[1])", '', '得 ✗'),
   @("${no}我最近忙得很了。$arrow$($p[2])", '', '了 ✗'),
   @("${no}这个菜很好吃得很。$arrow$($p[3])", '', '很 ✗')) 't') + (Note '정도보어를 쓸 때는 앞에 <b class=zh>很·非常·太</b>를 함께 쓰지 않아요.') }
 
@@ -112,7 +112,9 @@ function Invoke-Edge($extra, $url) {
   if (-not $pr.WaitForExit(40000)) { $pr.Kill() }
   $o.Result
 }
+# 이미 만든 음성은 번호를 고정해요(문장을 바꿔도 번호가 밀리지 않게). 새 문장은 f21부터.
 $names = [ordered]@{}; $say = [ordered]@{}
+foreach ($t in @('好极了！', '热得要命。', '这个办法好极了！', '走了一天，我累死了。', '快喝点儿水吧，你一定渴坏了。', '这个电影有意思极了。', '我最近忙得很。', '他的汉语好得很。', '今天热得要命。', '我的头疼得要命。', '他高兴得不得了。', '妹妹爱这只小狗爱得不得了。', '我没吃早饭，现在饿得慌。', '站了一天，腿累得慌。', '今天热极了。', '这个菜好吃得很。', '今天天气怎么样？', '你最近忙不忙？', '走了这么多路，你累不累？', '听说明天放假，你高兴吗？')) { $names[$t] = 'f{0:d2}' -f ($names.Count + 1) }
 for ($n = 1; $n -le $S.Count; $n++) {
   $want = @($S[$n - 1].say); $pg = if ($n -gt 1) { "<div class='pg'>$n</div>" } else { '' }
   $wantJson = if ($want.Count) { ConvertTo-Json -InputObject $want -Compress } else { '[]' }
