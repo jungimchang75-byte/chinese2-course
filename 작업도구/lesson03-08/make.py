@@ -13,7 +13,7 @@ src = (HERE.parent / "lesson02-zhe" / "make.py").read_text(encoding="utf-8")
 ns = {"__file__": str(HERE.parent / "lesson02-zhe" / "make.py")}
 exec(src.split("S = []")[0], ns)          # CSS · head · rows · big
 FILES, EDGE = ns["FILES"], ns["EDGE"]
-CSS = ns["SLIDE_CSS"] + S2.CSS + "\n.row .r{max-width:520px}.row .l{max-width:900px}"
+CSS = ns["SLIDE_CSS"] + S2.CSS + "\n.row .r{max-width:520px;font-size:32px}.row .l{max-width:1100px}.row .l .zh{font-size:50px}.row .py{font-size:26px}"  # 글자 크기 표준: CLAUDE.md
 DOC = ns["DOC_CSS"]
 ORDER = {0: ("", "ppt"), 1: ("gr", "gr"), 2: ("lian", "lian")}
 
