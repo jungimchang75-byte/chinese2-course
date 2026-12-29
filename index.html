@@ -2852,11 +2852,11 @@ td.att-none { color: #9a9287; }
 
 <script src="weeks/content.js?v=1.37.0"></script>
 <script src="weeks/glossary.js?v=1.37.0"></script>
-<script src="weeks/readings.js?v=1.40.3"></script>
+<script src="weeks/readings.js?v=1.41.1"></script>
 <script src="weeks/readings6.js?v=1.37.0"></script>
 <script src="weeks/readings-gloss.js?v=1.40.2"></script>
 <script src="weeks/speaking.js?v=1.37.0"></script>
-<script src="weeks/advanced.js?v=1.40.1"></script>
+<script src="weeks/advanced.js?v=1.41.1"></script>
 <script>
 /* ===== config ===== */
 /* CONFIG-START */
@@ -2875,7 +2875,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.40.3",
+    version: "v1.41.1",
     logoText: "漢",
   },
 
@@ -7539,6 +7539,15 @@ window.SiteStore = (function () {
     Object.keys(ADV_GEN.gppt).forEach(function (k) { GPPT[k] = ADV_GEN.gppt[k]; });
     Object.keys(ADV_GEN.adv).forEach(function (k) { ADV[k] = ADV_GEN.adv[k]; });
   }
+  /* 2과 심화학습 「정도보어」 (선생님 요청, 2026-12-29). 그림·음성: 작업도구/lesson02-chengdu/build.ps1 · 연습문제: practice.ps1 */
+  GPPT["102le"] = { dir: "files/lesson102-chengdu-ppt/", v: 1, n: 8, title: "정도보어", audioDir: "files/lesson102-chengdu-audio/", say: {"2":[[139,596,"f01"],[139,719,"f02"]],"3":[[151,228,"f03"],[151,392,"f04"],[151,556,"f05"],[151,720,"f06"]],"4":[[151,228,"f07"],[151,392,"f08"],[151,556,"f09"],[151,720,"f10"]],"5":[[151,228,"f11"],[151,392,"f12"],[151,556,"f13"],[151,720,"f14"]],"6":[[711,246,"f15"],[661,410,"f11"],[761,574,"f07"],[811,738,"f16"]],"7":[[151,246,"f17"],[151,410,"f18"],[151,574,"f19"],[151,738,"f20"]]} };
+  ADV["102"] = ADV["102"].concat([
+    ["le-ppt", "📽️ 문법설명", "", "", "정도보어"],
+    ["le-prac", "📝 연습문제", "files/lesson102-chengdu-practice.html", "정도보어 연습문제.pdf", "정도보어"],
+    ["le-ans", "✅ 정답·해설", "files/lesson102-chengdu-answers.pdf", "정도보어 연습문제 정답과 해설.pdf", "정도보어"]
+  ]);
+  /* 4과 심화학습 순서 (선생님 지정, 2026-12-29): 一边……一边…… → 가능보어 → 비교문 */
+  if (ADV["104"]) ADV["104"] = ADV["104"].filter(function (x) { return x[4] === "一边……一边……"; }).concat(ADV["104"].filter(function (x) { return x[4] !== "一边……一边……"; }));
   /* 🔊 음원 버튼: 과(WEEK_CONTENT 번호) → 그 과 음원이 든 구글 드라이브 폴더 주소. 링크가 있는 과에만 버튼이 보여요. 새 과는 한 줄 추가. */
   /* 형식: 과 → { folder: 폴더 주소, tracks: [[곡 이름, 드라이브 파일 id, (워크북이면 "워크북")], …] }. 파일은 사이트에 복사하지 않고 드라이브 파일을 그대로 재생해요(▶ 누르면 플레이어가 열림). */
   var AUDIO = {
