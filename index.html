@@ -2852,7 +2852,7 @@ td.att-none { color: #9a9287; }
 
 <script src="weeks/content.js?v=1.37.0"></script>
 <script src="weeks/glossary.js?v=1.37.0"></script>
-<script src="weeks/readings.js?v=1.40.2"></script>
+<script src="weeks/readings.js?v=1.40.3"></script>
 <script src="weeks/readings6.js?v=1.37.0"></script>
 <script src="weeks/readings-gloss.js?v=1.40.2"></script>
 <script src="weeks/speaking.js?v=1.37.0"></script>
@@ -2875,7 +2875,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.40.2",
+    version: "v1.40.3",
     logoText: "漢",
   },
 
@@ -8145,7 +8145,7 @@ window.SiteStore = (function () {
        - 없는 단어는 본문에 나온 순서대로 주요 단어 뒤에 덧붙여요. */
     var RG = readingGloss(item), rgWords = [];
     if (RG) item.s.forEach(function (x) { glossHits(x[0], RG).forEach(function (h) { if (rgWords.indexOf(h.w) < 0) rgWords.push(h.w); }); });
-    var words = (item.w || []).map(function (x) { return { w: x[0], py: x[1], ko: x[2], lv: 0 }; });
+    var words = (item.w || []).map(function (x) { return { w: x[0], py: x[1], ko: x[2], lv: 0, tag: x[3] || 0 }; }); /* 4번째 값: 급수 네모만 표시(글 급수를 넘지 않는 단어) */
     rgWords.forEach(function (g) {
       var skip = RG[g].skip || [], host = null;
       words.forEach(function (e) { if (!host && e.w.indexOf(g) >= 0 && skip.indexOf(e.w) < 0) host = e; });
@@ -8163,7 +8163,7 @@ window.SiteStore = (function () {
       (words.length
         ? '<div class="rd-words"><h5>📌 주요 단어</h5><ul>' + list(words, function (e) {
             return "<li>" + (e.lv ? '<span class="hg-star" aria-hidden="true">*</span> ' : "") + "<b>" + esc(e.w) + '</b> <span class="rd-wpy">' + esc(e.py) + "</span> " + esc(e.ko) +
-              (e.lv ? ' <span class="hg-badge">HSK' + esc(hskLabel(e.lv)) + "</span>" : "") + "</li>";
+              (e.lv || e.tag ? ' <span class="hg-badge">HSK' + esc(hskLabel(e.lv || e.tag)) + "</span>" : "") + "</li>";
           }) + "</ul>" +
           (RG ? '<p class="rd-words-note"><span class="hg-star" aria-hidden="true">*</span> 이 글의 급수(HSK ' + esc(rdGrade(String(lv))) + "급)보다 높은 단어예요. 네모 안은 그 단어의 급수예요.</p>" : "") +
           "</div>"
