@@ -2875,7 +2875,7 @@ window.SITE_CONFIG = {
     semester: "2026학년도 겨울학기",
     // 사이트 버전 — 제목 오른쪽에 빨간 글씨로 표시됩니다.
     // 관리자 화면에서 저장할 때마다 마지막 자리가 1씩 자동으로 올라갑니다 (v1.0.0 → v1.0.1).
-    version: "v1.41.3",
+    version: "v1.42.0",
     logoText: "漢",
   },
 
@@ -2924,7 +2924,8 @@ window.SITE_CONFIG = {
 
   /* 사이트에 담긴 공지 — 관리자 화면 › 설정 파일 › 「index.html 내려받기」를 하면 그때의 공지로 바뀝니다 */
   noticeList: [
-    {"id":"nmidterm1","title":"중간고사 말하기 안내 (1월 4일 월요일)","body":"주제: 나의 생활 (일과, 좋아하는 것, 가족·친구 비교)\n분량: 150자 이상, 주요 문형 30개 중 15개 이상 사용\n준비: 손으로 쓴 스크립트(성조 부호 표시)와 인포그래픽\n발표: 1월 4일(월) 수업 시간에 스크립트를 제출하고 외워서 발표\n자세한 내용은 아래 안내문을 꼭 확인하세요.","link":"files/midterm-speaking-2026w.pdf","linkLabel":"안내문 보기 (PDF)","pinned":true,"popup":false,"at":"2026-12-27T13:38:13.000Z"},
+    {"id":"ninfo1","title":"인포그래픽 제출 안내 (1월 3일 마감)","body":"중간고사 말하기에 쓸 인포그래픽을 미리 제출해 주세요.\n마감: 1월 3일(일) 밤 11시 59분\n파일: PDF 또는 이미지 1개, 10MB 이하 (파일 이름: 학번_이름)\n구글 로그인이 필요해요. 아래 버튼을 눌러 제출하세요.","link":"https://docs.google.com/forms/d/e/1FAIpQLSfYeFUIm6kdX8jAyBTuHwXrckgJvKSA3YfzO4JdRN27iFIr8g/viewform","linkLabel":"인포그래픽 제출하기","pinned":true,"popup":false,"at":"2026-12-30T04:00:00.000Z"},
+    {"id":"nmidterm1","title":"중간고사 말하기 안내 (1월 4일 월요일)","body":"주제: 나의 생활 (일과, 좋아하는 것, 가족·친구 비교)\n분량: 150자 이상, 주요 문형 30개 중 15개 이상 사용\n준비: 손으로 쓴 스크립트(성조 부호 표시)와 인포그래픽\n인포그래픽 제출: 1월 3일(일) 밤 11시 59분까지 (학습내용보기 → 1/4의 「인포그래픽 제출하기」)\n발표: 1월 4일(월) 수업 시간에 스크립트를 제출하고 외워서 발표\n자세한 내용은 아래 안내문을 꼭 확인하세요.","link":"files/midterm-speaking-2026w.pdf","linkLabel":"안내문 보기 (PDF)","pinned":true,"popup":false,"at":"2026-12-27T13:38:13.000Z"},
     {"id": "nsurvey1", "title": "[1일차] 중국어 수준 사전조사에 참여해 주세요", "body": "수업 수준을 맞추기 위한 조사예요(약 5분, 성적과 무관). 휴대폰 카메라로 QR을 찍거나 아래 버튼을 눌러 주세요.", "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAdYAAAHWAQAAAADiYZX3AAAEUUlEQVR4nO1dUY6jMAx1DNJ8FqkHmKO0N9izzg3gQJXo50ogrxLbIXS0KwKosxC/j5a0edKwfbKdF4d1BGsx4moqgHGXAzPmvsK4y4EZc19h3OXAjLmvMO5yYMbcV5TIHZ2gGR1/2jXyGXSNDAGefqhTf/pvXgtczQTj5oCIBv9CRO3FX/X+s76SYZtMGYDaS5jJQ/uNlgML44LoxV9F0QBcBoCbF5cHQFST11r41nR1fm3gbtzR5zevJo5Xv527P2v+yt2hov/xb84DZs5PYdy1/1YVubsvt+5h9PwgamF0RP0oldY/uHlA4xZUX5EPVdN3IQ9qVdXOUqXlwfNrAzdzXYAPVdB9ShkV8qBGqdFxzeUXhc65+uD3uw64klciFyiFrAdDyc7xquWgRQS3GNd08hHvF4373vVgxUKSF172kYorDPnKKyxYEaarHGCRuoIbqV6iwvgqRK4QqtpQX3GRZfVVCdrADdxaAtSzAeJa6tIDwfPqtSZzSGJYD+7WhznsOBzxftG4b41XvcammAfZeW8Th3TQ9aDlwWxgYVwQi4ETnzgJUkFxWoS5mmiy3494v2jcN+oKeOMmXAerfarWNXLBFNKsbs8HFsYFMQ04BUqUUoVp+JKVIVgeLEobuIELk9Ueln0hGOnO8pQRK3HjfVpUJ8vy4Mm1gfvUVxCGYrXPopREs0q6HbSMP+L9onHf5jOMNcHl4YKIHMAHOf8uLsPlUfsmB0dhM+f2dSXHrqn9RjnAUusr4LWfmKMctGLkCg7p1Ppn+zhFaAN36GfoVTmxvUHUpPUVSJSK7pblwbNrAzdwIdGQDGMFNbmhHK9MV2VpAzdwYWplkHWedh/P2hvAQ/tFzb8qQxu4gQtp33qMV/MuBi2tKAlalgfPrw3cR1ckKTCNYYnp3moZHxPkEe8XjfvOfWfQADUpZ1oAagVfqaRMV9nAwrgwq6WqueMwr9t72eBRmsWrk2sDN3BBm4zpr22hicUFsj9tPkMJ2sANXNBtQEl8mu50BzrKjLTrynRVijZwj3g1SEN7rNv56zT7VZoMrb4qQhu4gVvL+/Pqm5HrgbrPoXa3r8Y3I8eTqM/rEPYHqWuqwfYHC9EG7nMeh7gTRh0Hddmn/cEh7uNYv2gJ2sANXEhPBE5W+6wxJun1a6OTZevB02sD96qv4Nv2cuq8X4Y5zXyGk2sDdzzvnICP58ye2UAzc/6I94vGfa/f7hHDUljxyWPWZq1XrX5musoDFrkepPDa/QpvFUHXVP4M6uiH+mzIAPnsuPeLxn3vehDi0cGkcy8mw4HdUGZYHswHFupfMcZaH0dUi6flH1vEw655+Lg21hrIDnm/aNwfiFfDbBh7jtMz0JWdo18DLJN7i/Zn56YHigaEp4LUsRPLP3PUnvtRkjb2Ww/SS0N7PKMDvDK0ftEitIEbuM7+f5xT/75o3MXA5VO/wbjLgRlzX2Hc5cCMuVA49w+fJpYWXvs97wAAAABJRU5ErkJggg==", "imageAlt": "사전조사 QR 코드", "link": "https://docs.google.com/forms/d/e/1FAIpQLSe49Ru2vNrSFgpjbrtXXvvFlJ-tWnEYXh670iAw55MCTUMyrw/viewform", "linkLabel": "사전조사 하러 가기", "pinned": true, "at": "2026-12-20T11:00:00.000Z"},
     {"id": "nwinter2026", "title": "2026년도 겨울학기가 시작되었습니다", "body": "12월 21일(월) 오전 9시 서관 224A호에서 만납시다.\n준비물: 《새내기중국어(하)》, 개인 노트북", "pinned": false, "at": "2026-11-10T07:37:00.000Z"},
   ],
@@ -3027,7 +3028,7 @@ window.SITE_CONFIG = {
         content: ["학습진도: 第四课 今天天气怎么样？", "퀴즈: [퀴즈2]제3-4과"] },
       { week: 9, date: "2027-01-04", label: "1/4(월)", short: "중간", title: "중간고사 (범위: 1-4과)", note: "제4과 과제 제출", type: "exam",
         content: ["중간고사 (범위: 1-4과)", "제출과제: 제4과 과제 제출"],
-        assignment: { title: "제4과 과제 제출", desc: "제4과 과제: (1) 본문을 한자로 1회 쓰고 한자 위에 성조 표시 (2) 워크북 풀기 — 수업 시 제출", due: "2027-01-04 09:00" } },
+        assignment: { title: "제4과 과제 제출", desc: "제4과 과제: (1) 본문을 한자로 1회 쓰고 한자 위에 성조 표시 (2) 워크북 풀기 — 수업 시 제출", due: "2027-01-04 09:00", upload: { title: "인포그래픽 제출하기", desc: "중간고사 말하기에 쓸 인포그래픽 파일(PDF·이미지 1개)을 올려 주세요. 구글 로그인이 필요해요.", due: "2027-01-03 23:59", link: "https://docs.google.com/forms/d/e/1FAIpQLSfYeFUIm6kdX8jAyBTuHwXrckgJvKSA3YfzO4JdRN27iFIr8g/viewform" } } },
       { week: 10, date: "2027-01-05", label: "1/5(화)", short: "5.1과", lesson: 105, title: "第五课 水煮肉是我们店的招牌菜", note: "수업",
         content: ["학습진도: 第五课 水煮肉是我们店的招牌菜"] },
       { week: 11, date: "2027-01-06", label: "1/6(수)", short: "5.2과", lesson: 105, title: "第五课 水煮肉是我们店的招牌菜", note: "수업",
@@ -3755,6 +3756,20 @@ window.SiteStore = (function () {
 
   /* 학습 내용 — 수업일별 펼침 목록 (label이 있으면 「N주차」 대신 label을 보여 줌) */
   function wLabel(w) { return w.label || w.week + "주차"; }
+  /* 온라인 제출 칸: assignment.upload = { title, desc, link, due } 가 있으면 과제 칸 위에 따로 보여요 */
+  function uploadHTML(u) {
+    var due = parseDate(u.due);
+    return (
+      '<div class="assignment">' +
+      '<div class="assignment-head"><a class="tag tag-req" style="text-decoration:none" href="' + esc(u.link) + '" target="_blank" rel="noopener">' + esc(u.title) + "</a></div>" +
+      "<p>" + esc(u.desc) + "</p>" +
+      '<p><a class="btn btn-primary" href="' + esc(u.link) + '" target="_blank" rel="noopener">제출하기</a></p>' +
+      '<div class="assignment-foot">' +
+      '<div class="due"><span class="due-label">마감</span> <strong>' + esc(fmtDateTime(due)) + "</strong>" +
+      '<span class="countdown" data-due="' + due.getTime() + '"></span></div>' +
+      "</div></div>"
+    );
+  }
   function assignmentHTML(a) {
     return (
       '<div class="assignment">' +
@@ -3782,6 +3797,7 @@ window.SiteStore = (function () {
           '<span class="week-num">' + esc(wLabel(w)) + "</span>" +
           '<span class="week-sum"><strong>' + (w.lesson && w.short ? esc(w.short) + " " : "") + esc(w.title) + "</strong>" +
           (cur.showDateLine === false ? "" : '<span class="week-date">' + esc(fmtDate(w._date)) + " · " + esc(w.note) + "</span>") + "</span>" +
+          (a && a.upload ? '<a class="tag tag-req" style="text-decoration:none" href="' + esc(a.upload.link) + '" target="_blank" rel="noopener">' + esc(a.upload.title) + "</a>" : "") +
           (a ? '<span class="tag tag-hw">과제</span>' : "") +
           ((w.content || []).some(function (c) { return /^퀴즈/.test(c); }) ? '<span class="tag tag-quiz">퀴즈</span>' : "") +
 
@@ -3796,7 +3812,7 @@ window.SiteStore = (function () {
               }) +
               "</ul>"
             : "") +
-          (a ? assignmentHTML(a) : "") +
+          (a ? (a.upload ? uploadHTML(a.upload) : "") + assignmentHTML(a) : "") +
           (w.lesson && window.WEEK_CONTENT && window.WEEK_CONTENT[String(w.lesson)]
             ? '<div class="week-ai" data-week="' + esc(w.lesson) + '"></div>' /* 겨울학기: 그날 배우는 과(101~109 = 제1과~제9과)의 학습 자료 */
             : cur.showWeekMaterials !== false && w.week <= 15 ? '<div class="week-ai" data-week="' + esc(w.week) + '"></div>' : "") +
@@ -7546,8 +7562,15 @@ window.SiteStore = (function () {
     ["le-prac", "📝 연습문제", "files/lesson102-chengdu-practice.html", "정도보어 연습문제.pdf", "정도보어"],
     ["le-ans", "✅ 정답·해설", "files/lesson102-chengdu-answers.pdf", "정도보어 연습문제 정답과 해설.pdf", "정도보어"]
   ]);
-  /* 4과 심화학습 순서 (선생님 지정, 2026-12-29): 一边……一边…… → 가능보어 → 정도보어 → 비교문 */
-  if (ADV["104"]) ADV["104"] = ["一边……一边……", "가능보어", "정도보어", "비교문"].reduce(function (all, g) { return all.concat(ADV["104"].filter(function (x) { return x[4] === g; })); }, []);
+  /* 4과 심화학습 「多(남짓)」 (선생님 요청, 2026-12-30). 그림·음성: 작업도구/lesson04-duo/build.ps1 · 연습문제: practice.ps1 */
+  GPPT["104sl"] = { dir: "files/lesson104-duo-ppt/", v: 1, n: 9, title: "多(남짓)", audioDir: "files/lesson104-duo-audio/", say: {"2":[[139,596,"d01"],[139,719,"d02"]],"3":[[151,228,"d03"],[151,392,"d04"],[151,556,"d05"],[151,720,"d06"]],"4":[[151,228,"d07"],[151,392,"d08"],[151,556,"d09"],[151,720,"d10"]],"5":[[151,228,"d02"],[151,392,"d11"],[151,556,"d12"],[151,720,"d13"]],"6":[[151,228,"d14"],[151,392,"d15"],[151,556,"d16"],[151,720,"d17"]],"7":[[611,246,"d18"],[561,410,"d01"],[611,574,"d19"],[661,738,"d20"]],"8":[[151,246,"d21"],[151,410,"d22"],[151,574,"d23"],[151,738,"d24"]]} };
+  if (ADV["104"]) ADV["104"] = ADV["104"].concat([
+    ["sl-ppt", "📽️ 문법설명", "", "", "多(남짓)"],
+    ["sl-prac", "📝 연습문제", "files/lesson104-duo-practice.html", "多 연습문제.pdf", "多(남짓)"],
+    ["sl-ans", "✅ 정답·해설", "files/lesson104-duo-answers.pdf", "多 연습문제 정답과 해설.pdf", "多(남짓)"]
+  ]);
+  /* 4과 심화학습 순서 (선생님 지정, 2026-12-29): 一边……一边…… → 多(남짓) → 가능보어 → 정도보어 → 비교문 */
+  if (ADV["104"]) ADV["104"] = ["一边……一边……", "多(남짓)", "가능보어", "정도보어", "비교문"].reduce(function (all, g) { return all.concat(ADV["104"].filter(function (x) { return x[4] === g; })); }, []);
   /* 🔊 음원 버튼: 과(WEEK_CONTENT 번호) → 그 과 음원이 든 구글 드라이브 폴더 주소. 링크가 있는 과에만 버튼이 보여요. 새 과는 한 줄 추가. */
   /* 형식: 과 → { folder: 폴더 주소, tracks: [[곡 이름, 드라이브 파일 id, (워크북이면 "워크북")], …] }. 파일은 사이트에 복사하지 않고 드라이브 파일을 그대로 재생해요(▶ 누르면 플레이어가 열림). */
   var AUDIO = {
